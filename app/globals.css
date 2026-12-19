@@ -1,39 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  /* ---- Panel ground: bakelite, brown-cast near-black ---- */
-  --color-panel: #1a1512;
-  --color-panel-recess: #15110e;
-  --color-panel-deep: #100d0b;
-  --color-panel-raise: #221c18;
-  --color-panel-rail: #211b17;
-  --color-panel-edge: #403428;
-  --color-panel-seam: #2d251e;
+  /* ---- Panel ground: ink, blue-cast near-black (design_system dark theme) ---- */
+  --color-panel: #0d121b;        /* surface-base */
+  --color-panel-recess: #080c13; /* surface-sunken */
+  --color-panel-deep: #080c13;   /* surface-sunken */
+  --color-panel-raise: #161e2c;  /* surface-raised */
+  --color-panel-rail: #161e2c;   /* surface-raised */
+  --color-panel-edge: #242e42;   /* border-subtle */
+  --color-panel-seam: #242e42;   /* border-subtle */
+  --color-panel-ink: #243150;    /* surface-ink */
 
-  /* ---- Engraved ivory label plates ---- */
-  --color-ivory: #efe7d6;
-  --color-ivory-dim: #b8ac98;
-  --color-ivory-mute: #9c9080;
-  --color-ivory-faint: #938672;
+  /* ---- Text: three weights of importance, no more ---- */
+  --color-ivory: #f2f5f9;        /* ink-primary */
+  --color-ivory-dim: #b3bccc;    /* ink-secondary */
+  --color-ivory-mute: #93a0b3;   /* ink-muted */
+  --color-ivory-faint: #93a0b3;  /* ink-muted */
 
-  /* ---- Brass furniture ---- */
-  --color-brass: #c08a2e;
-  --color-brass-lit: #e0b567;
-  --color-brass-deep: #8a5f17;
+  /* ---- Structure (was brass): cool, never a second warm colour ---- */
+  --color-brass: #64738f;        /* border-strong */
+  --color-brass-lit: #b3bccc;    /* ink-secondary */
+  --color-brass-deep: #242e42;   /* border-subtle */
+  --color-graphite: #3a4760;     /* brand-graphite */
 
-  /* ---- Lamp amber: live state and the primary action only ---- */
-  --color-lamp: #f0b429;
-  --color-lamp-hot: #ffc953;
-  --color-lamp-dim: #8a6618;
+  /* ---- Ember: the one accent. Live state and the primary action only ---- */
+  --color-lamp: #f08a4b;         /* brand-ember */
+  --color-lamp-hot: #ffa76b;     /* brand-ember-strong */
+  --color-lamp-dim: #2a1a12;     /* brand-ember-soft */
 
-  /* ---- Cloth cord: the only saturated colour, always connecting two things ---- */
-  --color-cord-red: #c0392b;
-  --color-cord-red-lit: #e8705f;
-  --color-cord-green: #2e7d52;
-  --color-cord-ochre: #d9a441;
-  --color-cord-blue: #2c5f8a;
+  /* ---- Diagram series: a grey ladder. Ember marks the live one, nothing else. ---- */
+  --color-cord-red: #b3bccc;     /* ink-secondary */
+  --color-cord-red-lit: #f2f5f9; /* ink-primary */
+  --color-cord-green: #64738f;   /* border-strong */
+  --color-cord-ochre: #3a4760;   /* brand-graphite */
+  --color-cord-blue: #64738f;    /* border-strong */
 
-  --color-danger: #e05a4b;
+  --color-danger: #ff7a6b;       /* status-danger */
 
   --font-display: "Chivo", ui-sans-serif, system-ui, sans-serif;
   --font-text: "Archivo", ui-sans-serif, system-ui, sans-serif;
@@ -89,7 +91,7 @@
     background: var(--color-panel-edge);
     border: 2px solid var(--color-panel-recess);
   }
-  ::-webkit-scrollbar-thumb:hover { background: #554737; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-graphite); }
 
   :focus-visible {
     outline: 2px solid var(--color-lamp);
@@ -137,20 +139,20 @@
     text-transform: uppercase;
     background: var(--color-lamp);
     color: var(--color-panel);
+    /* Bevel and cast shadow only. No coloured halo: the system bans glow. */
     box-shadow:
-      inset 0 -3px 0 rgba(0, 0, 0, 0.38),
-      0 2px 10px rgba(0, 0, 0, 0.45),
-      0 0 26px -6px rgba(240, 180, 41, 0.5);
+      inset 0 -3px 0 rgba(0, 0, 0, 0.3),
+      0 1px 2px rgba(13, 18, 27, 0.4);
     transition:
-      background-color 180ms var(--ease-panel),
-      box-shadow 180ms var(--ease-panel),
+      background-color 120ms var(--ease-panel),
+      box-shadow 120ms var(--ease-panel),
       transform 120ms var(--ease-panel);
   }
-  .key:hover { background: var(--color-lamp-hot); box-shadow: inset 0 -3px 0 rgba(0,0,0,.38), 0 2px 10px rgba(0,0,0,.45), 0 0 34px -4px rgba(240,180,41,.72); }
-  .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.38), 0 1px 4px rgba(0,0,0,.45); }
+  .key:hover { background: var(--color-lamp-hot); }
+  .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.3), 0 1px 2px rgba(13,18,27,.4); }
   .key:disabled, .key[aria-disabled="true"] {
-    background: var(--color-lamp-dim); color: #3a3028; cursor: not-allowed;
-    box-shadow: inset 0 -3px 0 rgba(0,0,0,.3);
+    background: var(--color-panel-raise); color: var(--color-ivory-mute); cursor: not-allowed;
+    box-shadow: inset 0 0 0 1px var(--color-panel-edge);
   }
 
   /* ---- Unlit key: secondary action ---- */
@@ -160,11 +162,11 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-ivory);
-    border: 1px solid #6b5b4a;
+    border: 1px solid var(--color-brass);
     background: transparent;
-    transition: border-color 180ms var(--ease-panel), background-color 180ms var(--ease-panel), color 180ms var(--ease-panel);
+    transition: border-color 120ms var(--ease-panel), background-color 120ms var(--ease-panel), color 120ms var(--ease-panel);
   }
-  .key-dark:hover { border-color: var(--color-brass-lit); background: rgba(224, 181, 103, 0.09); }
+  .key-dark:hover { border-color: var(--color-brass-lit); background: rgba(179, 188, 204, 0.08); }
   .key-dark:active { transform: translateY(1px); }
 
   /* ---- Bolted sub-panel: the only container, never a rounded card ---- */
@@ -187,37 +189,40 @@
   /* ---- Recessed input slot with brass surround ---- */
   .slot {
     background: var(--color-panel-deep);
-    border: 1px solid var(--color-panel-edge);
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+    /* Controls take border-strong, per the system's control spec. */
+    border: 1px solid var(--color-brass);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
     color: var(--color-ivory);
-    transition: border-color 160ms var(--ease-panel), box-shadow 160ms var(--ease-panel);
+    transition: border-color 120ms var(--ease-panel), box-shadow 120ms var(--ease-panel);
   }
-  .slot::placeholder { color: var(--color-ivory-faint); }
-  .slot:hover { border-color: #55473a; }
-  .slot:focus { outline: none; border-color: var(--color-brass); box-shadow: inset 0 2px 8px rgba(0,0,0,.6), 0 0 0 2px rgba(192, 138, 46, 0.3); }
-  .slot[aria-invalid="true"] { border-color: var(--color-danger); box-shadow: inset 0 2px 8px rgba(0,0,0,.6), 0 0 0 2px rgba(224, 90, 75, 0.22); }
+  .slot::placeholder { color: var(--color-ivory-mute); }
+  .slot:hover { border-color: var(--color-ivory-mute); }
+  .slot:focus { outline: none; border-color: var(--color-lamp); box-shadow: inset 0 2px 8px rgba(0,0,0,.45), 0 0 0 2px rgba(240, 138, 75, 0.32); }
+  .slot[aria-invalid="true"] { border-color: var(--color-danger); box-shadow: inset 0 2px 8px rgba(0,0,0,.45), 0 0 0 2px rgba(255, 122, 107, 0.26); }
 
   /* ---- Engraved plate: the inverted field's container ---- */
+  /* A light-theme island inside the dark page, built from the system's own
+     light tokens rather than an invented cream. */
   .engraved {
-    background: #e7dfcd;
-    border: 1px solid #c5b89b;
-    color: var(--color-panel);
+    background: #f6f7f9; /* surface-raised, light */
+    border: 1px solid #e1e4ea; /* border-subtle, light */
+    color: #121926; /* ink-primary, light */
   }
   .engraved-key {
     font-family: var(--font-display);
     font-weight: 900;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    background: var(--color-panel);
-    color: var(--color-ivory);
-    transition: background-color 180ms var(--ease-panel), transform 120ms var(--ease-panel);
+    background: #1b263b; /* surface-ink, light */
+    color: #ffffff; /* ink-inverse, light */
+    transition: background-color 120ms var(--ease-panel), transform 120ms var(--ease-panel);
   }
-  .engraved-key:hover { background: #352b23; }
+  .engraved-key:hover { background: #2e3a52; }
   .engraved-key:active { transform: translateY(1px); }
 
-  /* ---- Lamp pip ---- */
-  .lamp { background: var(--color-lamp); box-shadow: 0 0 10px -1px rgba(240, 180, 41, 0.75); }
-  .lamp-off { background: #3a322a; }
+  /* ---- Lamp pip: flat. No glow. ---- */
+  .lamp { background: var(--color-lamp); }
+  .lamp-off { background: var(--color-graphite); }
 }
 
 @layer utilities {
@@ -237,8 +242,38 @@
      visible on the first frame. */
   .reveal { transition: opacity 620ms var(--ease-panel), transform 620ms var(--ease-panel); }
   .reveal[data-hidden="true"] { opacity: 0; transform: translateY(10px); }
+
+  /* The hero's authored moment: each headline line is uncovered by a mask
+     rather than moved, so nothing travels and the type never floats.
+     The markup paints VISIBLE. The entrance is only armed once a script has
+     confirmed it can run, so a failed script, a disabled-JS visitor or an
+     early paint can never leave the hero blank. */
+  @keyframes wipe-in {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+  /* `backwards`, never `both`: once it has played the element returns to its
+     own computed style rather than being held by the animation. */
+  [data-intro="run"] .wipe-in {
+    animation: wipe-in 260ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  }
+  [data-intro="run"] .rise-in {
+    animation: rise-in 240ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal[data-hidden="true"] { opacity: 1 !important; transform: none !important; }
+  /* Belt and braces: the arming script already bails out on reduced motion. */
+  [data-intro="run"] .wipe-in, [data-intro="run"] .rise-in {
+    animation: none !important;
+    animation-delay: 0ms !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

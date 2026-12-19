@@ -70,7 +70,7 @@ export default function PatchCard({
       role="img"
       aria-label={label ? `Patch card for ${label}` : "Patch card"}
     >
-      <rect width={L.w} height={L.h} fill="#15110E" />
+      <rect width={L.w} height={L.h} fill="#080C13" />
       <rect width={L.w} height={L.h} fill={`url(#${grainId})`} />
       <defs>
         <pattern id={grainId} width="4" height="4" patternUnits="userSpaceOnUse">
@@ -92,14 +92,14 @@ export default function PatchCard({
       {rows.map((y) =>
         cols.map((x) => (
           <g key={`${x}-${y}`}>
-            <circle cx={x} cy={y} r={L.r + 3} fill="#100D0B" />
-            <circle cx={x} cy={y} r={L.r} fill="none" stroke="#C08A2E" strokeWidth="2.5" />
-            <circle cx={x} cy={y} r="4" fill="#100D0B" />
+            <circle cx={x} cy={y} r={L.r + 3} fill="#080C13" />
+            <circle cx={x} cy={y} r={L.r} fill="none" stroke="#64738F" strokeWidth="2.5" />
+            <circle cx={x} cy={y} r="4" fill="#080C13" />
           </g>
         )),
       )}
 
-      <rect x="0" y={stripY} width={L.w} height={L.strip} fill="#EFE7D6" />
+      <rect x="0" y={stripY} width={L.w} height={L.strip} fill="#F2F5F9" />
       <text
         x="16"
         y={stripY + L.strip * 0.68}
@@ -107,11 +107,11 @@ export default function PatchCard({
         fontSize={variant === "banner" ? 12 : 11}
         fontWeight="700"
         letterSpacing="3"
-        fill="#1A1512"
+        fill="#0D121B"
       >
         PATCH {patchNo}
       </text>
-      <circle cx={L.w - 24} cy={stripY + L.strip / 2} r="5" fill="#F0B429" />
+      <circle cx={L.w - 24} cy={stripY + L.strip / 2} r="5" fill="#F08A4B" />
     </svg>
   );
 }

@@ -4,9 +4,9 @@
  * colour is the only saturation. Replaceable by real photography later.
  */
 
-const STROKE = "#C08A2E";
-const FAINT = "#6B5B4A";
-const PAPER = "#EFE7D6";
+const STROKE = "#64738F";
+const FAINT = "#3A4760";
+const PAPER = "#F2F5F9";
 
 function Hatch({ id, angle }: { id: string; angle: number }) {
   return (
@@ -32,7 +32,7 @@ function Web({ cord }: { cord: string }) {
   return (
     <svg {...frame} className="h-full w-full" aria-hidden focusable="false">
       <defs><Hatch id="hw" angle={35} /></defs>
-      <rect width="400" height="300" fill="#15110E" />
+      <rect width="400" height="300" fill="#080C13" />
       <rect x="54" y="54" width="292" height="196" fill="url(#hw)" fillOpacity="0.5" stroke={STROKE} strokeWidth="1.5" />
       <line x1="54" y1="84" x2="346" y2="84" stroke={STROKE} strokeWidth="1.5" />
       <circle cx="68" cy="69" r="3.5" fill="none" stroke={STROKE} strokeWidth="1.2" />
@@ -55,7 +55,7 @@ function Mobile({ cord }: { cord: string }) {
   return (
     <svg {...frame} className="h-full w-full" aria-hidden focusable="false">
       <defs><Hatch id="hm" angle={-40} /></defs>
-      <rect width="400" height="300" fill="#15110E" />
+      <rect width="400" height="300" fill="#080C13" />
       <rect x="146" y="32" width="108" height="236" rx="14" fill="url(#hm)" fillOpacity="0.5" stroke={STROKE} strokeWidth="1.5" />
       <rect x="156" y="52" width="88" height="196" fill="none" stroke={STROKE} strokeWidth="1.2" />
       <rect x="183" y="39" width="34" height="5" rx="2.5" fill={FAINT} />
@@ -79,7 +79,7 @@ function Cloud({ cord }: { cord: string }) {
   return (
     <svg {...frame} className="h-full w-full" aria-hidden focusable="false">
       <defs><Hatch id="hc" angle={0} /></defs>
-      <rect width="400" height="300" fill="#15110E" />
+      <rect width="400" height="300" fill="#080C13" />
       {[0, 1, 2].map((r) => (
         <g key={r} transform={`translate(0 ${r * 66})`}>
           <rect x="58" y="70" width="284" height="50" fill="url(#hc)" fillOpacity="0.45" stroke={STROKE} strokeWidth="1.5" />
@@ -103,7 +103,7 @@ function Custom({ cord }: { cord: string }) {
   return (
     <svg {...frame} className="h-full w-full" aria-hidden focusable="false">
       <defs><Hatch id="hx" angle={60} /></defs>
-      <rect width="400" height="300" fill="#15110E" />
+      <rect width="400" height="300" fill="#080C13" />
       <g stroke={STROKE} strokeWidth="1.4" fill="none">
         <path d="M86 72 L200 72 L200 150" /><path d="M86 150 L200 150" />
         <path d="M86 228 L200 228 L200 150" /><path d="M200 150 L302 150" />
@@ -114,7 +114,7 @@ function Custom({ cord }: { cord: string }) {
       <rect x="56" y="66" width="48" height="5" fill={FAINT} />
       <rect x="56" y="144" width="56" height="5" fill={FAINT} />
       <rect x="56" y="222" width="40" height="5" fill={FAINT} />
-      <circle cx="200" cy="150" r="20" fill="#15110E" stroke={cord} strokeWidth="2.5" />
+      <circle cx="200" cy="150" r="20" fill="#080C13" stroke={cord} strokeWidth="2.5" />
       <circle cx="200" cy="150" r="7" fill={cord} />
       <rect x="296" y="112" width="58" height="76" fill="url(#hx)" fillOpacity=".5" stroke={STROKE} strokeWidth="1.5" />
       <rect x="306" y="124" width="38" height="5" fill={PAPER} fillOpacity=".8" />

@@ -29,7 +29,7 @@ export default function Contact() {
             <ul className="mt-9 flex flex-col gap-3 lg:mt-auto lg:pt-9">
               <li className="subpanel flex items-center gap-5 p-5">
                 <span className="flex size-11 shrink-0 items-center justify-center border border-panel-edge bg-panel-deep">
-                  <Mail size={18} className="text-brass" aria-hidden />
+                  <Mail size={18} className="text-ivory-dim" aria-hidden />
                 </span>
                 <span className="min-w-0">
                   <span className="legend block text-[9px]">Email us</span>
@@ -43,7 +43,7 @@ export default function Contact() {
               </li>
               <li className="subpanel flex items-center gap-5 p-5">
                 <span className="flex size-11 shrink-0 items-center justify-center border border-panel-edge bg-panel-deep">
-                  <Phone size={18} className="text-brass" aria-hidden />
+                  <Phone size={18} className="text-ivory-dim" aria-hidden />
                 </span>
                 <span className="min-w-0">
                   <span className="legend block text-[9px]">Call us</span>
@@ -69,12 +69,7 @@ export default function Contact() {
                   <span
                     key={pos}
                     aria-hidden
-                    className={`pointer-events-none absolute ${pos} z-10 size-[8px] rounded-full`}
-                    style={{
-                      background:
-                        "radial-gradient(circle at 34% 30%,var(--color-brass-lit) 0%,var(--color-brass) 46%,var(--color-brass-deep) 100%)",
-                      boxShadow: "inset 0 -1px 1px rgba(0,0,0,.45)",
-                    }}
+                    className={`pointer-events-none absolute ${pos} z-10 size-[8px] rounded-full bg-brass`}
                   />
                 ),
               )}

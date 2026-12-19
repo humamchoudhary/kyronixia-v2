@@ -77,7 +77,7 @@ function PlanPanel({ plan }: { plan: Plan }) {
   return (
     <div
       className={`relative flex h-full flex-col bg-ivory p-6 text-panel sm:p-7 ${
-        plan.popular ? "ring-2 ring-panel" : "ring-1 ring-[#c5b89b]"
+        plan.popular ? "ring-2 ring-panel" : "ring-1 ring-[#e1e4ea]"
       }`}
     >
       {plan.popular && (
@@ -88,7 +88,7 @@ function PlanPanel({ plan }: { plan: Plan }) {
 
       <div className="flex items-baseline justify-between">
         <h3 className="font-display text-[1.2rem] font-bold">{plan.name}</h3>
-        <span className="font-display text-[10px] font-bold tracking-[0.2em] text-[#685b49]">
+        <span className="font-display text-[10px] font-bold tracking-[0.2em] text-[#626c80]">
           PL {plan.no}
         </span>
       </div>
@@ -98,12 +98,12 @@ function PlanPanel({ plan }: { plan: Plan }) {
           {plan.currency}
           {plan.price}
         </span>
-        <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#685b49]">
+        <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#626c80]">
           {plan.period}
         </span>
       </div>
 
-      <p className="mt-3 text-[0.9rem] leading-relaxed text-[#4a4134]">{plan.bestFor}</p>
+      <p className="mt-3 text-[0.9rem] leading-relaxed text-[#49536a]">{plan.bestFor}</p>
 
       <Link
         href="/#contact"
@@ -117,17 +117,17 @@ function PlanPanel({ plan }: { plan: Plan }) {
       </Link>
 
       <div className="my-6 flex items-center gap-3">
-        <span className="h-px flex-1 bg-[#c5b89b]" aria-hidden />
-        <span className="font-display text-[9px] font-bold uppercase tracking-[0.18em] text-[#685b49]">
+        <span className="h-px flex-1 bg-[#e1e4ea]" aria-hidden />
+        <span className="font-display text-[9px] font-bold uppercase tracking-[0.18em] text-[#626c80]">
           Included
         </span>
-        <span className="h-px flex-1 bg-[#c5b89b]" aria-hidden />
+        <span className="h-px flex-1 bg-[#e1e4ea]" aria-hidden />
       </div>
 
       <ul className="flex flex-col gap-2.5">
         {plan.features.map((f) => (
-          <li key={f} className="flex items-start gap-3 text-[0.9rem] leading-snug text-[#4a4134]">
-            <Check size={14} strokeWidth={2.5} className="mt-[3px] shrink-0 text-[#8a5f17]" aria-hidden />
+          <li key={f} className="flex items-start gap-3 text-[0.9rem] leading-snug text-[#49536a]">
+            <Check size={14} strokeWidth={2.5} className="mt-[3px] shrink-0 text-[#49536a]" aria-hidden />
             <span>{f}</span>
           </li>
         ))}
@@ -140,7 +140,7 @@ export default function Pricing() {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
       <div className="shell">
-        <div className="relative bg-[#e7dfcd] px-6 py-14 text-panel shadow-[0_1px_0_rgba(239,231,214,.06)] ring-1 ring-brass-deep sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+        <div className="relative bg-[#eceef2] px-6 py-14 text-panel ring-1 ring-panel-edge sm:px-10 sm:py-16 lg:px-14 lg:py-20">
           {/* bolted at the four corners, like every other plate on this panel */}
           {[
             "left-3 top-3",
@@ -151,12 +151,7 @@ export default function Pricing() {
             <span
               key={pos}
               aria-hidden
-              className={`pointer-events-none absolute ${pos} size-[9px] rounded-full`}
-              style={{
-                background:
-                  "radial-gradient(circle at 34% 30%,var(--color-brass-lit) 0%,var(--color-brass) 46%,var(--color-brass-deep) 100%)",
-                boxShadow: "inset 0 -1px 1px rgba(0,0,0,.45)",
-              }}
+              className={`pointer-events-none absolute ${pos} size-[9px] rounded-full bg-graphite`}
             />
           ))}
         <Reveal>
@@ -166,7 +161,7 @@ export default function Pricing() {
           >
             What the exchange costs.
           </h2>
-          <p className="mt-5 measure text-[clamp(0.95rem,0.88rem+0.3vw,1.125rem)] leading-relaxed text-[#4a4134]">
+          <p className="mt-5 measure text-[clamp(0.95rem,0.88rem+0.3vw,1.125rem)] leading-relaxed text-[#49536a]">
             Three plans on the same scale, so you can read them against each other. Full API
             access on all three.
           </p>
