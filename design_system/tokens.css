@@ -1,0 +1,181 @@
+/* Kyronixia — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface-base: #ffffff; /* Page background. The default ground for every layout. */
+  --surface-raised: #f6f7f9; /* Cards, panels, table headers, anything sitting on surface-base. */
+  --surface-sunken: #eceef2; /* Wells, code blocks, disabled fields, inset areas. */
+  --surface-ink: #1b263b; /* Dark sections: hero bands, footers, product chrome. Text on it must be ink-inverse. */
+  --brand-ink: #1b263b; /* The kyro. wordmark and brand marks. Taken from the logo file; never re-sampled or shifted. */
+  --brand-graphite: #2e3a52; /* Second structural colour: chart series 2, block fills, diagram bodies. */
+  --brand-ember: #a8491a; /* The one accent. Primary buttons, active states, links, the live signal. Under 10% of any screen. */
+  --brand-ember-strong: #8e3c14; /* Hover and pressed states of anything using brand-ember. */
+  --brand-ember-soft: #fbede4; /* Tinted backgrounds behind ember content: callouts, selected rows, badges. */
+  --ink-primary: #121926; /* Headlines and body text on surface-base, surface-raised and surface-sunken. */
+  --ink-secondary: #49536a; /* Supporting text, labels, captions, table metadata. */
+  --ink-muted: #626c80; /* Placeholders, timestamps, least important text. Minimum 4.9:1 on surface-raised. */
+  --ink-inverse: #ffffff; /* Text and icons on surface-ink and on brand-ember fills. */
+  --border-subtle: #e1e4ea; /* Hairlines between rows, card edges, dividers. The default separator — before shadow. */
+  --border-strong: #7e8899; /* Input and control borders, chart axes. Meets 3:1 on base, raised and sunken; on surface-ink use ink-inverse at 40% instead. */
+  --focus-ring: #a8491a; /* 2px focus outline with a 2px offset. Never removed, never replaced by colour alone. */
+  --status-success: #10703f; /* Paid, synced, live, completed. Always paired with a word or icon, never colour alone. */
+  --status-warning: #8a5a00; /* Due soon, needs attention, degraded. */
+  --status-danger: #a8261c; /* Failed, overdue, destructive actions. Distinct from brand-ember in lightness, not hue alone. */
+  --status-neutral: #49536a; /* Draft, archived, inactive. */
+  --shadow-none: none; /* The default. Separate things with border-subtle before reaching for shadow. */
+  --shadow-raised: 0 1px 2px rgba(18, 25, 38, 0.08); /* Sticky headers and cards that overlap content. The only elevation in the system. */
+  --shadow-overlay: 0 8px 24px rgba(13, 18, 27, 0.18); /* Menus, popovers and modals, which float above everything. */
+}
+[data-theme="dark"] {
+  --surface-base: #0d121b;
+  --surface-raised: #161e2c;
+  --surface-sunken: #080c13;
+  --surface-ink: #243150;
+  --brand-ink: #ffffff;
+  --brand-graphite: #3a4760;
+  --brand-ember: #f08a4b;
+  --brand-ember-strong: #ffa76b;
+  --brand-ember-soft: #2a1a12;
+  --ink-primary: #f2f5f9;
+  --ink-secondary: #b3bccc;
+  --ink-muted: #93a0b3;
+  --ink-inverse: #0d121b;
+  --border-subtle: #242e42;
+  --border-strong: #64738f;
+  --focus-ring: #f08a4b;
+  --status-success: #45c98a;
+  --status-warning: #e8b04b;
+  --status-danger: #ff7a6b;
+  --status-neutral: #b3bccc;
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap, tight inline spacing. The base unit — every other step is a multiple. */
+  --space-2: 8px; /* Inside small controls: badge and chip padding. */
+  --space-3: 12px; /* Input padding, list row padding. */
+  --space-4: 16px; /* Card padding, gap between related items. */
+  --space-6: 24px; /* Gap between cards, section padding on mobile. */
+  --space-8: 32px; /* Gap between content groups. */
+  --space-12: 48px; /* Space above a heading that opens a new block. */
+  --space-16: 64px; /* Section padding on desktop. */
+  --space-24: 96px; /* Page section rhythm on marketing pages. */
+  --radius-none: 0px; /* Full-bleed bands, table cells, the cover blocks. The default for structure. */
+  --radius-xs: 2px; /* Badges, tags, checkboxes. */
+  --radius-sm: 4px; /* Buttons, inputs, selects. The workhorse. */
+  --radius-md: 8px; /* Cards, panels, modals. */
+  --radius-lg: 14px; /* Largest allowed. Hero images, feature tiles only. */
+  --radius-full: 999px; /* Avatars and the dot device only — never buttons. */
+  --font-display: Archivo, "Archivo Expanded", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-logo: NULL, Archivo, sans-serif;
+  --text-display-xl: 700 56px/58px var(--font-display);
+  --text-display-lg: 700 40px/44px var(--font-display);
+  --text-display-md: 600 30px/36px var(--font-display);
+  --text-display-sm: 600 22px/28px var(--font-display);
+  --text-body-lg: 400 18px/28px var(--font-sans);
+  --text-body: 400 16px/26px var(--font-sans);
+  --text-body-sm: 400 14px/22px var(--font-sans);
+  --text-caption: 400 12px/18px var(--font-sans);
+  --text-ui-label: 600 14px/20px var(--font-sans);
+  --text-ui-button: 600 15px/20px var(--font-sans);
+  --text-ui-overline: 600 11px/16px var(--font-sans);
+  --text-data-lg: 500 20px/28px var(--font-mono);
+  --text-data: 400 14px/22px var(--font-mono);
+  --text-data-sm: 400 12px/18px var(--font-mono);
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 58px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.display-sm {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ui-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ui-button {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ui-overline {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.data-lg {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.data {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.data-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

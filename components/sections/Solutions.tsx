@@ -1,83 +1,45 @@
-import { slugify } from "@/helpers/slugify";
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import Reveal from "../Reveal";
+import TrunkPlate, { type PlateKind } from "../TrunkPlate";
+import PanelHeading from "../PanelHeading";
 
-interface SolutionTileProps {
-  image: string;
-  title: string;
-  description: string;
-}
-
-function SolutionTile({ image, title, description }: SolutionTileProps) {
-  // const slug = slugify(title);
-  return (
-    <div className="flex flex-col w-full">
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center w-full gap-6 lg:gap-0">
-        {/* Left section: image + title */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 lg:gap-10">
-          <div className="w-full sm:w-auto flex-shrink-0">
-            <Image
-              src={image}
-              alt={title}
-              width={399}
-              height={242}
-              className="w-full sm:w-[300px] lg:w-[399px] h-auto rounded-lg"
-            />
-          </div>
-          <h3 className="font-bold text-2xl sm:text-3xl lg:text-[32px] lg:w-[310px]">
-            {title}
-          </h3>
-        </div>
-
-        {/* Right section: description + arrow link */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 lg:gap-[50px]">
-          <p className="font-light text-sm lg:text-[14px] lg:w-[306px]">
-            {description}
-          </p>
-          <Link
-            href={`/get-quote?solution=${title}`}
-            className="rounded-full border-2 border-foreground-light/60 xl:p-3.5 p-1 flex items-center justify-center w-full xl:w-min h-min transition-transform duration-150 hover:-rotate-45 flex-shrink-0"
-          >
-            <ArrowRight className="transition-transform duration-150 xl:flex hidden " />
-            <p className="block xl:hidden ">Get Qoute</p>
-          </Link>
-        </div>
-      </div>
-
-      {/* Divider line */}
-      <div className="w-full h-px bg-foreground-light opacity-20 mt-6 lg:mt-10" />
-    </div>
-  );
-}
-
-const solutionTile = [
+export const TRUNKS = [
   {
-    image: "/images/web.png",
-    title: "Tailored Web Solutions",
+    no: "01",
+    title: "Tailored web solutions",
     description:
-      "Elevate your online presence. We design high-performance websites to engage audiences and drive conversions.",
+      "High-performance websites and web applications designed around how your customers actually buy.",
+    spec: "Design, build, launch · quoted per project",
+    plate: "web" as PlateKind,
+    cord: "var(--color-cord-red)",
   },
-
   {
-    image: "/images/mobile_dev.png",
-    title: "Bespoke Mobile App Development",
+    no: "02",
+    title: "Bespoke mobile apps",
     description:
-      "Connect with customers everywhere. We craft intuitive and powerful mobile applications, delivering seamless experiences.",
+      "Native and cross-platform applications that put your business in your customer's pocket.",
+    spec: "iOS and Android · quoted per project",
+    plate: "mobile" as PlateKind,
+    cord: "var(--color-cord-green)",
   },
-
   {
-    image: "/images/cloud_sol.png",
-    title: "Cloud Solutions",
+    no: "03",
+    title: "Cloud solutions",
     description:
-      "Future-proof your operations. Our scalable and secure cloud solutions, ensure your digital assets are available, secure, and optimized.",
+      "Scalable, secure infrastructure so your systems stay available as the business grows.",
+    spec: "Migration, hosting, hardening · quoted per project",
+    plate: "cloud" as PlateKind,
+    cord: "var(--color-cord-ochre)",
   },
-
   {
-    image: "/images/custom_tech.png",
-    title: "Custom Technology Solutions",
+    no: "04",
+    title: "Custom software",
     description:
-      "Your business is unique. We build tailored software to solve your specific challenges and streamline complex operations.",
+      "Software built for the operation you actually run, including the parts the Hub doesn't cover.",
+    spec: "Discovery to delivery · quoted per project",
+    plate: "custom" as PlateKind,
+    cord: "var(--color-cord-blue)",
   },
 ];
 
@@ -85,29 +47,65 @@ export default function Solutions() {
   return (
     <section
       id="solutions"
-      className="w-full min-h-screen flex flex-col items-center bg-background-sec relative"
+      aria-labelledby="solutions-title"
+      className="recess scroll-mt-20 border-t border-panel-edge py-20 sm:py-24 lg:py-28"
     >
-      <div className="xl:w-7xl w-2xs flex flex-col items-center justify-center  h-full gap-[30px] py-28 z-1">
-        <div className="w-full flex flex-row justify-between">
-          <h2 className="text-[40px] font-bold">
-            Providing
-            <br />
-            Best Solution
-          </h2>
-          <p className="font-light w-[410px] max-sm:hidden">
-            Propel your business forward in a fast-evolving digital landscape.
-            We partner with you to craft stunning websites, intuitive mobile
-            apps, and robust cloud infrastructures, transforming your vision
-            into results with cutting-edge technology.
-          </p>
-        </div>
-        <div className="w-full h-px bg-foreground-light opacity-20 mb-10" />
-        <div className="flex flex-col gap-10 w-full items-center">
-          {solutionTile &&
-            solutionTile.map((item, index) => (
-              <SolutionTile key={index} {...item} />
+      <div className="shell">
+        <Reveal>
+          <PanelHeading
+            id="solutions-title"
+            title={
+              <>
+                And the lines
+                <br />
+                we run by hand.
+              </>
+            }
+            intro="Trunk lines are the work the platform doesn't cover: built for you, quoted per project, delivered by the same people who run the exchange."
+          />
+        </Reveal>
+
+        <Reveal delay={80}>
+          <ul className="mt-12 flex flex-col sm:mt-14">
+            {TRUNKS.map((t) => (
+              <li
+                key={t.no}
+                id={`tr-${t.no}`}
+                className="group scroll-mt-24 border-t border-panel-seam last:border-b"
+              >
+                <div className="grid gap-5 py-7 sm:gap-7 lg:grid-cols-12 lg:items-center lg:gap-8">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-panel-edge bg-panel-recess lg:col-span-4 lg:aspect-[4/3]">
+                    <div className="absolute inset-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+                      <TrunkPlate kind={t.plate} cord={t.cord} />
+                    </div>
+                    <span className="legend absolute left-3 top-3 bg-panel/85 px-2 py-1 text-[9px] text-ivory">
+                      TR {t.no}
+                    </span>
+                  </div>
+
+                  <div className="lg:col-span-5">
+                    <h3 className="font-display text-[1.45rem] font-bold leading-tight text-ivory sm:text-[1.7rem]">
+                      {t.title}
+                    </h3>
+                    <p className="mt-3 max-w-[34rem] text-[0.98rem] leading-relaxed text-ivory-dim">
+                      {t.description}
+                    </p>
+                    <p className="legend mt-4 text-[10px]">{t.spec}</p>
+                  </div>
+
+                  <div className="lg:col-span-3 lg:text-right">
+                    <Link
+                      href={`/get-quote?line=TR-${t.no}`}
+                      className="key-dark inline-flex items-center gap-1.5 px-6 py-3.5 text-[12px]"
+                    >
+                      Request a quote <ArrowUpRight size={14} aria-hidden />
+                    </Link>
+                  </div>
+                </div>
+              </li>
             ))}
-        </div>
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

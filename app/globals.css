@@ -1,26 +1,244 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #f8f8f8;
-  --color-background-sec: #e5e5e5;
-  --color-foreground: #0a0a0a;
-  --color-foreground-sec: #171717;
-  --color-foreground-light: #737373;
-  --color-primary: #121b2d;
+  /* ---- Panel ground: bakelite, brown-cast near-black ---- */
+  --color-panel: #1a1512;
+  --color-panel-recess: #15110e;
+  --color-panel-deep: #100d0b;
+  --color-panel-raise: #221c18;
+  --color-panel-rail: #211b17;
+  --color-panel-edge: #403428;
+  --color-panel-seam: #2d251e;
 
-  --font-space: "var(--font-space-grotesk)", sans-serif;
-  --font-null: "var(--font-null)", sans-serif;
-}
-html {
-  scroll-behavior: smooth;
+  /* ---- Engraved ivory label plates ---- */
+  --color-ivory: #efe7d6;
+  --color-ivory-dim: #b8ac98;
+  --color-ivory-mute: #9c9080;
+  --color-ivory-faint: #938672;
+
+  /* ---- Brass furniture ---- */
+  --color-brass: #c08a2e;
+  --color-brass-lit: #e0b567;
+  --color-brass-deep: #8a5f17;
+
+  /* ---- Lamp amber: live state and the primary action only ---- */
+  --color-lamp: #f0b429;
+  --color-lamp-hot: #ffc953;
+  --color-lamp-dim: #8a6618;
+
+  /* ---- Cloth cord: the only saturated colour, always connecting two things ---- */
+  --color-cord-red: #c0392b;
+  --color-cord-red-lit: #e8705f;
+  --color-cord-green: #2e7d52;
+  --color-cord-ochre: #d9a441;
+  --color-cord-blue: #2c5f8a;
+
+  --color-danger: #e05a4b;
+
+  --font-display: "Chivo", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-null: var(--font-null-face), "Chivo", sans-serif;
+
+  --ease-panel: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-space-grotesk), sans-serif;
+@layer base {
+  :root {
+    color-scheme: dark;
+    /* 4px bakelite grain, used as a shared background layer */
+    --grain: radial-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-panel);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-panel);
+    background-image: var(--grain);
+    background-size: 4px 4px;
+    color: var(--color-ivory);
+    font-family: var(--font-text);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Browser surfaces themed from the panel, not left at defaults */
+  ::selection {
+    background: var(--color-lamp);
+    color: var(--color-panel);
+  }
+  :root { accent-color: var(--color-lamp); caret-color: var(--color-lamp); }
+
+  * { scrollbar-width: thin; scrollbar-color: var(--color-panel-edge) var(--color-panel-recess); }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: var(--color-panel-recess); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-panel-edge);
+    border: 2px solid var(--color-panel-recess);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #554737; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lamp);
+    outline-offset: 2px;
+  }
+
+  a { cursor: pointer; text-underline-offset: 0.22em; text-decoration-thickness: from-font; }
+
+  /* Every figure on the panel reads against the same scale */
+  :where(h1, h2, h3, h4, .fig, th, td, input, output) { font-variant-numeric: tabular-nums; }
+
+  :where(h1, h2, h3, h4) {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  :where(p) { text-wrap: pretty; }
 }
 
-a {
-  cursor: pointer;
+@layer components {
+  /* ---- Engraved ivory label plate ---- */
+  .plate {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: var(--color-ivory);
+    color: var(--color-panel);
+  }
+
+  /* ---- Small caps panel legend ---- */
+  .legend {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ivory-mute);
+  }
+
+  /* ---- Illuminated key: the primary action ---- */
+  .key {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--color-lamp);
+    color: var(--color-panel);
+    box-shadow:
+      inset 0 -3px 0 rgba(0, 0, 0, 0.38),
+      0 2px 10px rgba(0, 0, 0, 0.45),
+      0 0 26px -6px rgba(240, 180, 41, 0.5);
+    transition:
+      background-color 180ms var(--ease-panel),
+      box-shadow 180ms var(--ease-panel),
+      transform 120ms var(--ease-panel);
+  }
+  .key:hover { background: var(--color-lamp-hot); box-shadow: inset 0 -3px 0 rgba(0,0,0,.38), 0 2px 10px rgba(0,0,0,.45), 0 0 34px -4px rgba(240,180,41,.72); }
+  .key:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.38), 0 1px 4px rgba(0,0,0,.45); }
+  .key:disabled, .key[aria-disabled="true"] {
+    background: var(--color-lamp-dim); color: #3a3028; cursor: not-allowed;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,.3);
+  }
+
+  /* ---- Unlit key: secondary action ---- */
+  .key-dark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ivory);
+    border: 1px solid #6b5b4a;
+    background: transparent;
+    transition: border-color 180ms var(--ease-panel), background-color 180ms var(--ease-panel), color 180ms var(--ease-panel);
+  }
+  .key-dark:hover { border-color: var(--color-brass-lit); background: rgba(224, 181, 103, 0.09); }
+  .key-dark:active { transform: translateY(1px); }
+
+  /* ---- Bolted sub-panel: the only container, never a rounded card ---- */
+  .subpanel {
+    background: var(--color-panel-raise);
+    border: 1px solid var(--color-panel-edge);
+  }
+
+  /* ---- Recessed field: a cut-out in the panel face ---- */
+  .recess {
+    background-color: var(--color-panel-recess);
+    background-image: var(--grain);
+    background-size: 4px 4px;
+    box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.55);
+  }
+
+  /* ---- Panel seam ---- */
+  .seam { background: linear-gradient(90deg, transparent, var(--color-panel-edge) 12%, var(--color-panel-edge) 88%, transparent); height: 1px; }
+
+  /* ---- Recessed input slot with brass surround ---- */
+  .slot {
+    background: var(--color-panel-deep);
+    border: 1px solid var(--color-panel-edge);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+    color: var(--color-ivory);
+    transition: border-color 160ms var(--ease-panel), box-shadow 160ms var(--ease-panel);
+  }
+  .slot::placeholder { color: var(--color-ivory-faint); }
+  .slot:hover { border-color: #55473a; }
+  .slot:focus { outline: none; border-color: var(--color-brass); box-shadow: inset 0 2px 8px rgba(0,0,0,.6), 0 0 0 2px rgba(192, 138, 46, 0.3); }
+  .slot[aria-invalid="true"] { border-color: var(--color-danger); box-shadow: inset 0 2px 8px rgba(0,0,0,.6), 0 0 0 2px rgba(224, 90, 75, 0.22); }
+
+  /* ---- Engraved plate: the inverted field's container ---- */
+  .engraved {
+    background: #e7dfcd;
+    border: 1px solid #c5b89b;
+    color: var(--color-panel);
+  }
+  .engraved-key {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--color-panel);
+    color: var(--color-ivory);
+    transition: background-color 180ms var(--ease-panel), transform 120ms var(--ease-panel);
+  }
+  .engraved-key:hover { background: #352b23; }
+  .engraved-key:active { transform: translateY(1px); }
+
+  /* ---- Lamp pip ---- */
+  .lamp { background: var(--color-lamp); box-shadow: 0 0 10px -1px rgba(240, 180, 41, 0.75); }
+  .lamp-off { background: #3a322a; }
+}
+
+@layer utilities {
+  .grain { background-image: var(--grain); background-size: 4px 4px; }
+  .measure { max-width: 68ch; }
+
+  /* One container for every surface. Fixes the 768-1280px collapse. */
+  .shell {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 0.45rem + 2.5vw, 3rem);
+  }
+
+  /* The one authored entrance. Nothing is hidden unless JS has decided it is
+     below the fold and can therefore be scrolled to; everything else paints
+     visible on the first frame. */
+  .reveal { transition: opacity 620ms var(--ease-panel), transform 620ms var(--ease-panel); }
+  .reveal[data-hidden="true"] { opacity: 0; transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-hidden="true"] { opacity: 1 !important; transform: none !important; }
 }

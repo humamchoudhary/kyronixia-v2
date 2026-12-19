@@ -1,20 +1,34 @@
 import Link from "next/link";
 import type { ArticleItem } from "@/types";
+import ArticleCoverImage from "./ArticleCoverImage";
 
-interface Props {
-  article: ArticleItem;
-}
-
-const FeaturedArticle = ({ article }: Props) => {
+export default function FeaturedArticle({ article }: { article: ArticleItem }) {
   return (
-    <Link href={`/articles/${article.id}`}>
-      <div className="bg-neutral-50 rounded-lg xl:p-8 group transition-colors duration-300 hover:bg-neutral-100">
-        <h2 className="text-3xl font-bold text-neutral-800">{article.title}</h2>
-        <p className="text-neutral-600 mt-2">{article.excerpt}</p>
-        <p className="text-neutral-500 text-sm mt-4">{article.date}</p>
+    <Link
+      href={`/articles/${article.id}`}
+      className="group subpanel grid gap-6 p-5 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-10"
+    >
+      <div className="lg:col-span-5">
+        <ArticleCoverImage
+          src={article.coverImage}
+          alt={article.title}
+          slug={article.id}
+          no={article.no}
+          className="aspect-[13/8]"
+        />
+      </div>
+      <div className="lg:col-span-7">
+        <span className="legend text-[9px]">Latest</span>
+        <h2 className="mt-3 font-display text-[clamp(1.5rem,1.1rem+1.5vw,2.25rem)] font-black leading-[1.05] text-ivory transition-colors duration-200 group-hover:text-lamp">
+          {article.title}
+        </h2>
+        {article.excerpt ? (
+          <p className="mt-4 measure text-[0.98rem] leading-relaxed text-ivory-dim">
+            {article.excerpt}
+          </p>
+        ) : null}
+        <span className="legend mt-5 block text-[9px]">{article.date}</span>
       </div>
     </Link>
   );
-};
-
-export default FeaturedArticle;
+}

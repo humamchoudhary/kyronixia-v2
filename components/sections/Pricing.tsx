@@ -1,5 +1,9 @@
-interface Plan {
-  id: number;
+import Link from "next/link";
+import { Check } from "lucide-react";
+import Reveal from "../Reveal";
+
+type Plan = {
+  no: string;
   name: string;
   price: number;
   currency: string;
@@ -7,174 +11,194 @@ interface Plan {
   bestFor: string;
   popular: boolean;
   features: string[];
-}
+};
 
-const PricingCard = ({ plan }: { plan: Plan }) => {
+const plans: Plan[] = [
+  {
+    no: "01",
+    name: "Starter",
+    price: 50,
+    currency: "£",
+    period: "per month",
+    bestFor: "New businesses and entrepreneurs getting started.",
+    popular: false,
+    features: [
+      "2 user seats",
+      "Up to 500 marketing contacts",
+      "3 marketing campaigns",
+      "Up to 500 chatbot conversations / mo",
+      "Full API access",
+      "Basic analytics and reporting",
+      "Email support",
+    ],
+  },
+  {
+    no: "02",
+    name: "Growth",
+    price: 100,
+    currency: "£",
+    period: "per month",
+    bestFor: "Growing businesses ready to automate and scale.",
+    popular: true,
+    features: [
+      "Everything in Starter",
+      "Up to 10 user seats",
+      "Up to 1,000 marketing contacts",
+      "5 marketing campaigns",
+      "Up to 1,000 chatbot conversations / mo",
+      "Full API access",
+      "Advanced analytics and reporting",
+      "Priority email and chat support",
+    ],
+  },
+  {
+    no: "03",
+    name: "Scale",
+    price: 500,
+    currency: "£",
+    period: "per month",
+    bestFor: "Established companies needing advanced features.",
+    popular: false,
+    features: [
+      "Everything in Growth",
+      "Up to 100 user seats",
+      "Up to 5,000 marketing contacts",
+      "10 marketing campaigns",
+      "Unlimited chatbot conversations",
+      "Full API access",
+      "Custom reporting dashboards",
+      "External application integrations",
+      "Dedicated account manager",
+    ],
+  },
+];
+
+function PlanPanel({ plan }: { plan: Plan }) {
   return (
-    <div className="relative flex flex-col p-[20px] xl:p-[30px]  bg-foreground-sec rounded-[20px]  w-[400px]">
+    <div
+      className={`relative flex h-full flex-col bg-ivory p-6 text-panel sm:p-7 ${
+        plan.popular ? "ring-2 ring-panel" : "ring-1 ring-[#c5b89b]"
+      }`}
+    >
       {plan.popular && (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-6 py-2 rounded-full text-sm font-medium">
-          Most Popular
-        </div>
+        <span className="absolute -top-[11px] left-6 bg-panel px-3 py-1 font-display text-[9px] font-bold uppercase tracking-[0.16em] text-ivory">
+          Most chosen
+        </span>
       )}
 
-      <p className="font-medium text-xl text-white">{plan.name}</p>
+      <div className="flex items-baseline justify-between">
+        <h3 className="font-display text-[1.2rem] font-bold">{plan.name}</h3>
+        <span className="font-display text-[10px] font-bold tracking-[0.2em] text-[#685b49]">
+          PL {plan.no}
+        </span>
+      </div>
 
-      <div className="flex flex-row gap-2.5 items-end mt-2">
-        <p className="font-bold text-[40px] leading-10 text-white">
+      <div className="mt-4 flex items-baseline gap-2.5">
+        <span className="font-display text-[2.9rem] font-black leading-none">
           {plan.currency}
           {plan.price}
-        </p>
-        <p className="font-light text-xs">{plan.period}</p>
+        </span>
+        <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#685b49]">
+          {plan.period}
+        </span>
       </div>
 
-      <p className="font-light text-xs mt-2">
-        <strong className="font-bold">Best for:</strong> {plan.bestFor}
-      </p>
+      <p className="mt-3 text-[0.9rem] leading-relaxed text-[#4a4134]">{plan.bestFor}</p>
 
-      <button
-        className={`border border-white rounded-full flex items-center justify-center mt-5  ${plan.popular ? "bg-white hover:bg-transparent" : "bg-transparent hover:bg-white"}  transition-all duration-150 hover:cursor-pointer group`}
+      <Link
+        href="/#contact"
+        className={`mt-6 block px-5 py-3.5 text-center text-[12px] ${
+          plan.popular
+            ? "engraved-key"
+            : "border border-panel font-display font-bold uppercase tracking-[0.1em] transition-colors duration-200 hover:bg-panel hover:text-ivory"
+        }`}
       >
-        <p
-          className={`font-light text-xs py-3 ${plan.popular ? "text-foreground group-hover:text-white" : "text-white group-hover:text-foreground"}  transition-all duration-150 cursor-pointer`}
-        >
-          Get Started
-        </p>
-      </button>
+        Get started
+      </Link>
 
-      <div className="flex flex-row gap-4 items-center justify-center my-5">
-        <div className="bg-foreground-light opacity-70 w-full h-px" />
-        <p className="text-xs font-light text-gray-300 whitespace-nowrap">
-          Features
-        </p>
-        <div className="bg-foreground-light opacity-70 w-full h-px" />
+      <div className="my-6 flex items-center gap-3">
+        <span className="h-px flex-1 bg-[#c5b89b]" aria-hidden />
+        <span className="font-display text-[9px] font-bold uppercase tracking-[0.18em] text-[#685b49]">
+          Included
+        </span>
+        <span className="h-px flex-1 bg-[#c5b89b]" aria-hidden />
       </div>
 
-      <div className="flex flex-col gap-3 items-start">
-        {plan.features.map((feature, index) => (
-          <div key={index} className="flex flex-row gap-3 items-start">
-            <div className="w-min bg-foreground-light rounded-full p-1 mt-0.5 shrink-0">
-              <svg
-                width={12}
-                height={12}
-                viewBox="0 0 8 8"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M6.66671 2L3.00004 5.66667L1.33337 4"
-                  stroke="#171717"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-            <p className="text-sm">{feature}</p>
-          </div>
+      <ul className="flex flex-col gap-2.5">
+        {plan.features.map((f) => (
+          <li key={f} className="flex items-start gap-3 text-[0.9rem] leading-snug text-[#4a4134]">
+            <Check size={14} strokeWidth={2.5} className="mt-[3px] shrink-0 text-[#8a5f17]" aria-hidden />
+            <span>{f}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
-};
+}
+
 export default function Pricing() {
-  const pricingPlans = [
-    {
-      id: 1,
-      name: "Starter",
-      price: 50,
-      currency: "£",
-      period: "per month",
-      bestFor: "New businesses and entrepreneurs getting started.",
-      popular: false,
-      features: [
-        "2 User Seats",
-        "Up to 500 Marketing Contacts",
-        "3 Marketing Campaign",
-        "Up to 500 Chatbot Conversations/mo",
-        "Full API Access",
-        "Basic Analytics & Reporting",
-        "Email Support",
-      ],
-    },
-    {
-      id: 2,
-      name: "Growth",
-      price: 100,
-      currency: "£",
-      period: "per month",
-      bestFor: "Growing businesses ready to automate and scale.",
-      popular: true,
-      features: [
-        "Everything from Starter",
-        "Up to 10 User Seats",
-        "Up to 1,000 Marketing Contacts",
-        "5 Marketing Campaign",
-        "Up to 1,000 Chatbot Conversations/mo",
-        "Full API Access",
-        "Advanced Analytics & Reporting",
-        "Priority Email & Chat Support",
-      ],
-    },
-    {
-      id: 3,
-      name: "Scale",
-      price: 500,
-      currency: "£",
-      period: "per month",
-      bestFor: "Established companies needing advanced features.",
-      popular: false,
-      features: [
-        "Everything from Growth",
-        "Up To 100 User Seats",
-        "Up to 5,000 Marketing Contacts",
-        "10 Marketing Campaign",
-        "Unlimited Chatbot Conversations",
-        "Full API Access",
-        "Custom Reporting Dashboards",
-        "External Application Integrations",
-        "Dedicated Account Manager",
-      ],
-    },
-  ];
-
   return (
-    <section
-      id="pricing"
-      className="w-full min-h-screen flex flex-col items-center bg-foreground relative text-white"
-    >
-      <div className="xl:w-7xl w-2xs flex flex-col items-center justify-center h-full gap-[30px] py-28 z-1">
-        <div className="flex flex-col items-center gap-3.5">
-          <h2 className="xl:text-[40px] text-lg font-bold">Pricing</h2>
-          <p className="text-xl font-light text-center xl:w-[782px]">
-            Simple, transparent pricing to power your business growth
-          </p>
-        </div>
-        <div className="flex flex-row flex-wrap gap-[38px] w-full h-full mt-[60px]">
-          {pricingPlans.map((plan) => (
-            <PricingCard key={plan.id} plan={plan} />
+    <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+      <div className="shell">
+        <div className="relative bg-[#e7dfcd] px-6 py-14 text-panel shadow-[0_1px_0_rgba(239,231,214,.06)] ring-1 ring-brass-deep sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+          {/* bolted at the four corners, like every other plate on this panel */}
+          {[
+            "left-3 top-3",
+            "right-3 top-3",
+            "left-3 bottom-3",
+            "right-3 bottom-3",
+          ].map((pos) => (
+            <span
+              key={pos}
+              aria-hidden
+              className={`pointer-events-none absolute ${pos} size-[9px] rounded-full`}
+              style={{
+                background:
+                  "radial-gradient(circle at 34% 30%,var(--color-brass-lit) 0%,var(--color-brass) 46%,var(--color-brass-deep) 100%)",
+                boxShadow: "inset 0 -1px 1px rgba(0,0,0,.45)",
+              }}
+            />
           ))}
+        <Reveal>
+          <h2
+            id="pricing-title"
+            className="font-display text-[clamp(2rem,1.1rem+3.6vw,3.5rem)] font-black leading-[0.98]"
+          >
+            What the exchange costs.
+          </h2>
+          <p className="mt-5 measure text-[clamp(0.95rem,0.88rem+0.3vw,1.125rem)] leading-relaxed text-[#4a4134]">
+            Three plans on the same scale, so you can read them against each other. Full API
+            access on all three.
+          </p>
+        </Reveal>
 
-          <div className="relative flex flex-col p-[30px]  bg-foreground-sec rounded-[20px]  w-full items-center">
-            <p className="font-medium text-[32px] text-white">Enterprise</p>
-
-            <p className="font-bold text-xs ">Looking for a custom solution?</p>
-            <p className="xl:w-[585px] text-center my-[30px] font-light text-xs">
-              For large-scale deployments with unique requirements, including
-              bespoke integrations, custom feature development, and
-              service-level agreements (SLAs).
-            </p>
-
-            <button
-              className={`border border-white rounded-full flex items-center justify-center xl:px-[130px] px-9 bg-white hover:bg-transparent transition-all duration-150 hover:cursor-pointer group`}
-            >
-              <p
-                className={`font-light text-xs py-3 text-foreground group-hover:text-white  transition-all duration-150 cursor-pointer`}
-              >
-                Contact Sales
-              </p>
-            </button>
+        <Reveal delay={80}>
+          <div className="mt-12 grid gap-5 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
+            {plans.map((p) => (
+              <PlanPanel key={p.no} plan={p} />
+            ))}
           </div>
+        </Reveal>
+
+        <Reveal delay={140}>
+          <div className="mt-5 flex flex-col items-start gap-6 bg-panel p-6 text-ivory sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <div className="flex items-baseline gap-3">
+                <h3 className="font-display text-[1.45rem] font-bold">Enterprise</h3>
+                <span className="font-display text-[10px] font-bold tracking-[0.2em] text-ivory-faint">
+                  PL 04
+                </span>
+              </div>
+              <p className="mt-3 max-w-[46rem] text-[0.95rem] leading-relaxed text-ivory-dim">
+                For large-scale deployments with unique requirements — bespoke integrations,
+                custom feature development and service-level agreements. Priced on scope.
+              </p>
+            </div>
+            <Link href="/get-quote?line=PL-04" className="key shrink-0 px-7 py-4 text-[12px]">
+              Contact sales
+            </Link>
+          </div>
+        </Reveal>
         </div>
       </div>
     </section>

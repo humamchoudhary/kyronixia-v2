@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+/** User input lands in HTML email bodies; escape it. */
+const esc = (v: unknown) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string,
+  );
+
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, company, solution, details } = await request.json();
+    const raw = await request.json();
+    const { name, email, company, solution, details } = raw;
 
     // Validate required fields
     if (!name || !email || !solution || !details) {
@@ -29,7 +36,7 @@ export async function POST(request: NextRequest) {
       from:
         process.env.EMAIL_FROM || `"Quote Form" <${process.env.EMAIL_USER}>`,
       to: process.env.ADMIN_EMAIL, // Admin email from environment variables
-      subject: `New Quote Request: ${solution}`,
+      subject: `New Quote Request: ${esc(solution)}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #333; border-bottom: 2px solid #0070f3; padding-bottom: 10px;">
@@ -42,25 +49,25 @@ export async function POST(request: NextRequest) {
             <table style="width: 100%; border-collapse: collapse;">
               <tr>
                 <td style="padding: 8px 0; border-bottom: 1px solid #ddd;"><strong>Name:</strong></td>
-                <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">${name}</td>
+                <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">${esc(name)}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; border-bottom: 1px solid #ddd;"><strong>Email:</strong></td>
-                <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">${email}</td>
+                <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">${esc(email)}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; border-bottom: 1px solid #ddd;"><strong>Company:</strong></td>
-                <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">${company || "Not provided"}</td>
+                <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">${company ? esc(company) : "Not provided"}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; border-bottom: 1px solid #ddd;"><strong>Solution:</strong></td>
-                <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">${solution}</td>
+                <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">${esc(solution)}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; border-bottom: 1px solid #ddd;"><strong>Project Details:</strong></td>
                 <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">
                   <div style="white-space: pre-wrap; background-color: white; padding: 10px; border-radius: 3px; margin-top: 5px;">
-                    ${details}
+                    ${esc(details)}
                   </div>
                 </td>
               </tr>
@@ -88,9 +95,9 @@ export async function POST(request: NextRequest) {
       subject: "Thank you for your quote request!",
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #333;">Thank you for your interest, ${name}!</h2>
+          <h2 style="color: #333;">Thank you for your interest, ${esc(name)}!</h2>
           
-          <p>We've received your quote request for <strong>${solution}</strong> and will review it shortly.</p>
+          <p>We've received your quote request for <strong>${esc(solution)}</strong> and will review it shortly.</p>
           
           <div style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; margin: 20px 0;">
             <p><strong>What happens next:</strong></p>
@@ -103,15 +110,15 @@ export async function POST(request: NextRequest) {
           
           <p><strong>Request Summary:</strong></p>
           <ul>
-            <li><strong>Solution:</strong> ${solution}</li>
-            ${company ? `<li><strong>Company:</strong> ${company}</li>` : ""}
+            <li><strong>Solution:</strong> ${esc(solution)}</li>
+            ${company ? `<li><strong>Company:</strong> ${esc(company)}</li>` : ""}
           </ul>
           
           <p>If you have any immediate questions, feel free to reply to this email.</p>
           
           <p style="margin-top: 30px; color: #666; font-size: 14px;">
             Best regards,<br>
-            Your Company Team
+            The Kyronixia team
           </p>
         </div>
       `,

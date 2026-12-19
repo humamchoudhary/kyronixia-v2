@@ -1,0 +1,56 @@
+<!-- @dsCard height=300 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--surface-base, #FFFFFF); }
+  .cover { display: block; width: 960px; height: 300px; }
+  .ink     { fill: var(--surface-ink, #1B263B); }
+  .ember   { fill: var(--brand-ember, #A8491A); }
+  .graph   { fill: var(--brand-graphite, #2E3A52); }
+  .slate   { fill: var(--ink-secondary, #49536A); }
+  .ground  { fill: var(--surface-base, #FFFFFF); }
+  .sq      { rx: var(--radius-none, 0px); }
+  .name    { fill: var(--ink-primary, #121926); font-family: Archivo, "Helvetica Neue", Arial, sans-serif; font-size: 72px; font-weight: 700; letter-spacing: -0.02em; }
+  .tag     { fill: var(--ink-muted, #626C80); font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 400; }
+</style>
+</head>
+<body>
+<!--
+  Derivation
+  Blocks: surface-ink slab 200×300 (bleeds top+bottom) · brand-ember 128×140 · ink-secondary 136×140 · brand-graphite 272×152 — gaps space-2 (8px), all sides multiples of space-1 (4px).
+  Arrangement: one tall ink slab with three satellites bleeding off the top and right edge — a structure with parts set into it, not a swatch row; the whole box sits right of x=480.
+  Pattern: the oversized full stop. The logo is "kyro." and the dot means finished, so an 88px ember disc is cut by the ink slab and set into the structure, with a 32px-pitch dot grid of ground colour over the graphite block — the brand's own glyph used as shape, which no generic system would land on.
+  Scales: pitch 32px = space-8, dot r=4 = space-1, gaps space-2, insets space-12/space-14, corners radius-none throughout (radius-full only for the discs).
+-->
+<svg class="cover" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kyronixia — built to last.">
+  <rect class="ground" x="0" y="0" width="960" height="300"/>
+
+  <clipPath id="slab"><rect x="480" y="0" width="200" height="300"/></clipPath>
+
+  <!-- structure -->
+  <rect class="ink sq"   x="480" y="0"   width="200" height="300"/>
+  <rect class="ember sq" x="688" y="0"   width="128" height="140"/>
+  <rect class="slate sq" x="824" y="0"   width="136" height="140"/>
+  <rect class="graph sq" x="688" y="148" width="272" height="152"/>
+
+  <!-- the full stop, set into the slab -->
+  <circle class="ember" cx="680" cy="150" r="88" clip-path="url(#slab)"/>
+
+  <!-- dot grid at space-8 pitch -->
+  <g class="ground">
+    <circle cx="704" cy="164" r="4"/><circle cx="736" cy="164" r="4"/><circle cx="768" cy="164" r="4"/><circle cx="800" cy="164" r="4"/><circle cx="832" cy="164" r="4"/><circle cx="864" cy="164" r="4"/><circle cx="896" cy="164" r="4"/><circle cx="928" cy="164" r="4"/>
+    <circle cx="704" cy="196" r="4"/><circle cx="736" cy="196" r="4"/><circle cx="768" cy="196" r="4"/><circle cx="800" cy="196" r="4"/><circle cx="832" cy="196" r="4"/><circle cx="864" cy="196" r="4"/><circle cx="896" cy="196" r="4"/><circle cx="928" cy="196" r="4"/>
+    <circle cx="704" cy="228" r="4"/><circle cx="736" cy="228" r="4"/><circle cx="768" cy="228" r="4"/><circle cx="800" cy="228" r="4"/><circle cx="832" cy="228" r="4"/><circle cx="864" cy="228" r="4"/><circle cx="896" cy="228" r="4"/><circle cx="928" cy="228" r="4"/>
+    <circle cx="704" cy="260" r="4"/><circle cx="736" cy="260" r="4"/><circle cx="768" cy="260" r="4"/><circle cx="800" cy="260" r="4"/><circle cx="832" cy="260" r="4"/><circle cx="864" cy="260" r="4"/><circle cx="896" cy="260" r="4"/><circle cx="928" cy="260" r="4"/>
+  </g>
+
+  <text class="name" x="56" y="212">Kyronixia</text>
+  <text class="tag"  x="56" y="246">Business systems for small teams. Built to last.</text>
+</svg>
+</body>
+</html>

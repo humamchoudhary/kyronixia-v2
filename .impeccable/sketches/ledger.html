@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Chivo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:900px;overflow:hidden;font-family:Archivo,sans-serif;background:#6B2F2A;color:#1B1A17;position:relative}
+.book{position:absolute;inset:26px 58px 26px 118px;background:#F4EFE2;box-shadow:0 26px 60px rgba(0,0,0,.42);display:flex}
+.page{flex:1;padding:30px 36px;position:relative;
+background-image:repeating-linear-gradient(0deg,transparent 0 37px,#8FA7C4 37px 38px);background-position:0 78px}
+.page.l{border-right:2px solid #C9BFA8;box-shadow:inset -22px 0 28px -22px rgba(0,0,0,.35)}
+.page.r{box-shadow:inset 22px 0 28px -22px rgba(0,0,0,.35)}
+.tabs{position:absolute;left:0;top:26px;bottom:26px;width:62px;display:flex;flex-direction:column;gap:9px;padding-top:150px}
+.tab{background:#C9A227;color:#1B1A17;font-family:Chivo,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;
+text-transform:uppercase;padding:14px 6px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.tab.a{background:#B3382C;color:#F4EFE2}
+.mark{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.hdr{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1B1A17;padding-bottom:9px}
+.cap{font-family:Chivo,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7A6E58}
+.rows{margin-top:16px}
+.row{display:flex;justify-content:space-between;align-items:baseline;height:38px;font-size:17px}
+.row .amt{font-variant-numeric:tabular-nums;font-weight:600}
+.red{color:#B3382C}
+.tot{display:flex;justify-content:space-between;align-items:baseline;height:46px;font-size:19px;font-weight:800;
+border-top:2px solid #1B1A17;border-bottom:4px double #1B1A17;margin-top:6px}
+h1{font-family:Chivo,sans-serif;font-size:56px;line-height:.98;font-weight:900;letter-spacing:-.03em;margin-top:14px}
+h1 em{font-style:normal;color:#B3382C}
+.sub{margin-top:16px;font-size:16px;line-height:1.5;color:#4A463C;max-width:430px}
+.btn{margin-top:24px;display:inline-block;background:#B3382C;color:#F4EFE2;font-family:Chivo,sans-serif;font-weight:700;
+font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:15px 26px}
+.btn2{margin-left:8px;display:inline-block;border:1.5px solid #1B1A17;font-family:Chivo,sans-serif;font-weight:700;
+font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:15px 26px}
+.foot{position:absolute;left:36px;right:36px;bottom:24px;display:flex;justify-content:space-between;border-top:1px solid #C9BFA8;padding-top:10px}
+.f{text-align:center}
+.f .n{font-family:Chivo,sans-serif;font-size:32px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.f .t{font-family:Chivo,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7A6E58;margin-top:5px}
+</style></head><body>
+<div class="tabs"><div class="tab a">Hub</div><div class="tab">Solutions</div><div class="tab">Pricing</div><div class="tab">Writing</div></div>
+<div class="book">
+<div class="page l">
+<div class="hdr"><div><div class="mark">kyro.</div><div class="cap">Folio 01 &mdash; what you pay now</div></div><div class="cap">Per month</div></div>
+<div class="rows">
+<div class="row"><span>CRM</span><span class="amt">39.00</span></div>
+<div class="row"><span>Email marketing</span><span class="amt">52.00</span></div>
+<div class="row"><span>Chat widget</span><span class="amt">29.00</span></div>
+<div class="row"><span>SEO tool</span><span class="amt">79.00</span></div>
+<div class="row"><span>Analytics</span><span class="amt">45.00</span></div>
+<div class="row"><span>Automation</span><span class="amt">60.00</span></div>
+<div class="row"><span>Six logins, six invoices</span><span class="amt red">&mdash;</span></div>
+<div class="tot"><span>Carried forward</span><span class="amt red">304.00</span></div>
+</div>
+<div class="foot">
+<div class="f"><div class="n">50+</div><div class="t">Clients</div></div>
+<div class="f"><div class="n">5+</div><div class="t">Years</div></div>
+<div class="f"><div class="n">150+</div><div class="t">Projects</div></div>
+</div>
+</div>
+<div class="page r">
+<div class="hdr"><div class="cap">Folio 02 &mdash; what it becomes</div><div class="cap">Per month</div></div>
+<h1>Six books.<br><em>One entry.</em></h1>
+<div class="sub">Kyro Hub consolidates all six into a single platform with full API access on every plan &mdash; and the company behind it builds the parts it doesn't cover.</div>
+<div class="rows" style="margin-top:28px">
+<div class="row"><span>Kyro Hub &mdash; Growth</span><span class="amt">100.00</span></div>
+<div class="tot"><span>Balance</span><span class="amt">100.00</span></div>
+</div>
+<div><span class="btn">Book a consultation</span><span class="btn2">Open Hub</span></div>
+</div>
+</div></body></html>

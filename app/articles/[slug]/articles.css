@@ -1,64 +1,73 @@
-@import "tailwindcss";
-
-@layer base {
-  /* Base article container */
-  .article {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-3, 0.75rem);
-    font-size: var(--text-lg, 1.125rem);
-    letter-spacing: var(--tracking-wide, 0.025em);
-    margin-bottom: var(--spacing-20, 5rem);
-  }
-
-  /* Headings */
-  .article > h1 {
-    font-size: var(--text-4xl, 2.25rem);
-    letter-spacing: var(--tracking-tight, -0.015em);
-    font-weight: bold;
-  }
-
-  .article > h2 {
-    font-size: var(--text-3xl, 1.875rem);
-    letter-spacing: var(--tracking-tight, -0.015em);
-  }
-
-  /* Lists */
-  .article > ol {
-    list-style-type: decimal;
-    display: flex;
-    flex-direction: column;
-    margin-inline: var(--spacing-10, 2.5rem);
-    gap: var(--spacing-2, 0.5rem);
-  }
-
-  .article > ul {
-    list-style-type: disc;
-    display: flex;
-    flex-direction: column;
-    margin-inline: var(--spacing-10, 2.5rem);
-    gap: var(--spacing-2, 0.5rem);
-  }
-
-  /* Code blocks */
-  .article > pre {
-    background-color: var(--color-foreground-sec, rgb(10 10 10));
-    color: var(--color-neutral-50, rgb(250 250 250));
-    padding: var(--spacing-5, 1.25rem);
-    overflow: scroll;
-  }
-
-  /* Blockquotes */
-  .article > blockquote {
-    padding-left: var(--spacing-5, 1.25rem);
-    font-style: italic;
-    border-left: 2px solid var(--color-neutral-600, rgb(82 82 82));
-    opacity: var(--opacity-40, 0.4);
-  }
-
-  /* Images inside paragraphs */
-  .article > p > img {
-    width: var(--w-1_2, 50%);
-    margin-inline: auto;
-  }
+.article {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ivory-dim);
+  max-width: 68ch;
 }
+
+.article > * + * { margin-top: 1.35em; }
+
+.article h2,
+.article h3 {
+  font-family: var(--font-display);
+  color: var(--color-ivory);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  scroll-margin-top: 6rem;
+}
+.article h2 { font-size: 1.75rem; font-weight: 800; margin-top: 2.6em; }
+.article h3 { font-size: 1.3rem; font-weight: 700; margin-top: 2em; }
+.article h2 + *, .article h3 + * { margin-top: 0.85em; }
+
+.article strong { color: var(--color-ivory); font-weight: 700; }
+.article em { color: var(--color-ivory); }
+
+.article a {
+  color: var(--color-lamp);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-lamp) 45%, transparent);
+  transition: text-decoration-color 160ms var(--ease-panel);
+}
+.article a:hover { text-decoration-color: var(--color-lamp); }
+
+.article ul, .article ol { padding-left: 1.4em; display: flex; flex-direction: column; gap: 0.55em; }
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+.article li::marker { color: var(--color-brass); }
+
+.article blockquote {
+  border-left: 2px solid var(--color-brass);
+  padding: 0.1em 0 0.1em 1.3em;
+  color: var(--color-ivory);
+  font-style: italic;
+}
+
+.article code {
+  font-size: 0.9em;
+  background: var(--color-panel-deep);
+  border: 1px solid var(--color-panel-edge);
+  padding: 0.12em 0.4em;
+  color: var(--color-brass-lit);
+}
+
+.article pre {
+  background: var(--color-panel-deep);
+  border: 1px solid var(--color-panel-edge);
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.article pre code { background: none; border: 0; padding: 0; color: var(--color-ivory); }
+
+.article img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-panel-edge);
+}
+
+.article hr { border: 0; height: 1px; background: var(--color-panel-edge); margin-block: 2.6em; }
+
+.article table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.article th, .article td { border: 1px solid var(--color-panel-edge); padding: 0.6em 0.8em; text-align: left; }
+.article th { color: var(--color-ivory); font-family: var(--font-display); font-weight: 700; }

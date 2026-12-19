@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Chivo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:900px;overflow:hidden;font-family:Archivo,sans-serif;position:relative;
+background:#1A1512;background-image:radial-gradient(rgba(255,255,255,.028) 1px,transparent 1px);background-size:4px 4px;color:#EFE7D6}
+.rail{position:absolute;top:0;left:0;right:0;height:66px;display:flex;align-items:center;justify-content:space-between;
+padding:0 42px;background:#211B17;border-bottom:1px solid #4A3E33;z-index:9}
+.mark{font-size:30px;font-weight:800;letter-spacing:-.03em;color:#EFE7D6}
+.nav{display:flex;gap:10px}
+.plate{background:#EFE7D6;color:#1A1512;font-family:Chivo,sans-serif;font-weight:700;font-size:12px;letter-spacing:.16em;padding:6px 13px;text-transform:uppercase}
+.key{background:#F0B429;color:#1A1512;font-family:Chivo,sans-serif;font-weight:900;font-size:13px;letter-spacing:.1em;padding:10px 18px;
+text-transform:uppercase;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),0 0 26px rgba(240,180,41,.3)}
+.hd{position:absolute;top:128px;left:64px;width:700px;z-index:6}
+h1{font-family:Chivo,sans-serif;font-size:76px;line-height:.95;font-weight:900;letter-spacing:-.03em;color:#EFE7D6}
+h1 em{font-style:normal;color:#F0B429}
+.sub{margin-top:22px;font-size:18px;line-height:1.5;color:#B8AC98;max-width:560px}
+.acts{margin-top:30px;display:flex;gap:12px;align-items:center}
+.k2{background:transparent;border:1px solid #6B5B4A;color:#EFE7D6;font-family:Chivo,sans-serif;font-weight:700;font-size:13px;
+letter-spacing:.1em;padding:14px 22px;text-transform:uppercase}
+.meters{position:absolute;top:140px;right:64px;width:460px;z-index:6;display:flex;flex-direction:column;gap:14px}
+.m{display:flex;align-items:center;gap:20px;background:#221C18;border:1px solid #403428;padding:16px 22px}
+.m .n{font-family:Chivo,sans-serif;font-weight:900;font-size:46px;line-height:1;color:#F0B429;font-variant-numeric:tabular-nums;min-width:118px}
+.m .l{font-family:Chivo,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9C9080;line-height:1.5}
+.field{position:absolute;left:0;right:0;bottom:0;height:430px;background:#15110E;border-top:1px solid #4A3E33}
+.lab{position:absolute;bottom:338px;left:0;right:0;text-align:center;font-family:Chivo,sans-serif;font-size:11px;
+letter-spacing:.3em;text-transform:uppercase;color:#7A6E5E;z-index:7}
+</style></head><body>
+<div class="field"></div>
+<svg width="1440" height="900" viewBox="0 0 1440 900" style="position:absolute;inset:0;z-index:5">
+<defs>
+<radialGradient id="lamp"><stop offset="0" stop-color="#F0B429" stop-opacity=".55"/><stop offset="1" stop-color="#F0B429" stop-opacity="0"/></radialGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0B567"/><stop offset=".5" stop-color="#C08A2E"/><stop offset="1" stop-color="#8A5F17"/></linearGradient>
+</defs>
+<g stroke="#000" stroke-opacity=".55" stroke-width="11" fill="none" stroke-linecap="round">
+<path d="M190 620 C 215 760, 520 760, 700 800"/><path d="M400 620 C 415 740, 580 768, 702 800"/>
+<path d="M610 620 C 615 710, 660 760, 712 798"/><path d="M830 620 C 826 710, 782 760, 730 798"/>
+<path d="M1040 620 C 1026 740, 862 768, 740 800"/><path d="M1250 620 C 1226 760, 922 760, 742 800"/>
+</g>
+<g stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M190 620 C 215 760, 520 760, 700 800" stroke="#C0392B"/>
+<path d="M400 620 C 415 740, 580 768, 702 800" stroke="#2E7D52"/>
+<path d="M610 620 C 615 710, 660 760, 712 798" stroke="#D9A441"/>
+<path d="M830 620 C 826 710, 782 760, 730 798" stroke="#2C5F8A"/>
+<path d="M1040 620 C 1026 740, 862 768, 740 800" stroke="#C0392B"/>
+<path d="M1250 620 C 1226 760, 922 760, 742 800" stroke="#2E7D52"/>
+</g>
+<g>
+<circle cx="190" cy="610" r="26" fill="#0D0A08"/><circle cx="190" cy="610" r="21" fill="url(#brass)"/><circle cx="190" cy="610" r="10" fill="#120E0B"/>
+<circle cx="400" cy="610" r="26" fill="#0D0A08"/><circle cx="400" cy="610" r="21" fill="url(#brass)"/><circle cx="400" cy="610" r="10" fill="#120E0B"/>
+<circle cx="610" cy="610" r="26" fill="#0D0A08"/><circle cx="610" cy="610" r="21" fill="url(#brass)"/><circle cx="610" cy="610" r="10" fill="#120E0B"/>
+<circle cx="830" cy="610" r="26" fill="#0D0A08"/><circle cx="830" cy="610" r="21" fill="url(#brass)"/><circle cx="830" cy="610" r="10" fill="#120E0B"/>
+<circle cx="1040" cy="610" r="26" fill="#0D0A08"/><circle cx="1040" cy="610" r="21" fill="url(#brass)"/><circle cx="1040" cy="610" r="10" fill="#120E0B"/>
+<circle cx="1250" cy="610" r="26" fill="#0D0A08"/><circle cx="1250" cy="610" r="21" fill="url(#brass)"/><circle cx="1250" cy="610" r="10" fill="#120E0B"/>
+</g>
+<g font-family="Chivo" font-size="12" letter-spacing="2.2" fill="#9C9080" text-anchor="middle">
+<text x="190" y="665">CHATBOTS</text><text x="400" y="665">MARKETING</text><text x="610" y="665">SEO</text>
+<text x="830" y="665">ANALYTICS</text><text x="1040" y="665">INTEGRATIONS</text><text x="1250" y="665">WORKFLOWS</text>
+</g>
+<g font-family="Chivo" font-size="11" letter-spacing="1.6" fill="#5E5447" text-anchor="middle">
+<text x="190" y="686">LN 01</text><text x="400" y="686">LN 02</text><text x="610" y="686">LN 03</text>
+<text x="830" y="686">LN 04</text><text x="1040" y="686">LN 05</text><text x="1250" y="686">LN 06</text>
+</g>
+<circle cx="720" cy="800" r="86" fill="url(#lamp)"/>
+<rect x="612" y="762" width="216" height="76" rx="3" fill="#EFE7D6"/>
+<text x="720" y="800" font-family="Chivo" font-size="27" font-weight="900" fill="#1A1512" text-anchor="middle">kyro.</text>
+<text x="720" y="821" font-family="Chivo" font-size="11" letter-spacing="3.4" fill="#5E5447" text-anchor="middle">HUB &mdash; EXCHANGE</text>
+<circle cx="648" cy="868" r="7" fill="#F0B429"/><circle cx="672" cy="868" r="7" fill="#F0B429"/>
+<circle cx="696" cy="868" r="7" fill="#F0B429"/><circle cx="720" cy="868" r="7" fill="#2E7D52"/>
+<circle cx="744" cy="868" r="7" fill="#F0B429"/><circle cx="768" cy="868" r="7" fill="#F0B429"/><circle cx="792" cy="868" r="7" fill="#3A322A"/>
+</svg>
+<div class="rail"><div class="mark">kyro.</div>
+<div class="nav"><span class="plate">Hub</span><span class="plate">Solutions</span><span class="plate">Pricing</span><span class="plate">Writing</span></div>
+<div class="key">Book a consultation</div></div>
+<div class="hd"><h1>Every line in your<br>business, <em>patched<br>to one panel.</em></h1>
+<div class="sub">Chatbots, marketing, SEO, analytics, integrations and workflows terminate in a single exchange &mdash; and the people who run it build whatever it doesn't cover.</div>
+<div class="acts"><div class="key">Book a consultation</div><div class="k2">Open the Hub &#8599;</div></div></div>
+<div class="meters">
+<div class="m"><div class="n">50+</div><div class="l">Clients and partners<br>on the board</div></div>
+<div class="m"><div class="n">5+</div><div class="l">Years operating</div></div>
+<div class="m"><div class="n">150+</div><div class="l">Projects delivered</div></div>
+</div>
+<div class="lab">Line field &mdash; six terminations, one exchange</div>
+</body></html>

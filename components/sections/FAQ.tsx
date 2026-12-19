@@ -1,101 +1,115 @@
 "use client";
-import { ChevronDown } from "lucide-react";
-import { useState } from "react";
 
-interface FAQTileProp {
-  question: string;
-  answer: string;
-  isOpen: boolean;
-  onToggle: () => void;
-}
+import { useId, useState } from "react";
+import { Plus } from "lucide-react";
+import Reveal from "../Reveal";
+import PanelHeading from "../PanelHeading";
 
-function FAQTile({ question, answer, isOpen, onToggle }: FAQTileProp) {
-  return (
-    <div className="flex flex-col">
-      <div
-        className="flex flex-row justify-between hover:cursor-pointer  mb-4"
-        onClick={onToggle}
-      >
-        <p className="font-bold text-lg xl:text-xl">{question}</p>
-        <ChevronDown
-          size={24}
-          className={`transition-all duration-150 ${isOpen && "rotate-180"}`}
-        />
-      </div>
-      <p
-        className={`w-full font-light ${isOpen ? "h-full " : "h-0"} max-sm:text-sm overflow-hidden transition-all duration-300`}
-      >
-        {answer}
-      </p>
-
-      <div className="w-full h-px bg-foreground-light opacity-20 mb-4 mt-2" />
-    </div>
-  );
-}
+const faqs = [
+  {
+    q: "What is Kyro Hub?",
+    a: "Kyro Hub is our all-in-one platform. It brings marketing automation, SEO, chatbots, analytics, integrations and a workflow engine into one place, with an API to connect your existing software.",
+  },
+  {
+    q: "What are your custom services?",
+    a: "Custom services are for the problems the platform doesn't solve. We design and build tailored web applications, mobile apps and complex software from the ground up.",
+  },
+  {
+    q: "Do you offer pre-built websites?",
+    a: "Yes. For businesses that need a professional site quickly, we offer a range of prebuilt website templates, each at a fixed price for rapid deployment.",
+  },
+  {
+    q: "Who do you typically work with?",
+    a: "Small and medium-sized enterprises. Our work is built to deliver enterprise-level results inside the goals and budgets of a growing business.",
+  },
+  {
+    q: "What is your project process like?",
+    a: "Collaborative and transparent. We start with discovery calls, move to planning and prototyping with your feedback, then build and launch the production solution.",
+  },
+  {
+    q: "How does your pricing work?",
+    a: "Prebuilt templates have a fixed price, custom projects are quoted on scope, and maintenance plans carry a static monthly or annual fee. Every proposal is itemised, with no hidden costs.",
+  },
+  {
+    q: "Do you provide support after launch?",
+    a: "Every project includes one month of free support, testing and maintenance. After that we offer fixed-price maintenance plans to keep your project secure and up to date.",
+  },
+];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(0);
-
-  const faqs = [
-    {
-      question: "What is Kyro Hub?",
-      answer:
-        "Kyro Hub is our all-in-one SaaS product. It's a central platform with powerful tools for marketing, SEO, and chatbots, complete with an API to integrate with your existing software and streamline your business operations.",
-    },
-    {
-      question: "What are your Custom Services?",
-      answer:
-        "Our Custom Services are for unique business challenges. We work directly with you to design and build tailored web applications, mobile apps, and complex software solutions from the ground up.",
-    },
-    {
-      question: "Do you offer pre-built websites?",
-      answer:
-        "Yes. For businesses needing a professional site quickly, we offer a range of prebuilt website templates, each with a fixed price for rapid and affordable deployment.",
-    },
-    {
-      question: "Who do you typically work with?",
-      answer:
-        "We specialize in helping Small to Medium-sized Enterprises (SMEs). Our solutions are designed to deliver enterprise-level results that fit the goals and budgets of growing businesses.",
-    },
-    {
-      question: "What is your project process like?",
-      answer:
-        "Our process is collaborative and transparent. We start with discovery calls, move to strategic planning and prototyping with your feedback, and finish with building and launching the final, production-ready solution.",
-    },
-    {
-      question: "How does your pricing work?",
-      answer:
-        "It's simple: prebuilt templates have a fixed price, custom projects are quoted based on scope, and maintenance plans come with a static monthly or annual fee. We provide clear proposals with no hidden costs.",
-    },
-    {
-      question: "Do you provide support after launch?",
-      answer:
-        "Absolutely. Every project includes one month of free support, testing, and maintenance. Afterward, we offer fixed-price maintenance plans to ensure your project remains secure and up-to-date.",
-    },
-  ];
+  const [open, setOpen] = useState<number | null>(0);
+  const uid = useId();
 
   return (
     <section
       id="faq"
-      className="w-full h-min flex flex-col items-center bg-background-sec relative"
+      aria-labelledby="faq-title"
+      className="recess scroll-mt-20 border-t border-panel-edge py-20 sm:py-24 lg:py-28"
     >
-      <div className="xl:w-7xl w-2xs flex xl:flex-row flex-col items-stretch justify-between gap-[30px] py-28 z-1">
-        <h2 className="font-bold xl:text-[40px] text-3xl">
-          Frequently Asked
-          <br />
-          Questions
-        </h2>
-        <div className="flex flex-col xl:w-[700px] xl:pl-16 border-l-foreground-light/50 xl:border-l">
-          {faqs.map((item, index) => {
-            return (
-              <FAQTile
-                {...item}
-                key={index}
-                isOpen={openIndex === index}
-                onToggle={() => setOpenIndex(index)}
-              />
-            );
-          })}
+      <div className="shell">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-4">
+            <PanelHeading
+              id="faq-title"
+              title={
+                <>
+                  Before you
+                  <br />
+                  throw the key.
+                </>
+              }
+            />
+          </Reveal>
+
+          <Reveal delay={80} className="lg:col-span-8">
+            <ul className="flex flex-col">
+              {faqs.map((item, i) => {
+                const isOpen = open === i;
+                return (
+                  <li key={item.q} className="border-t border-panel-seam last:border-b">
+                    <h3>
+                      <button
+                        type="button"
+                        onClick={() => setOpen(isOpen ? null : i)}
+                        aria-expanded={isOpen}
+                        aria-controls={`${uid}-panel-${i}`}
+                        id={`${uid}-btn-${i}`}
+                        className="flex w-full items-start justify-between gap-6 py-5 text-left"
+                      >
+                        <span
+                          className={`font-display text-[1.05rem] font-bold leading-snug transition-colors duration-200 sm:text-[1.15rem] ${
+                            isOpen ? "text-lamp" : "text-ivory"
+                          }`}
+                        >
+                          {item.q}
+                        </span>
+                        <Plus
+                          size={18}
+                          aria-hidden
+                          className={`mt-1 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                            isOpen ? "rotate-45 text-lamp" : "text-ivory-faint"
+                          }`}
+                        />
+                      </button>
+                    </h3>
+                    <div
+                      id={`${uid}-panel-${i}`}
+                      role="region"
+                      aria-labelledby={`${uid}-btn-${i}`}
+                      className="grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="measure pb-6 pr-8 text-[0.98rem] leading-relaxed text-ivory-dim">
+                          {item.a}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
         </div>
       </div>
     </section>

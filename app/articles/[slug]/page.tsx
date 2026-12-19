@@ -1,89 +1,123 @@
 import Link from "next/link";
-import { Metadata } from "next";
-import "./articles.css";
-import { getArticleData, getRelatedArticles } from "@/lib/articles";
+import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
+import "./articles.css";
+import { getAllArticles, getArticleData, getRelatedArticles } from "@/lib/articles";
 import ArticleSidebar from "@/components/ArticleSidebar";
 import ArticleCoverImage from "@/components/ArticleCoverImage";
+
+export async function generateStaticParams() {
+  return getAllArticles().map((a) => ({ slug: a.id }));
+}
 
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const articleData = await getArticleData(slug);
+  const article = await getArticleData(slug);
   return {
-    title: articleData.title,
-    description: articleData.excerpt,
-    keywords: [...articleData.categories, articleData.title],
+    title: article.title,
+    description: article.excerpt,
+    keywords: [...article.categories, article.title],
+    openGraph: { title: article.title, description: article.excerpt, type: "article" },
   };
 }
 
-const DEFAULT_IMAGE = "/images/fallback.svg";
-
-const Article = async ({ params }: { params: { slug: string } }) => {
+export default async function Article({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const articleData = await getArticleData(slug);
-  const relatedArticles = await getRelatedArticles(
-    slug,
-    articleData.categories,
-    articleData.title,
-  );
+  const article = await getArticleData(slug);
+  const related = getRelatedArticles(slug, article.categories, article.title);
 
   return (
-    <div className="flex flex-col w-full bg-background">
-      <section className="xl:w-7xl w-2xs  mx-auto min-h-screen flex flex-col items-center  relative px-4 sm:px-6 lg:px-8">
-        {/* Header with back button and date */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center w-full  mt-20 sm:mt-32 lg:mt-52 gap-4 sm:gap-0 mb-8">
+    <article className="pt-28 lg:pt-32">
+      <div className="shell">
+        <div className="flex items-center justify-between gap-4 border-b border-panel-seam pb-5">
           <Link
-            href={"/articles"}
-            className="flex flex-row gap-1 items-center hover:opacity-70 transition-opacity"
+            href="/articles"
+            className="inline-flex min-h-[26px] items-center gap-2 py-[3px] text-[0.9rem] text-ivory-dim transition-colors hover:text-lamp"
           >
-            <ArrowLeft size={20} className="w-4 h-4 sm:w-5 sm:h-5" />
-            <p className="text-sm sm:text-base">back to home</p>
+            <ArrowLeft size={16} aria-hidden />
+            All writing
           </Link>
-          <p className="text-sm sm:text-base text-gray-600">
-            {articleData.date.toString()}
-          </p>
+          <span className="legend text-[9px]">
+            {article.date} · {article.readingTime} min read
+          </span>
         </div>
 
-        {/* Article header */}
-        <div className="flex flex-col justify-center w-full  mb-8 lg:mb-12">
-          <p className="font-light leading-none text-sm sm:text-base mb-2">
-            {articleData.categories.map((item, index) => {
-              return `${item}${articleData.categories.length - 1 === index ? "" : ", "}`;
-            })}
-          </p>
-          <p className="font-light mb-4 sm:mb-6 text-sm sm:text-base">
-            Read time: {articleData.readingTime} mins
-          </p>
-          <h1 className="font-bold text-3xl sm:text-4xl lg:text-5xl mb-4 sm:mb-6 leading-tight">
-            {articleData.title}
+        <header className="mx-auto mt-10 max-w-[52rem]">
+          {article.categories.length > 0 ? (
+            <p className="legend text-[9px]">{article.categories.join(" · ")}</p>
+          ) : null}
+          <h1 className="mt-4 font-display text-[clamp(2rem,1.2rem+3.4vw,3.4rem)] font-black leading-[1.02]">
+            {article.title}
           </h1>
+          {article.excerpt ? (
+            <p className="mt-5 text-[1.05rem] leading-relaxed text-ivory-dim">{article.excerpt}</p>
+          ) : null}
+        </header>
+
+        <div className="mx-auto mt-10 max-w-[52rem]">
           <ArticleCoverImage
-            src={articleData.coverImage || DEFAULT_IMAGE}
-            alt={articleData.title}
-            fallbackSrc="/images/default-article-cover.jpg"
+            src={article.coverImage}
+            alt={article.title}
+            slug={article.id}
+            no={article.no}
+            variant="banner"
+            className="aspect-[13/6]"
           />
         </div>
 
-        {/* Article content with sidebar */}
-        <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-10 w-full  pb-12">
-          {/* Sidebar - hidden on mobile, visible on desktop */}
-          <div className="hidden lg:block lg:sticky lg:top-24 lg:self-start">
-            <ArticleSidebar headings={articleData.headings} />
+        <div className="mt-14 flex flex-col gap-12 pb-20 lg:flex-row lg:items-start lg:gap-14">
+          {article.headings.length > 1 ? (
+            <aside className="lg:sticky lg:top-24 lg:w-[232px] lg:shrink-0">
+              <ArticleSidebar headings={article.headings} />
+            </aside>
+          ) : null}
+
+          <div
+            className="article min-w-0 flex-1"
+            dangerouslySetInnerHTML={{ __html: article.contentHtml }}
+          />
+        </div>
+      </div>
+
+      {related.length > 0 ? (
+        <section aria-labelledby="related" className="recess border-t border-panel-edge py-16 sm:py-20">
+          <div className="shell">
+            <h2 id="related" className="legend text-[9px]">
+              Patched to this
+            </h2>
+            <ul className="mt-7 grid gap-5 md:grid-cols-3">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/articles/${r.id}`} className="group subpanel flex h-full flex-col p-5">
+                    <h3 className="font-display text-[1.05rem] font-bold leading-snug text-ivory transition-colors duration-200 group-hover:text-lamp">
+                      {r.title}
+                    </h3>
+                    {r.excerpt ? (
+                      <p className="mt-2.5 line-clamp-3 text-[0.9rem] leading-relaxed text-ivory-dim">
+                        {r.excerpt}
+                      </p>
+                    ) : null}
+                    <span className="legend mt-auto pt-5 text-[9px]">{r.date}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="subpanel mt-10 flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+              <p className="max-w-[34rem] font-display text-[1.15rem] font-bold leading-snug text-ivory">
+                Running more tools than you can keep track of?
+              </p>
+              <Link href="/#contact" className="key shrink-0 px-6 py-3.5 text-[12px]">
+                Book a consultation
+              </Link>
+            </div>
           </div>
-
-          {/* Main article content */}
-          <article
-            className="article w-full max-w-none lg:max-w-3xl xl:max-w-4xl"
-            dangerouslySetInnerHTML={{ __html: articleData.contentHtml }}
-          />
-        </div>
-      </section>
-    </div>
+        </section>
+      ) : null}
+    </article>
   );
-};
-
-export default Article;
+}

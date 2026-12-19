@@ -1,69 +1,78 @@
-import { ArrowUpRight, RefreshCw } from "lucide-react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import LineField from "../LineField";
+import Reveal from "../Reveal";
+
+const meters = [
+  { figure: "50+", label: ["Clients and partners", "on the board"] },
+  { figure: "5+", label: ["Years operating"] },
+  { figure: "150+", label: ["Projects delivered"] },
+];
 
 export default function Hero() {
   return (
-    <section
-      id="#"
-      className="w-full min-h-screen flex flex-col items-center  relative bg-background"
-    >
-      {/* Grid pattern overlay with fade from sides */}
-      <div className="absolute z-0 inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
-
-      <div className="xl:w-7xl w-2xs flex flex-col items-center justify-center  h-full gap-[30px] pb-9 mt-[340px] z-1">
-        <h1 className="xl:text-8xl text-3xl font-bold text-center xl:w-[820px] w-full pb-4 bg-gradient-to-br from-foreground to-foreground-light bg-clip-text text-transparent">
-          The Future of Digital Innovation
-        </h1>
-        <p className="xl:text-2xl text-xs  xl:w-[820px] w-full text-center">
-          Transforming ideas into digital experiences that drive growth and
-          power business transformation.
-        </p>
-        <div className="flex flex-row gap-[30px]">
-          <Link
-            href={"/#solutions"}
-            className="bg-white rounded-full px-6 py-3 font-medium transition-all flex items-center justify-center duration-300 hover:bg-foreground cursor-pointer group"
-          >
-            <p className="text-foreground group-hover:text-white transition-all duration-300  cursor-pointer xl:text-lg text-xs text-nowrap">
-              Explore Solutions
+    <section id="top" className="relative overflow-hidden pt-20 lg:pt-24">
+      <div className="shell">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-7">
+            <h1 className="font-display text-[clamp(2.4rem,1.1rem+5.2vw,4.75rem)] font-black leading-[0.95] tracking-[-0.035em]">
+              Every line in your
+              <br />
+              business, patched
+              <br className="hidden sm:block" />{" "}
+              <span className="text-lamp">to one panel.</span>
+            </h1>
+            <p className="mt-6 max-w-[34rem] text-[clamp(1rem,0.93rem+0.3vw,1.14rem)] leading-relaxed text-ivory-dim">
+              Chatbots, marketing, SEO, analytics, integrations and workflows terminate in a
+              single exchange — and the people who run it build whatever it doesn&rsquo;t cover.
             </p>
-          </Link>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href="/#contact" className="key px-7 py-4 text-center text-[13px]">
+                Book a consultation
+              </Link>
+              <a
+                href="https://hub.kyronixia.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="key-dark flex items-center justify-center gap-1.5 px-7 py-4 text-[13px]"
+              >
+                Open the Hub <ArrowUpRight size={15} aria-hidden />
+              </a>
+            </div>
+          </Reveal>
 
-          <Link
-            href="https://hub.kyronixia.com/"
-            target="_blank"
-            className="bg-foreground rounded-full px-6 py-3 font-medium flex flex-row items-center justify-center gap-[4px] group hover:bg-white transition-all duration-150 cursor-pointer "
-          >
-            <p className=" text-white group-hover:text-foreground  transition-all duration-150 cursor-pointer  xl:text-lg text-xs text-nowrap">
-              Open App
-            </p>
-            <ArrowUpRight className="size-[16px] group-hover:size-20px transition-all duration-150 group-hover:text-foreground text-white cursor-pointer " />
-          </Link>
+          <Reveal delay={120} className="lg:col-span-5">
+            <ul className="flex flex-col gap-3">
+              {meters.map((m) => (
+                <li
+                  key={m.figure}
+                  className="subpanel flex items-center gap-5 px-5 py-4 sm:gap-7 sm:px-6 sm:py-5"
+                >
+                  <span className="size-[7px] shrink-0 rounded-full bg-panel-edge" aria-hidden />
+                  <span className="min-w-[4.2rem] font-display text-[clamp(2rem,1.5rem+1.6vw,2.9rem)] font-black leading-none text-ivory sm:min-w-[5.6rem]">
+                    {m.figure}
+                  </span>
+                  <span className="legend text-[10px] leading-[1.55] sm:text-[11px]">
+                    {m.label.map((l, i) => (
+                      <span key={i} className="block">
+                        {l}
+                      </span>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
+      </div>
 
-        <div className="xl:flex hidden flex-row  gap-[60px] items-end justify-center h-full">
-          <div className="w-[278px] h-[254px] bg-foreground rounded-3xl flex flex-col gap-[6px] p-[30px]">
-            <RefreshCw color="#fff" size={24} />
-            <p className="text-[32px]/[41px] text-white">
-              Innovate. Build.
-              <br /> Grow.
-              <br /> Repeat.
-            </p>
-          </div>
-          <div className="w-[280px] h-[156px] bg-white rounded-3xl p-[30px]">
-            <p className="text-[32px]">50+</p>
-            <p className="w-[134px]">Esteemed Clients and Partners</p>
-          </div>
-          <div className="w-[192px] h-[222px] bg-foreground-sec rounded-3xl p-[30px] flex flex-col items-center justify-center ">
-            <p className="text-[32px] text-white font-medium">5+</p>
-            <p className="w-[134px] text-center text-white">
-              Years of Dedicated Experience
-            </p>
-          </div>
-          <div className="w-[340px] h-[241px] bg-foreground-light rounded-3xl p-[30px] flex flex-col justify-end">
-            <p className="w-[159px] text-white">Total Projects Completed</p>
-
-            <p className="text-[32px] text-white font-medium">150+</p>
-          </div>
+      {/* Line field: the six terminations and the exchange */}
+      <div className="recess mt-8 border-t border-panel-edge sm:mt-9">
+        <div className="shell">
+          <p className="legend pt-4 text-center text-[9px] tracking-[0.3em] sm:text-[10px]">
+            Line field — six terminations, one exchange
+          </p>
+          <LineField />
         </div>
       </div>
     </section>

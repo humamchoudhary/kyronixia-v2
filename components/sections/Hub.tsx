@@ -1,95 +1,105 @@
-import {
-  Bot,
-  BotMessageSquare,
-  Palette,
-  Zap,
-  Globe,
-  BarChart,
-  Mail,
-  FileText,
-  ShoppingCart,
-  Mic,
-  MegaphoneIcon,
-  Search,
-  ChartSpline,
-  Waypoints,
-  Workflow,
-} from "lucide-react";
+import Reveal from "../Reveal";
+import PanelHeading from "../PanelHeading";
 
-const hubItems = [
+const lines = [
   {
-    icon: BotMessageSquare,
-    title: "Create ChatBots In One Click",
-    description:
-      "Build and manage intelligent chatbots in minutes with prebuilt templates.",
+    no: "01",
+    name: "Chatbots",
+    claim: "Build and manage intelligent chatbots in minutes.",
+    spec: "Prebuilt templates · conversation limits per plan",
+    cord: "var(--color-cord-red)",
   },
   {
-    icon: MegaphoneIcon,
-    title: "Marketing Automation ",
-    description:
-      "Plan, execute, and measure multichannel campaigns that drive results.",
+    no: "02",
+    name: "Marketing automation",
+    claim: "Plan, execute and measure multichannel campaigns.",
+    spec: "Contact and campaign allowances per plan",
+    cord: "var(--color-cord-green)",
   },
   {
-    icon: Search,
-    title: "SEO Assistant",
-    description:
-      "Optimize content and monitor ranking performance with automatic auditing.",
+    no: "03",
+    name: "SEO assistant",
+    claim: "Optimise content and monitor ranking performance.",
+    spec: "Automatic auditing",
+    cord: "var(--color-cord-ochre)",
   },
   {
-    icon: ChartSpline,
-    title: "Analytics Hub",
-    description:
-      "See the full picture with insights pulled from every connected app.",
+    no: "04",
+    name: "Analytics hub",
+    claim: "See the full picture across every connected app.",
+    spec: "Basic reporting on Starter · custom dashboards on Scale",
+    cord: "var(--color-cord-blue)",
   },
   {
-    icon: Waypoints,
-    title: "Integrations",
-    description:
-      "Connect your apps effortlessly with Github, Slack, HubSpot and dozens of other tools.",
+    no: "05",
+    name: "Integrations",
+    claim: "Connect the tools you already run.",
+    spec: "GitHub, Slack, HubSpot and dozens more",
+    cord: "var(--color-cord-red)",
   },
   {
-    icon: Workflow,
-    title: "Workflow Engine",
-    description:
-      "Simplify your operations by automating business processes effortlessly.",
+    no: "06",
+    name: "Workflow engine",
+    claim: "Automate the processes you repeat by hand.",
+    spec: "Full API access on every plan, Starter included",
+    cord: "var(--color-cord-green)",
   },
 ];
 
 export default function Hub() {
   return (
-    <section
-      id="kyro-hub"
-      className="w-full min-h-screen flex flex-col items-center bg-linear-240 to-foreground-sec from-foreground relative text-white"
-    >
-      <div className="xl:w-7xl w-2xs flex flex-col items-center justify-center h-full gap-[30px] py-28 z-1">
-        <div className="flex flex-col items-center gap-3.5">
-          <h2 className="xl:text-2xl font-light">The Kyro Hub</h2>
-          <h2 className="xl:text-[40px] text-lg font-bold text-center">
-            All Your Business Solutions in One Place
-          </h2>
-          <p className="xl:text-xl max-sm:hidden text-xs font-light text-center xl:w-[782px]">
-            Stop juggling between multiple platforms. Design, automate, and
-            manage every part of your digital workflow from a single, powerful
-            interface.
-          </p>
-        </div>
-        <div className="grid xl:grid-cols-3 grid-cols-1 gap-10 w-full h-full xl:mt-[136px] mt-10">
-          {hubItems.map((item, index) => {
-            const IconComponent = item.icon;
-            return (
-              <div
-                key={index}
-                className="bg-foreground-sec w-full h-48 xl:h-[242px] rounded-[20px] flex flex-col p-[30px] justify-between"
+    <section id="hub" aria-labelledby="hub-title" className="scroll-mt-20 border-t border-panel-edge py-20 sm:py-24 lg:py-28">
+      <div className="shell">
+        <Reveal>
+          <PanelHeading
+            id="hub-title"
+            title={
+              <>
+                Six subscriptions,
+                <br />
+                one exchange.
+              </>
+            }
+            intro="Kyro Hub is the platform the six lines terminate in. Every plan carries full API access, so the exchange is open from the first tier."
+          />
+        </Reveal>
+
+        <Reveal delay={80}>
+          <ul className="mt-12 sm:mt-14">
+            {lines.map((line) => (
+              <li
+                key={line.no}
+                id={`ln-${line.no}`}
+                className="group scroll-mt-24 border-t border-panel-seam last:border-b"
               >
-                <IconComponent size={34} />
-                <div className="flex flex-col">
-                  <p className="font-medium text-[15px]">{item.title}</p>
-                  <p className="font-thin text-[12px]">{item.description}</p>
+                <div className="grid gap-x-6 gap-y-2 py-6 sm:py-7 lg:grid-cols-12 lg:items-baseline">
+                  <div className="flex items-baseline gap-4 lg:col-span-4">
+                    <span
+                      className="mt-1 h-[2px] w-7 shrink-0 self-start transition-all duration-300 group-hover:w-11"
+                      style={{ background: line.cord }}
+                      aria-hidden
+                    />
+                    <div>
+                      <span className="block font-display text-[10px] font-bold tracking-[0.2em] text-ivory-faint">
+                        LN {line.no}
+                      </span>
+                      <h3 className="mt-1 font-display text-[1.2rem] font-bold leading-tight text-ivory sm:text-[1.35rem]">
+                        {line.name}
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="text-[0.98rem] leading-relaxed text-ivory-dim lg:col-span-5">
+                    {line.claim}
+                  </p>
+                  {/* Nothing floats unexplained: the spec sits beside the claim. */}
+                  <p className="legend text-[10px] leading-[1.6] lg:col-span-3 lg:text-right">
+                    {line.spec}
+                  </p>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

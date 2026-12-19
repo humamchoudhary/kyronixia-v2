@@ -1,23 +1,27 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import Contact from "@/components/sections/Contact";
 import GetQuoteClient from "@/components/Get-Quote";
+import Contact from "@/components/sections/Contact";
+
+export const metadata: Metadata = {
+  title: "Request a quote",
+  description:
+    "Tell us which line you need and what you're building. You'll see exactly what gets sent before it goes.",
+};
 
 export default function GetQuotePage() {
   return (
-    <div className="min-h-screen bg-background relative">
+    <>
       <Suspense
         fallback={
-          <div className="flex items-center justify-center min-h-screen">
-            <div className="text-xl text-foreground-light">Loading...</div>
+          <div className="shell flex min-h-[60vh] items-center justify-center pt-28">
+            <p className="legend text-[10px]">Loading the form…</p>
           </div>
         }
       >
         <GetQuoteClient />
       </Suspense>
-
-      <div className="relative z-10 w-full mt-24">
-        <Contact />
-      </div>
-    </div>
+      <Contact />
+    </>
   );
 }

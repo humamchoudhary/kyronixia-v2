@@ -1,0 +1,46 @@
+{
+  "manifestVersion": 3,
+  "name": "Kyronixia",
+  "namespace": null,
+  "files": [
+    "applications.md",
+    "assets/logo/README.md",
+    "color.md",
+    "decisions.md",
+    "layout-and-motion.md",
+    "logo.md",
+    "strategy.md",
+    "tokens.css",
+    "typography.md",
+    "verbal-identity.md"
+  ],
+  "libraries": [],
+  "components": [],
+  "assetGroups": [
+    {
+      "name": "logo",
+      "tile": "l",
+      "order": [
+        "Copy of kyro..png"
+      ],
+      "files": [
+        {
+          "path": "assets/logo/Copy of kyro..png",
+          "id": "8acf0712f1e9c2afe6f46d42af5288e5"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/logo/Copy of kyro..png": {
+        "store": "blob",
+        "id": "8acf0712f1e9c2afe6f46d42af5288e5",
+        "sha256": "c11fc71016c9228d174fdddeaac8d30ac3b5c79884dfcc92cf31c464a89e1579",
+        "bytes": 12154,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 12154
+  }
+}

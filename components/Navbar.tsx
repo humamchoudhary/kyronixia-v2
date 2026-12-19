@@ -1,119 +1,137 @@
 "use client";
+
 import Link from "next/link";
-import {
-  Briefcase,
-  CircleDollarSign,
-  Home,
-  Newspaper,
-  Phone,
-  UserRound,
-} from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const navItems = [
+  { label: "Hub", href: "/#hub" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Writing", href: "/articles" },
+];
 
 export default function Navbar() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [windowWidth, setWindowWidth] = useState(0);
-  const [indicatorStyle, setIndicatorStyle] = useState({
-    width: 0,
-    left: 0,
-    top: 0,
-  });
-  const [hasScrolled, setHasScrolled] = useState(false);
-  const navItems = [
-    { label: "Home", href: "/", icon: <Home size={16} /> },
-    { label: "Solutions", href: "/#solutions", icon: <Briefcase size={16} /> },
-    {
-      label: "Pricing",
-      href: "/#pricing",
-      icon: <CircleDollarSign size={16} />,
-    },
-    { label: "Contact", href: "/#contact", icon: <Phone size={16} /> },
-    { label: "Blog", href: "/articles", icon: <Newspaper size={16} /> },
-  ];
-  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [open, setOpen] = useState(false);
+  const [lifted, setLifted] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      updateIndicator(activeIndex);
-      window.addEventListener("resize", () => updateIndicator(activeIndex));
-    }
-    return () =>
-      window.removeEventListener("resize", () => updateIndicator(activeIndex));
-  }, [activeIndex]);
-
-  useEffect(() => {
-    const handleScroll = () => setHasScrolled(window.scrollY > 0);
-    window.addEventListener("scroll", handleScroll);
-
-    setWindowWidth(window.innerWidth);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setLifted(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const updateIndicator = (index: number) => {
-    const element = itemRefs.current[index];
-    if (element) {
-      if (window.innerWidth < 768) {
-        // Mobile: vertical indicator
-        const height = element.offsetHeight;
-        const top = element.offsetTop;
-        setIndicatorStyle({ width: 4, left: 0, top });
-      } else {
-        // Desktop: horizontal indicator
-        const padding = 40;
-        const width = element.offsetWidth + padding * 2;
-        const left = element.offsetLeft - padding;
-        setIndicatorStyle({ width, left, top: 0 });
-      }
-    }
-  };
-
-  const handleClick = (index: number) => setActiveIndex(index);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <nav className="flex flex-row justify-between items-center xl:w-7xl w-xs mx-auto absolute z-100 top-[25px] left-0 right-0">
-      <Link href={"/"} className="text-3xl font-null">
-        kyro.
-      </Link>
+    <header
+      className={`fixed inset-x-0 top-0 z-[100] border-b transition-colors duration-300 ${
+        lifted || open
+          ? "border-panel-edge bg-panel-rail/95 backdrop-blur-sm"
+          : "border-transparent bg-transparent"
+      }`}
+    >
+      <div className="shell flex h-16 items-center justify-between gap-4 lg:h-[66px]">
+        <Link
+          href="/"
+          className="font-null text-[28px] leading-none text-ivory transition-opacity hover:opacity-80"
+          aria-label="Kyro — home"
+        >
+          kyro.
+        </Link>
 
-      {/* Navbar */}
-      <div
-        className={`fixed bg-white xl:rounded-full rounded-r-xl shadow-lg transition-all duration-300 overflow-hidden
-        xl:flex xl:flex-row xl:left-0 xl:right-0  xl:mx-auto xl:gap-[50px] xl:px-10 
-        flex flex-col left-0 max-sm:top-1/2 transform max-sm:-translate-y-1/2 gap-2 px-3 xl:w-min`}
-      >
-        {/* Indicator */}
-        <div
-          className={`bg-foreground absolute xl:rounded-full rounded-r-xl  transition-all duration-300`}
-          style={{
-            width: `${indicatorStyle.width}px`,
-            left: `${indicatorStyle.left}px`,
-            top: `${indicatorStyle.top}px`,
-            height: windowWidth < 768 ? "40px" : "100%",
-          }}
-        ></div>
+        {/* Engraved label plates */}
+        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="plate px-3.5 py-[7px] text-[11px] transition-colors duration-200 hover:bg-brass-lit lg:text-[12px]"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-        {/* Links */}
-        {navItems.map((item, index) => (
+        <div className="flex items-center gap-2">
           <Link
-            key={item.label}
-            href={item.href}
-            ref={(el) => {
-              itemRefs.current[index] = el;
-            }}
-            className={`cursor-pointer z-10 flex items-center justify-center py-3 xl:px-3 transition-all duration-300 ${
-              activeIndex === index ? "font-bold xl:text-white" : "text-black"
-            }`}
-            onClick={() => handleClick(index)}
+            href="/#contact"
+            className="key hidden px-5 py-3 text-[12px] sm:inline-block lg:text-[13px]"
           >
-            <span className="block md:hidden">{item.icon}</span>
-            <span className="hidden md:block">{item.label}</span>
+            Book a consultation
           </Link>
-        ))}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="key-dark flex size-11 items-center justify-center md:hidden"
+          >
+            {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          </button>
+        </div>
       </div>
 
-      {/* <div className="flex flex-row gap-2">
-        <UserRound /> <p className="hidden md:block">Create Account</p>
-      </div>*/}
-    </nav>
+      {/* Scrim so the page behind never reads as part of the menu */}
+      {open ? (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 -z-10 h-screen w-full cursor-default bg-panel/92 md:hidden"
+        />
+      ) : null}
+
+      {/* Mobile: a panel drawer, not an overlay rail */}
+      <div
+        id="mobile-nav"
+        hidden={!open}
+        className="relative border-t border-panel-edge bg-panel-rail md:hidden"
+      >
+        <nav aria-label="Primary (mobile)" className="shell flex flex-col gap-px py-4">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between border-b border-panel-seam py-4 font-display text-[15px] font-bold uppercase tracking-[0.14em] text-ivory"
+            >
+              {item.label}
+              <span className="size-2 rounded-full lamp-off" aria-hidden />
+            </Link>
+          ))}
+          <div className="mt-5 flex flex-col gap-3">
+            <Link
+              href="/#contact"
+              onClick={() => setOpen(false)}
+              className="key px-5 py-4 text-center text-[13px]"
+            >
+              Book a consultation
+            </Link>
+            <a
+              href="https://hub.kyronixia.com/"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="key-dark flex items-center justify-center gap-1.5 px-5 py-4 text-[13px]"
+            >
+              Open the Hub <ArrowUpRight size={15} aria-hidden />
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
   );
 }

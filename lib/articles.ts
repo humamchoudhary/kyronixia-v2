@@ -9,6 +9,42 @@ import html from "remark-html";
 import type { ArticleItem, ArticleData } from "@/types";
 
 const articlesDirectory = path.join(process.cwd(), "articles");
+const publicDirectory = path.join(process.cwd(), "public");
+
+/**
+ * Frontmatter dates are inconsistent across the archive, so accept the formats
+ * actually in use and fall back to ISO rather than silently producing an
+ * invalid date (which previously collapsed the sort order entirely).
+ */
+const DATE_FORMATS = ["YYYY-MM-DD", "DD-MM-YYYY", "DD/MM/YYYY", "MMMM D, YYYY"];
+
+const parseDate = (value: unknown) => {
+  if (value instanceof Date) return moment(value);
+  const raw = String(value ?? "").trim();
+  if (!raw) return moment.invalid();
+  const parsed = moment(raw, DATE_FORMATS, true);
+  return parsed.isValid() ? parsed : moment(raw);
+};
+
+const formatDate = (value: unknown) => {
+  const d = parseDate(value);
+  return d.isValid() ? d.format("D MMMM YYYY") : "";
+};
+
+/**
+ * A cover path in frontmatter is a promise, not a guarantee: most of them point
+ * at files that were never added. Resolve it on the server so the client is
+ * never handed a path that 404s.
+ */
+const resolveCover = (value: unknown): string | undefined => {
+  const raw = String(value ?? "").trim();
+  if (!raw) return undefined;
+  if (/^https?:\/\//.test(raw)) return raw;
+  const rel = raw.startsWith("/") ? raw.slice(1) : raw;
+  const onDisk = path.join(publicDirectory, rel);
+  if (!onDisk.startsWith(publicDirectory)) return undefined;
+  return fs.existsSync(onDisk) ? raw : undefined;
+};
 
 // Calculate reading time based on word count
 const calculateReadingTime = (content: string): number => {
@@ -72,23 +108,30 @@ const getSortedArticles = (): ArticleItem[] => {
       title: matterResult.data.title,
       date: matterResult.data.date,
       categories,
-      coverImage: matterResult.data.coverImage || matterResult.data.coverimage,
+      coverImage: resolveCover(
+        matterResult.data.coverImage || matterResult.data.coverimage,
+      ),
       excerpt: matterResult.data.excerpt,
+      timestamp: parseDate(matterResult.data.date).valueOf() || 0,
     };
   });
 
-  return allArticlesData.sort((a, b) => {
-    const format = "DD-MM-YYYY";
-    const dateOne = moment(a.date, format);
-    const dateTwo = moment(b.date, format);
-    if (dateOne.isBefore(dateTwo)) {
-      return 1;
-    } else if (dateTwo.isBefore(dateOne)) {
-      return -1;
-    } else {
-      return 0;
-    }
-  });
+  // Number oldest-first so a published article keeps its number forever,
+  // then present newest-first.
+  const byAge = [...allArticlesData].sort((a, b) => a.timestamp - b.timestamp);
+  const numbers = new Map(byAge.map((a, i) => [a.id, String(i + 1).padStart(2, "0")]));
+
+  return allArticlesData
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .map(({ id, title, date, categories, coverImage, excerpt }) => ({
+      id,
+      no: numbers.get(id) ?? "00",
+      title,
+      categories,
+      coverImage,
+      excerpt,
+      date: formatDate(date),
+    }));
 };
 
 export const getCategorisedArticles = (): Record<string, ArticleItem[]> => {
@@ -142,11 +185,14 @@ export const getArticleData = async (id: string): Promise<ArticleData> => {
 
   return {
     id,
+    no: getSortedArticles().find((a) => a.id === id)?.no ?? "00",
     contentHtml,
     title: matterResult.data.title,
     categories,
-    date: moment(matterResult.data.date, "DD-MM-YYYY").format("MMMM Do YYYY"),
-    coverImage: matterResult.data.coverImage || matterResult.data.coverimage,
+    date: formatDate(matterResult.data.date),
+    coverImage: resolveCover(
+      matterResult.data.coverImage || matterResult.data.coverimage,
+    ),
     excerpt: matterResult.data.excerpt,
     readingTime,
     headings, // Include the extracted headings with slugs

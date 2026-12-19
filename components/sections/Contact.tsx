@@ -1,60 +1,88 @@
+import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import CalendlyEmbed from "../CalendlyEmbed";
-import Link from "next/link";
+import Reveal from "../Reveal";
+import PanelHeading from "../PanelHeading";
 
 export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full xl:h-[920px] flex flex-col items-center bg-foreground-sec relative text-white"
+      aria-labelledby="contact-title"
+      className="scroll-mt-20 border-t border-panel-edge py-20 sm:py-24 lg:py-28"
     >
-      <div className="xl:w-7xl w-2xs flex xl:flex-row flex-col items-center justify-between  h-full gap-[30px] py-28 z-1">
-        <div className="bg-background p-4 xl:p-[30px] flex flex-col rounded-[20px] h-full items-center ">
-          <p className="font-bold text-xl text-foreground mb-4">
-            Book a meeting
-          </p>
-          <div className="h-full xl:w-[536px] bg-foreground-sec rounded-[20px] overflow-hidden">
-            <CalendlyEmbed />
-          </div>
-        </div>
-        <div className="flex flex-col gap-10 items-end justify-between h-full">
-          <div className="flex flex-col items-end ">
-            <h2 className="font-bold xl:text-[40px] text-3xl xl:w-[444px] text-end">
-              Let's Build Something Amazing Together
-            </h2>
-            <p className="font-light xl:text-xl text-sm mt-[50px] text-end xl:w-[595px]">
-              Schedule a free consultation to discuss your project and discover
-              how we can help transform your business through technology.
-            </p>
-          </div>
+      <div className="shell">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="flex flex-col lg:col-span-5">
+            <PanelHeading
+              id="contact-title"
+              title={
+                <>
+                  Throw the key.
+                  <br />
+                  We&rsquo;ll pick up.
+                </>
+              }
+              intro="A free 30-minute consultation. Bring the stack you're running now and we'll tell you honestly what consolidates and what doesn't."
+            />
 
-          <div className="flex flex-col items-end w-full gap-[58px]">
-            <div className="flex flex-row gap-[45px] bg-white  rounded-[20px] xl:p-[30px] p-4 w-full items-center">
-              <div className="bg-[#E5E5E5] rounded-[10px] p-2 h-min w-min">
-                <Mail className="text-foreground " />
-              </div>
+            <ul className="mt-9 flex flex-col gap-3 lg:mt-auto lg:pt-9">
+              <li className="subpanel flex items-center gap-5 p-5">
+                <span className="flex size-11 shrink-0 items-center justify-center border border-panel-edge bg-panel-deep">
+                  <Mail size={18} className="text-brass" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="legend block text-[9px]">Email us</span>
+                  <Link
+                    href="mailto:contact@kyronixia.com"
+                    className="inline-flex min-h-[26px] max-w-full items-center truncate py-[2px] text-[0.98rem] text-ivory underline decoration-panel-edge underline-offset-4 transition-colors hover:decoration-lamp"
+                  >
+                    contact@kyronixia.com
+                  </Link>
+                </span>
+              </li>
+              <li className="subpanel flex items-center gap-5 p-5">
+                <span className="flex size-11 shrink-0 items-center justify-center border border-panel-edge bg-panel-deep">
+                  <Phone size={18} className="text-brass" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="legend block text-[9px]">Call us</span>
+                  <Link
+                    href="tel:+923005531968"
+                    className="inline-flex min-h-[26px] max-w-full items-center truncate py-[2px] text-[0.98rem] text-ivory underline decoration-panel-edge underline-offset-4 transition-colors hover:decoration-lamp"
+                  >
+                    +92 300 553 1968
+                  </Link>
+                </span>
+              </li>
+            </ul>
+          </Reveal>
 
-              <div className="flex flex-col text-foreground">
-                <p>Email Us</p>
-                <Link href={"mailto:contact@kyronixia.com"}>
-                  contact@kyronixia.com
-                </Link>
+          <Reveal delay={100} className="lg:col-span-7">
+            {/* Calendly will not theme its widget on this plan, so the white
+                panel is mounted as deliberate ivory furniture rather than left
+                as a hole in the bakelite. */}
+            <div className="subpanel relative p-3 sm:p-4">
+              <p className="legend px-2 pb-3 pt-2 text-[9px]">Book a meeting — 30 minutes</p>
+              {["left-1.5 top-1.5", "right-1.5 top-1.5", "left-1.5 bottom-1.5", "right-1.5 bottom-1.5"].map(
+                (pos) => (
+                  <span
+                    key={pos}
+                    aria-hidden
+                    className={`pointer-events-none absolute ${pos} z-10 size-[8px] rounded-full`}
+                    style={{
+                      background:
+                        "radial-gradient(circle at 34% 30%,var(--color-brass-lit) 0%,var(--color-brass) 46%,var(--color-brass-deep) 100%)",
+                      boxShadow: "inset 0 -1px 1px rgba(0,0,0,.45)",
+                    }}
+                  />
+                ),
+              )}
+              <div className="overflow-hidden bg-panel-deep ring-1 ring-brass-deep">
+                <CalendlyEmbed />
               </div>
             </div>
-
-            <div className="flex flex-row gap-[45px] bg-white  rounded-[20px] xl:p-[30px] p-4 w-full items-center">
-              <div className="bg-[#E5E5E5] rounded-[10px] p-2 h-min w-min">
-                <Phone className="text-foreground " />
-              </div>
-
-              <div className="flex flex-col text-foreground">
-                <p>Call Us</p>
-                <Link href={"mailto:contact@kyronixia.com"}>
-                  +92 300 553 1968
-                </Link>
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

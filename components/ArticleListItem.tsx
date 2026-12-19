@@ -1,42 +1,42 @@
 import Link from "next/link";
 import type { ArticleItem } from "@/types";
+import ArticleCoverImage from "./ArticleCoverImage";
 
-interface Props {
-  article: ArticleItem;
-}
-
-const DEFAULT_IMAGE = "/images/fallback.svg";
-const ArticleListItem = ({ article }: Props) => {
+export default function ArticleListItem({ article }: { article: ArticleItem }) {
   return (
-    <>
-      <Link href={`/articles/${article.id}`}>
-        <div className="p-4 rounded-lg group flex flex-col xl:flex-row items-center gap-8 transition-colors duration-300 hover:bg-neutral-50">
-          <div className="w-full xl:w-52 xl:h-32 bg-neutral-100 rounded-lg overflow-hidden aspect-[4/3] xl:aspect-auto">
-            {article.coverImage ? (
-              <img
-                src={article.coverImage || DEFAULT_IMAGE}
-                alt={article.title}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = DEFAULT_IMAGE;
-                }}
-              />
-            ) : (
-              <div className="w-full h-full bg-neutral-200"></div>
-            )}
-          </div>
-          <div className="flex-1">
-            <h3 className="text-xl font-semibold text-neutral-800">
-              {article.title}
-            </h3>
-            <p className="text-neutral-500 text-sm mt-1">{article.excerpt}</p>
-            <p className="text-neutral-400 text-xs mt-2">{article.date}</p>
-          </div>
+    <li className="border-t border-panel-seam last:border-b">
+      <Link
+        href={`/articles/${article.id}`}
+        className="group grid gap-5 py-6 sm:gap-7 lg:grid-cols-12 lg:items-center"
+      >
+        <div className="lg:col-span-3">
+          <ArticleCoverImage
+            src={article.coverImage}
+            alt={article.title}
+            slug={article.id}
+            no={article.no}
+            className="aspect-[13/8]"
+          />
+        </div>
+        <div className="lg:col-span-7">
+          <h3 className="font-display text-[1.15rem] font-bold leading-snug text-ivory transition-colors duration-200 group-hover:text-lamp sm:text-[1.3rem]">
+            {article.title}
+          </h3>
+          {article.excerpt ? (
+            <p className="mt-2 max-w-[44rem] text-[0.94rem] leading-relaxed text-ivory-dim">
+              {article.excerpt}
+            </p>
+          ) : null}
+        </div>
+        <div className="lg:col-span-2 lg:text-right">
+          <span className="legend text-[9px]">{article.date}</span>
+          {article.categories?.length ? (
+            <span className="legend mt-1 block text-[9px] text-ivory-faint">
+              {article.categories[0]}
+            </span>
+          ) : null}
         </div>
       </Link>
-      <div className="w-full h-px bg-background-sec/50"></div>
-    </>
+    </li>
   );
-};
-
-export default ArticleListItem;
+}

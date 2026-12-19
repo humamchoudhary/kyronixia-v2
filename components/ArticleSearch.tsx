@@ -1,52 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
 import type { ArticleItem } from "@/types";
 import ArticleListItem from "./ArticleListItem";
 
-interface Props {
-  articles: ArticleItem[];
-}
+export default function ArticleSearch({ articles }: { articles: ArticleItem[] }) {
+  const [query, setQuery] = useState("");
 
-const ArticleSearch = ({ articles }: Props) => {
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const filteredArticles = articles.filter((article) =>
-    article.title.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return articles;
+    return articles.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.excerpt?.toLowerCase().includes(q) ||
+        a.categories?.some((c) => c.toLowerCase().includes(q)),
+    );
+  }, [articles, query]);
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="relative w-full">
-        <svg
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-          />
-        </svg>
+    <div>
+      <label htmlFor="article-search" className="legend block text-[9px]">
+        Search the writing
+      </label>
+      <div className="relative mt-3">
+        <Search
+          size={17}
+          aria-hidden
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ivory-faint"
+        />
         <input
-          type="text"
-          placeholder="Search articles..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full p-4 pl-12 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-300 transition-colors duration-300"
+          id="article-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Try “automation”, “cloud”, “SEO”…"
+          className="slot w-full py-3.5 pl-11 pr-4 text-[0.95rem]"
         />
       </div>
-      <div className="flex flex-col">
-        {filteredArticles.map((article) => (
-          <ArticleListItem key={article.id} article={article} />
-        ))}
-      </div>
+
+      <p aria-live="polite" className="legend mt-4 text-[9px]">
+        {filtered.length} {filtered.length === 1 ? "article" : "articles"}
+        {query.trim() ? ` matching “${query.trim()}”` : ""}
+      </p>
+
+      {filtered.length > 0 ? (
+        <ul className="mt-6">
+          {filtered.map((article) => (
+            <ArticleListItem key={article.id} article={article} />
+          ))}
+        </ul>
+      ) : (
+        <div className="subpanel mt-6 px-6 py-14 text-center">
+          <p className="font-display text-[1.1rem] font-bold text-ivory">No line matches that.</p>
+          <p className="mx-auto mt-2 max-w-[28rem] text-[0.94rem] text-ivory-dim">
+            Nothing here contains “{query.trim()}”. Try a shorter term, or clear the search to see
+            everything.
+          </p>
+          <button type="button" onClick={() => setQuery("")} className="key-dark mt-6 px-6 py-3 text-[11px]">
+            Clear search
+          </button>
+        </div>
+      )}
     </div>
   );
-};
-
-export default ArticleSearch;
+}
