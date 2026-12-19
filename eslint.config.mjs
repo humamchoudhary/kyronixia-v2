@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Content folders hold prose, not source. Editor config that lives beside
+    // them (Obsidian plugin bundles especially) will OOM the linter.
+    "articles/**",
+    "articles_archive/**",
+    "**/.obsidian/**",
+    "**/.copilot/**",
+    "design_system/**",
   ]),
 ]);
 

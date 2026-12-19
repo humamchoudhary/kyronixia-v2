@@ -8,7 +8,7 @@ const navItems = [
   { label: "Hub", href: "/#hub" },
   { label: "Solutions", href: "/#solutions" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Writing", href: "/articles" },
+  { label: "Blog", href: "/articles" },
 ];
 
 export default function Navbar() {

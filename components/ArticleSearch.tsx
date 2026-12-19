@@ -22,7 +22,7 @@ export default function ArticleSearch({ articles }: { articles: ArticleItem[] })
   return (
     <div>
       <label htmlFor="article-search" className="legend block text-[9px]">
-        Search the writing
+        Search the blog
       </label>
       <div className="relative mt-3">
         <Search

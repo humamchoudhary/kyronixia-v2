@@ -84,8 +84,21 @@ const addIdsToHeadings = (htmlContent: string): string => {
   });
 };
 
+/**
+ * Only real, visible markdown files are posts. Directories, dotfiles
+ * (.DS_Store, .gitkeep, editor swap files) and anything that isn't .md are
+ * skipped rather than parsed into a broken entry or thrown on by readFileSync.
+ */
+const isPost = (name: string) => !name.startsWith(".") && name.endsWith(".md");
+
+const listPostFiles = (): string[] =>
+  fs
+    .readdirSync(articlesDirectory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && isPost(entry.name))
+    .map((entry) => entry.name);
+
 const getSortedArticles = (): ArticleItem[] => {
-  const fileNames = fs.readdirSync(articlesDirectory);
+  const fileNames = listPostFiles();
 
   const allArticlesData = fileNames.map((fileName) => {
     const id = fileName.replace(/\.md$/, "");
@@ -157,7 +170,12 @@ export const getAllArticles = (): ArticleItem[] => {
 };
 
 export const getArticleData = async (id: string): Promise<ArticleData> => {
-  const fullPath = path.join(articlesDirectory, `${id}.md`);
+  const fileName = `${id}.md`;
+  // Same rule as the listing: a hidden or traversing slug is not a post.
+  if (!isPost(fileName) || fileName.includes("/") || fileName.includes("\\")) {
+    throw new Error(`Not an article: ${id}`);
+  }
+  const fullPath = path.join(articlesDirectory, fileName);
   const fileContents = fs.readFileSync(fullPath, "utf-8");
   const matterResult = matter(fileContents);
 

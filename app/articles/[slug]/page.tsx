@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import "./articles.css";
 import { getAllArticles, getArticleData, getRelatedArticles } from "@/lib/articles";
@@ -16,7 +17,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticleData(slug);
+  const article = await getArticleData(slug).catch(() => null);
+  if (!article) return { title: "Not found" };
   return {
     title: article.title,
     description: article.excerpt,
@@ -27,7 +29,9 @@ export async function generateMetadata({
 
 export default async function Article({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const article = await getArticleData(slug);
+  // A hidden file, a folder or an unknown slug is not a post — 404, never a 500.
+  const article = await getArticleData(slug).catch(() => null);
+  if (!article) notFound();
   const related = getRelatedArticles(slug, article.categories, article.title);
 
   return (
@@ -39,7 +43,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
             className="inline-flex min-h-[26px] items-center gap-2 py-[3px] text-[0.9rem] text-ivory-dim transition-colors hover:text-lamp"
           >
             <ArrowLeft size={16} aria-hidden />
-            All writing
+            Back to blog
           </Link>
           <span className="legend text-[9px]">
             {article.date} · {article.readingTime} min read

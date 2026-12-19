@@ -4,7 +4,7 @@ import FeaturedArticle from "@/components/FeaturedArticle";
 import { getAllArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
-  title: "Writing",
+  title: "Blog",
   description:
     "Plain-spoken notes on software, automation and growth for small and medium-sized businesses.",
 };
@@ -18,7 +18,7 @@ export default function ArticlesPage() {
       <div className="shell pb-20 sm:pb-24">
         <header className="max-w-[46rem]">
           <h1 className="font-display text-[clamp(2.2rem,1.3rem+4vw,3.9rem)] font-black leading-[0.98]">
-            Writing from
+            Blog from
             <br />
             the exchange.
           </h1>

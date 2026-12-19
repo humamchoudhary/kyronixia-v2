@@ -6,7 +6,7 @@ const sections = {
     { name: "Kyro Hub", href: "/#hub" },
     { name: "Pricing", href: "/#pricing" },
     { name: "Questions", href: "/#faq" },
-    { name: "Writing", href: "/articles" },
+    { name: "Blog", href: "/articles" },
   ],
   "Trunk lines": [
     { name: "Tailored web solutions", href: "/get-quote?line=TR-01" },
