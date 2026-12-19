@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowRight, Check, Loader2 } from "lucide-react";
 import { TRUNKS } from "./sections/Solutions";
@@ -31,26 +31,37 @@ function validate(f: Fields, solution: string): Errors {
   return e;
 }
 
+function resolveSolution(sp: URLSearchParams): string | null {
+  const line = sp.get("line");
+  const legacy = sp.get("solution");
+  if (line) {
+    const match = OPTIONS.find((o) => o.code.toLowerCase() === line.toLowerCase());
+    return match ? match.value : null;
+  }
+  if (legacy) {
+    const match = OPTIONS.find((o) => o.value.toLowerCase() === legacy.toLowerCase());
+    return match ? match.value : legacy;
+  }
+  return null;
+}
+
 export default function GetQuoteClient() {
   const searchParams = useSearchParams();
-  const [solution, setSolution] = useState("");
+  const [solution, setSolution] = useState(() => resolveSolution(searchParams) ?? "");
+  const [lastParams, setLastParams] = useState(() => searchParams.toString());
   const [fields, setFields] = useState<Fields>({ name: "", email: "", company: "", details: "" });
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
-  useEffect(() => {
-    const line = searchParams.get("line");
-    const legacy = searchParams.get("solution");
-    if (line) {
-      const match = OPTIONS.find((o) => o.code.toLowerCase() === line.toLowerCase());
-      if (match) setSolution(match.value);
-    } else if (legacy) {
-      const match = OPTIONS.find((o) => o.value.toLowerCase() === legacy.toLowerCase());
-      setSolution(match ? match.value : legacy);
-    }
-  }, [searchParams]);
+  // Sync the preselected line when the query string changes. Adjusting state
+  // during render (React's recommended pattern) instead of inside an effect.
+  if (searchParams.toString() !== lastParams) {
+    setLastParams(searchParams.toString());
+    const resolved = resolveSolution(searchParams);
+    if (resolved !== null) setSolution(resolved);
+  }
 
   const errors = useMemo(() => validate(fields, solution), [fields, solution]);
   const valid = Object.keys(errors).length === 0;
