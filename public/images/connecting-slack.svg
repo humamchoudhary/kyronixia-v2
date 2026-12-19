@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Connecting Slack to your business systems</title>
+  <desc id="d">A dark geometric cover: four structured Slack channel panels on the left with a single ember disc marking one actionable enquiry notification, contrasted against a dense muted stack of filtered-out noise bars on the right.</desc>
+
+  <defs>
+    <pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#3A4760" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="1200" height="630" fill="#0D121B" />
+  <rect width="1200" height="630" fill="url(#field)" />
+
+  
+  <rect x="132" y="132" width="560" height="390" fill="#080C13" />
+
+  
+  <rect x="120" y="120" width="560" height="390" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+
+  
+  <rect x="120" y="120" width="560" height="46" fill="#243150" />
+  <path d="M120 166h560" stroke="#64738F" stroke-width="1" />
+  <rect x="142" y="137" width="12" height="12" fill="#3A4760" />
+  <rect x="168" y="140" width="124" height="6" fill="#B3BCCC" />
+  <rect x="616" y="140" width="42" height="6" fill="#3A4760" />
+
+  
+  <rect x="120" y="166" width="150" height="344" fill="#243150" />
+  <path d="M270 166v344" stroke="#64738F" stroke-width="1" />
+
+  
+  <rect x="120" y="186" width="150" height="38" fill="#0D121B" />
+  <path d="M120 186h150M120 224h150" stroke="#64738F" stroke-width="1" />
+  <rect x="142" y="201" width="84" height="8" fill="#B3BCCC" />
+
+  
+  <g fill="#3A4760">
+    <rect x="142" y="246" width="66" height="8" />
+    <rect x="142" y="286" width="76" height="8" />
+    <rect x="142" y="326" width="62" height="8" />
+  </g>
+
+  
+  <rect x="236" y="247" width="14" height="6" fill="#080C13" />
+  <rect x="236" y="287" width="14" height="6" fill="#080C13" />
+
+  
+  <rect x="298" y="196" width="354" height="140" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+
+  
+  <circle cx="332" cy="234" r="18" fill="#F08A4B" />
+
+  
+  <rect x="368" y="220" width="150" height="10" fill="#B3BCCC" />
+  <rect x="368" y="240" width="210" height="6" fill="#3A4760" />
+  <rect x="314" y="268" width="290" height="6" fill="#243150" />
+  <rect x="314" y="284" width="246" height="6" fill="#243150" />
+
+  
+  <rect x="314" y="304" width="96" height="18" fill="#243150" stroke="#64738F" stroke-width="1" />
+  <rect x="332" y="311" width="60" height="4" fill="#F2F5F9" />
+
+  
+  <rect x="298" y="362" width="354" height="58" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="314" y="380" width="12" height="12" fill="#3A4760" />
+  <rect x="340" y="383" width="160" height="6" fill="#243150" />
+  <rect x="340" y="397" width="220" height="6" fill="#3A4760" />
+
+  
+  <g>
+    <rect x="760" y="160" width="320" height="28" fill="#161E2C" stroke="#243150" stroke-width="1" />
+    <rect x="776" y="171" width="180" height="6" fill="#243150" />
+
+    <rect x="760" y="200" width="320" height="28" fill="#161E2C" stroke="#243150" stroke-width="1" />
+    <rect x="776" y="211" width="230" height="6" fill="#243150" />
+
+    <rect x="760" y="240" width="320" height="28" fill="#161E2C" stroke="#243150" stroke-width="1" />
+    <rect x="776" y="251" width="150" height="6" fill="#243150" />
+
+    <rect x="760" y="280" width="320" height="28" fill="#161E2C" stroke="#243150" stroke-width="1" />
+    <rect x="776" y="291" width="256" height="6" fill="#243150" />
+
+    <rect x="760" y="320" width="320" height="28" fill="#161E2C" stroke="#243150" stroke-width="1" />
+    <rect x="776" y="331" width="194" height="6" fill="#243150" />
+
+    <rect x="760" y="360" width="320" height="28" fill="#161E2C" stroke="#243150" stroke-width="1" />
+    <rect x="776" y="371" width="212" height="6" fill="#243150" />
+
+    <rect x="760" y="400" width="320" height="28" fill="#161E2C" stroke="#243150" stroke-width="1" />
+    <rect x="776" y="411" width="164" height="6" fill="#243150" />
+
+    <rect x="760" y="440" width="320" height="28" fill="#161E2C" stroke="#243150" stroke-width="1" />
+    <rect x="776" y="451" width="240" height="6" fill="#243150" />
+  </g>
+
+  
+  <path d="M120 560h960" stroke="#64738F" stroke-width="1" />
+</svg>

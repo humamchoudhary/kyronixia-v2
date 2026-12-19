@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">APIs and connecting your apps</title>
+  <desc id="d">A dark geometric cover: two abstract app blocks linked across a hairline bridge from a single ember side-door port on the left system, paired with four stacked blocks to the right.</desc>
+
+  <defs>
+    <pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#3A4760" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="1200" height="630" fill="#0D121B" />
+  <rect width="1200" height="630" fill="url(#field)" />
+
+  
+  <rect x="132" y="142" width="380" height="350" fill="#080C13" />
+
+  
+  <rect x="120" y="130" width="380" height="350" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+  <rect x="120" y="130" width="380" height="44" fill="#243150" />
+  <path d="M120 174h380" stroke="#64738F" stroke-width="1" />
+  <rect x="140" y="146" width="12" height="12" fill="#3A4760" />
+  <rect x="164" y="149" width="110" height="6" fill="#B3BCCC" />
+
+  
+  <rect x="144" y="200" width="260" height="16" fill="#243150" />
+  <g fill="#3A4760">
+    <rect x="144" y="232" width="220" height="8" />
+    <rect x="144" y="250" width="184" height="8" />
+    <rect x="144" y="268" width="206" height="8" />
+  </g>
+  <rect x="144" y="298" width="120" height="82" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="160" y="316" width="88" height="8" fill="#3A4760" />
+  <rect x="160" y="334" width="60" height="8" fill="#243150" />
+  <rect x="144" y="406" width="260" height="10" fill="#243150" />
+  <rect x="144" y="432" width="140" height="22" fill="#243150" stroke="#64738F" stroke-width="1" />
+
+  
+  <rect x="476" y="280" width="48" height="64" fill="#F08A4B" />
+
+  
+  <g stroke="#64738F" stroke-width="1" fill="none">
+    <path d="M524 298h116" />
+    <path d="M524 326h116" />
+  </g>
+  <rect x="576" y="292" width="12" height="12" fill="#F2F5F9" />
+
+  
+  <rect x="652" y="212" width="140" height="210" fill="#080C13" />
+
+  
+  <rect x="640" y="200" width="140" height="210" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+  <rect x="640" y="200" width="140" height="36" fill="#243150" />
+  <path d="M640 236h140" stroke="#64738F" stroke-width="1" />
+  <rect x="658" y="214" width="56" height="6" fill="#3A4760" />
+  <g fill="#3A4760">
+    <rect x="660" y="260" width="100" height="8" />
+    <rect x="660" y="280" width="80" height="8" />
+    <rect x="660" y="300" width="92" height="8" />
+  </g>
+  <rect x="660" y="330" width="100" height="56" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+
+  
+  <g>
+    
+    <rect x="840" y="186" width="240" height="52" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="860" y="206" width="12" height="12" fill="#B3BCCC" />
+    <rect x="888" y="209" width="152" height="6" fill="#243150" />
+
+    
+    <rect x="840" y="262" width="240" height="52" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="860" y="282" width="12" height="12" fill="#3A4760" />
+    <rect x="888" y="285" width="128" height="6" fill="#243150" />
+
+    
+    <rect x="840" y="338" width="240" height="52" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="860" y="358" width="12" height="12" fill="#3A4760" />
+    <rect x="888" y="361" width="166" height="6" fill="#243150" />
+
+    
+    <rect x="840" y="414" width="240" height="52" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="860" y="434" width="12" height="12" fill="#3A4760" />
+    <rect x="888" y="437" width="114" height="6" fill="#243150" />
+  </g>
+
+  
+  <path d="M120 560h960" stroke="#64738F" stroke-width="1" />
+</svg>

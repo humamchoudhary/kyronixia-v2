@@ -81,7 +81,7 @@ Not a photograph — a flat graphic in the site's own language:
   `#C0392B`, `#2E7D52`, `#D9A441`, `#2C5F8A`, `#C0392B`, `#2E7D52`, each ~18px wide with a
   darker casing behind it.
 - Where they converge, a cream ivory plate (`#EFE7D6`) about 420 × 150 px, with `kyro.` in heavy
-  black lowercase, and beneath it in small wide-tracked dark caps: `HUB — EXCHANGE`.
+  black lowercase, and beneath it in small wide-tracked dark caps: `OS — OPERATING SYSTEM`.
 - A soft amber glow (`#F0B429` at ~25% opacity, large radius) behind the plate only.
 - Top-left: `kyro.` in cream, and under it in heavy cream type,
   **"Every line in your business, patched to one panel."** — with "to one panel." in `#F0B429`.

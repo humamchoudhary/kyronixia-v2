@@ -36,7 +36,7 @@ export const TRUNKS = [
     no: "04",
     title: "Custom software",
     description:
-      "Software built for the operation you actually run, including the parts the Hub doesn't cover.",
+      "Software built for the operation you actually run, including the parts Kyro OS doesn't cover.",
     spec: "Discovery to delivery · quoted per project",
     plate: "custom" as PlateKind,
     cord: "var(--color-cord-blue)",
@@ -54,6 +54,7 @@ export default function Solutions() {
         <Reveal>
           <PanelHeading
             id="solutions-title"
+            eyebrow="Custom web, mobile, cloud and software builds"
             title={
               <>
                 And the lines

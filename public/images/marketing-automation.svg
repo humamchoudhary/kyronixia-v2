@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Human-centered marketing automation</title>
+  <desc id="d">A strict row of automated message blocks with one ember block marking the behavioural trigger that makes a message relevant.</desc>
+  <defs><pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <rect x="132" y="132" width="760" height="360" fill="#080C13"/>
+  <rect x="120" y="120" width="760" height="360" fill="#161E2C" stroke="#64738F" stroke-width="1"/>
+  <rect x="120" y="120" width="760" height="52" fill="#243150"/><path d="M120 172h760" stroke="#64738F" stroke-width="1"/>
+  <rect x="144" y="140" width="12" height="12" fill="#3A4760"/><rect x="172" y="143" width="176" height="6" fill="#B3BCCC"/>
+  <g>
+    <rect x="160" y="204" width="650" height="44" fill="#0D121B" stroke="#64738F" stroke-width="1"/><rect x="184" y="220" width="18" height="12" fill="#3A4760"/><rect x="224" y="222" width="260" height="6" fill="#243150"/>
+    <rect x="160" y="268" width="650" height="44" fill="#0D121B" stroke="#64738F" stroke-width="1"/><rect x="184" y="284" width="18" height="12" fill="#3A4760"/><rect x="224" y="286" width="310" height="6" fill="#243150"/>
+    <rect x="160" y="332" width="650" height="44" fill="#0D121B" stroke="#64738F" stroke-width="1"/><rect x="184" y="348" width="18" height="12" fill="#F08A4B"/><rect x="224" y="350" width="224" height="6" fill="#B3BCCC"/>
+    <rect x="160" y="396" width="650" height="44" fill="#0D121B" stroke="#64738F" stroke-width="1"/><rect x="184" y="412" width="18" height="12" fill="#3A4760"/><rect x="224" y="414" width="348" height="6" fill="#243150"/>
+  </g>
+  <rect x="940" y="160" width="160" height="244" fill="#243150"/><path d="M940 160h160M940 404h160" stroke="#64738F" stroke-width="1"/>
+  <rect x="968" y="194" width="104" height="8" fill="#3A4760"/><rect x="968" y="226" width="72" height="8" fill="#3A4760"/><rect x="968" y="258" width="88" height="8" fill="#3A4760"/>
+  <path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

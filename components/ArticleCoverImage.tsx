@@ -15,6 +15,7 @@ export default function ArticleCoverImage({
   no,
   variant = "card",
   className = "",
+  priority = false,
 }: {
   src?: string;
   alt: string;
@@ -22,6 +23,7 @@ export default function ArticleCoverImage({
   no?: string;
   variant?: "card" | "banner";
   className?: string;
+  priority?: boolean;
 }) {
   const [broken, setBroken] = useState(false);
 
@@ -44,7 +46,11 @@ export default function ArticleCoverImage({
           ref={attach}
           src={src}
           alt={alt}
-          loading="lazy"
+           width={1200}
+           height={630}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
           onError={() => setBroken(true)}
           className="h-full w-full object-cover"
         />

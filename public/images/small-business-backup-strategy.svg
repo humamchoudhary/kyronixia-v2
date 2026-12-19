@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">A small business backup strategy</title>
+  <desc id="d">Three separated storage blocks sit on a structured field, with one ember disc marking the verified recovery copy.</desc>
+  <defs><pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <path d="M120 176h960M120 480h960" stroke="#64738F" stroke-width="1"/>
+  <rect x="132" y="188" width="240" height="220" fill="#080C13"/><rect x="120" y="176" width="240" height="220" fill="#243150" stroke="#64738F" stroke-width="1"/>
+  <rect x="168" y="216" width="144" height="10" fill="#B3BCCC"/><rect x="168" y="252" width="96" height="8" fill="#3A4760"/><rect x="168" y="288" width="128" height="8" fill="#3A4760"/>
+  <rect x="468" y="188" width="240" height="220" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="516" y="228" width="144" height="10" fill="#B3BCCC"/><rect x="516" y="264" width="104" height="8" fill="#3A4760"/><circle cx="588" cy="336" r="30" fill="#F08A4B"/>
+  <rect x="816" y="188" width="264" height="220" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="852" y="228" width="168" height="10" fill="#B3BCCC"/><rect x="852" y="264" width="120" height="8" fill="#3A4760"/><rect x="852" y="300" width="148" height="8" fill="#3A4760"/>
+  <path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

@@ -37,6 +37,7 @@ export default function Hero() {
       <div className="shell">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
+            <p className="legend mb-4 text-[9px]">Business systems for small teams</p>
             <h1 className="font-display text-[clamp(2.4rem,1.1rem+5.2vw,4.75rem)] font-black leading-[0.95] tracking-[-0.035em]">
               {headline.map((line, i) => (
                 <span
@@ -52,8 +53,9 @@ export default function Hero() {
               className="rise-in mt-7 max-w-[34rem] text-[clamp(1rem,0.93rem+0.3vw,1.14rem)] leading-relaxed text-ivory-dim"
               style={{ animationDelay: "210ms" }}
             >
-              Chatbots, marketing, SEO, analytics, integrations and workflows terminate in a
-              single exchange — and the people who run it build whatever it doesn&rsquo;t cover.
+              CRM, ERP, HR, mail, chatbots, marketing, SEO, analytics, integrations and
+              workflows terminate in a single exchange — and the people who run it build
+              whatever it doesn&rsquo;t cover.
             </p>
             <div
               className="rise-in mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
@@ -68,7 +70,7 @@ export default function Hero() {
                 rel="noreferrer"
                 className="key-dark flex items-center justify-center gap-1.5 px-7 py-4 text-[13px]"
               >
-                Open the Hub <ArrowUpRight size={15} aria-hidden />
+                Join the Kyro OS waitlist <ArrowUpRight size={15} aria-hidden />
               </a>
             </div>
           </div>

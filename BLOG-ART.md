@@ -1,6 +1,6 @@
 # Blog art — house style
 
-How every cover image for `/articles` is made. One style, twenty-plus covers, each
+How every cover image for `/articles` is made. One style, twenty-nine covers, each
 distinct but unmistakably from the same shop.
 
 **The principle:** a cover is a *diagram of the article's idea*, drawn in flat blocks on
@@ -113,6 +113,14 @@ reads as a system rather than twenty unrelated pictures.
 | `why-your-creative-website-design-is-confusing-everyone` | Split |
 | `does-my-business-really-need-a-mobile-app` | Split |
 | `ai-wont-steal-your-job-but-someone-using-it-will` | Split |
+| `connecting-slack-to-your-business-systems` | Converge |
+| `does-nis2-apply-to-my-sme` | Interlock |
+| `eu-ai-act-for-smes-using-chatbots` | Interlock |
+| `european-accessibility-act-for-sme-websites` | Interlock |
+| `gdpr-compliant-marketing-automation-for-smes` | Interlock |
+| `how-to-stop-duplicate-contacts-when-connecting-systems` | Breach |
+| `what-a-custom-business-website-actually-costs` | Stack |
+| `what-to-ask-a-software-agency-before-you-sign` | Split |
 
 Four Converge and four Breach is deliberate — those are the two things this business sells
 against. Vary block counts, sizes, which edges bleed and where the ember sits so no two

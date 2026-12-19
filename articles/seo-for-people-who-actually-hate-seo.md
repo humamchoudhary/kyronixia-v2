@@ -1,47 +1,122 @@
 ---
 title: "The Reluctant Marketer's Guide to SEO: Get 80% of the Results with 20% of the Effort"
 date: "2025-11-07"
-coverImage: "/images/seo-for-people-who-hate-seo.png"
-excerpt: "Hate SEO? This guide is for you. Learn the simple, high-impact SEO strategies that will drive traffic and grow your business, without the technical jargon or time-consuming tasks."
+updated: "2026-12-19"
+author: The Kyronixia Team
+categories:
+  - SEO
+excerpt: "Hate SEO? Most of it genuinely does not matter for a small business. Here is the short list that does, in order, including what to do about AI answers eating your clicks."
+metaTitle: "SEO for People Who Hate SEO: The Short List"
+metaDescription: "The six things that genuinely move rankings for a small business, what to ignore entirely, and what to do about AI answers eating your clicks."
+coverImage: /images/seo-for-people-who-hate-seo.svg
 ---
 
-Search Engine Optimization. For many business owners, the term itself is enough to induce a headache. It sounds like a dark art, a complex and ever-changing set of rules that only the most dedicated gurus can master. But what if we told you that you don't need to be an SEO expert to get real results?
+Most published SEO advice is written for people whose job is SEO. If your job is running a business, almost none of it applies to you, and the volume of it is the main reason the subject feels impossible.
 
-The truth is, the fundamentals of SEO are surprisingly simple. And by focusing on a few key areas, you can achieve 80% of the results with just 20% of the effort. This is the reluctant marketer's guide to SEO.
+This is the short version: the things that actually move the needle for a small business, in order, with the reasons. Everything not on this list can wait indefinitely.
 
-## It's Not About Keywords, It's About Questions
+## First: Be Findable at All
 
-The old way of doing SEO was to stuff your pages with as many keywords as possible. But those days are long gone. Today, Google is smart enough to understand the *intent* behind a search query. It's not just looking for keywords; it's looking for answers.
+Before optimisation, correctness. These take an afternoon, once, and a surprising number of small business sites fail at least one of them.
 
-Instead of obsessing over keywords, think about the questions your customers are asking. What are their pain points? What are they struggling with? What are they trying to achieve? By creating content that answers these questions, you'll naturally start to rank for the keywords that matter.
+- **Confirm you are indexed.** Search `site:yourdomain.com`. If your pages are not listed, nothing else on this list matters. The usual culprits are a `noindex` tag left over from a staging site, or a `robots.txt` that blocks everything — both of which are depressingly common after a redesign.
+- **Set up Google Search Console.** Free, five minutes, and it is the only place you can see what you actually rank for rather than guessing. Submit your sitemap while you are there.
+- **One version of the site.** `http`, `https`, `www` and non-`www` should all end up at the same place. Multiple URL versions can create duplicate content and make canonical and redirect signals less clear.
+- **Every page has a unique title and description.** Not perfect ones. Unique ones. Duplicates across a site are the single most common on-page defect.
+- **Check your canonical tags.** If every page tells search engines it is a duplicate of the homepage, nothing but the homepage will rank. This happens more often than you would think — frameworks make it easy to set one canonical for an entire site by accident.
 
-## Content is the undisputed King
+That is the floor. If you only ever do this list, you have done more than most of your competitors.
 
-> "Content is the reason search began in the first place." - *Lee Odden, CEO of TopRank Marketing*
+## Second: Answer Real Questions, Specifically
 
-At the end of the day, Google's goal is to provide its users with the best possible results. That means the single most important thing you can do to improve your SEO is to create high-quality, original content that your audience will find valuable.
+The thing that replaced keyword stuffing is not a technique. It is writing the page your customer was looking for, about the specific thing they were looking for.
 
-This doesn't just mean blog posts. It could be videos, podcasts, infographics, case studies, or any other type of content that helps your audience solve their problems and achieve their goals. The more valuable your content is, the more likely it is to be shared, linked to, and ranked by Google.
+The practical method, which requires no tools:
 
-## On-Page SEO: The Simple Tweaks That Make a Big Difference
+**Write down the questions you actually get asked.** On the phone, in email, in the first ten minutes of every consultation. Those are your pages. They are high-intent by definition — somebody asking them is close to buying — and they are usually not competitive, because your competitors wrote pages about what they sell rather than about what people ask.
 
-On-page SEO refers to the optimizations you can make to your own website to help Google understand what your content is about. While there are hundreds of on-page SEO factors, there are only a few that you really need to focus on:
+**Be narrower than feels sensible.** "Web design" is not a topic you can win. "What a custom booking system costs for a clinic" is. Narrow topics bring fewer visitors and convert at a far higher rate, and they accumulate: twenty narrow pages beat one broad one.
 
-*   **Title Tags:** The title of your page that appears in the search results. Make it compelling and include your target keyword.
-*   **Meta Descriptions:** The short description of your page that appears in the search results. Think of it as an ad for your content.
-*   **Header Tags:** Use header tags (like the H2 tags in this post) to structure your content and make it easy to read.
-*   **Image Alt Text:** Add descriptive alt text to your images to help Google understand what they're about.
+**Answer in the first paragraph.** State the answer, then explain it. Pages that make the reader scroll past 600 words of preamble lose both the reader and the snippet.
 
-With **Kyro Hub's SEO Assistant**, you don't have to be a technical expert to master on-page SEO. Our tool will analyze your content and provide you with simple, actionable recommendations to improve your on-page optimization.
+**Put a number in it.** Prices, ranges, timescales, dimensions, limits. Specific figures are what people are searching for, what competitors avoid publishing, and what gets quoted back by other sites and by AI answers.
 
-## Off-Page SEO: Building Your Online Reputation
+## Third: Fix the Four Technical Things That Matter
 
-Off-page SEO is all about building your website's authority and reputation in the eyes of Google. The most important factor here is backlinks—links from other websites to your website.
+Not the forty. The four.
 
-Think of backlinks as votes of confidence. The more high-quality backlinks you have, the more authoritative your website will appear to Google. The best way to get backlinks is to create great content that other people will want to link to. You can also proactively reach out to other websites in your industry and ask them to link to your content.
+| What | Target | Why |
+|---|---|---|
+| Loads quickly | LCP 2.5s or less | The 75th-percentile threshold Google publishes |
+| Responds quickly | INP 200ms or less | A slow-responding page reads as broken |
+| Does not jump about | CLS 0.1 or less | Layout shift causes mis-taps and abandonment |
+| Works on a phone | Readable, tappable, no overlays | Most of your traffic |
 
-## SEO is a Marathon, Not a Sprint
+Run your most important pages through PageSpeed Insights and read the field data, not the score out of 100. Core Web Vitals are a tiebreaker rather than a primary ranking factor — they matter most when you and a competitor are otherwise comparable, which for a local or niche business is frequently the case.
 
-SEO is a long-term game. It can take months to see the results of your efforts, so don't get discouraged if you don't see an immediate boost in your rankings. Just keep creating great content, optimizing your on-page SEO, and building your online reputation, and you will eventually see the results you're looking for.
+[5 Signs Your Website Is Actively Losing You Customers](/articles/5-signs-your-website-is-actively-losing-you-customers) covers how to check each of these yourself.
 
-With **Kyro Hub**, we've simplified the process of SEO by focusing on the strategies that will give you the biggest bang for your buck. Our SEO Assistant will guide you every step of the way, so you can get back to what you do best: running your business.
+## Fourth: Link Your Own Pages Together
+
+The most under-used free lever there is.
+
+When you publish something, link to it from the two or three existing pages it is most related to, and link from it back to them. This does three things: it tells search engines which of your pages are about what, it passes authority from your established pages to your new ones, and it keeps readers on the site.
+
+Use descriptive link text. "Our pricing" rather than "click here" — the words in a link describe the destination to both readers and crawlers.
+
+This takes five minutes per article and is more valuable than most of what people spend money on.
+
+## Fifth: Be a Real, Identifiable Business
+
+Google's quality framework is Experience, Expertise, Authoritativeness and Trustworthiness, and for a small business most of it reduces to: be obviously real.
+
+- **Put your address and phone number on the site**, consistently, in the same format everywhere.
+- **Put names on things.** Who wrote this. Who runs the company.
+- **Say what you have actually done.** Years operating, projects completed, clients served. Numbers you can stand behind.
+- **Keep your Google Business Profile accurate** if you have any local dimension at all. For a business with a physical presence, this single profile frequently outranks the website for the searches that matter.
+
+The reason this category is worth effort is that it is the hardest thing for a competitor to fabricate and the easiest for you to document.
+
+## Sixth: Accept That Some Clicks Are Gone
+
+The honest part. AI answers in search results, AI chat assistants and answer engines now resolve a meaningful share of informational queries without a click. Pages that existed to define a term or answer a simple factual question will lose traffic, and no amount of optimisation will return it.
+
+What follows from that, practically:
+
+**Shift toward queries where a click is still necessary.** Anything requiring your specific prices, availability, local presence, or a conversation. "What is a CRM" is a question an AI answers. "Can you build us a booking system that handles our cancellation rules" is not.
+
+**Make yourself easy to cite.** Clear headings that match questions, direct answers in the first sentence of each section, specific figures, and structured data on your pages. Being the source an AI answer draws from is the available substitute for the click, and the practices are largely the same ones that help a human skim.
+
+**Measure impressions, not just clicks.** Search Console shows both. A page whose impressions hold while clicks fall is being read in the results rather than abandoned — a different situation requiring a different response.
+
+## What to Ignore
+
+Explicitly, so you can stop feeling guilty:
+
+- **Keyword density** and anything that counts word frequency. Not a thing.
+- **Buying links.** Against guidelines, actively risky, and the cheap ones do nothing.
+- **Chasing a score out of 100** in any tool. Diagnostics, not grades.
+- **Publishing on a schedule.** Four genuinely useful pages a year beat forty thin ones, and thin content is actively harmful rather than neutral.
+- **Meta keywords.** Ignored for over a decade.
+- **Submitting every page manually.** Use a sitemap and make important pages discoverable through internal links; manual submission is for troubleshooting, not routine publishing.
+
+## The Realistic Timescale
+
+Changes take weeks to months to show in rankings, and content takes longer than technical fixes. A business that publishes four good pages and fixes its titles will typically see something in three to six months, not three to six weeks.
+
+That lag is the actual reason most SMEs give up on this. Knowing it in advance is most of the remedy.
+
+## The Whole List, Once More
+
+1. Confirm you are indexed, in Search Console, on one canonical domain, with unique titles.
+2. Write pages that answer the questions you are actually asked, narrowly and with numbers.
+3. Fix load speed, responsiveness, layout stability and mobile usability.
+4. Link your own pages to each other.
+5. Be visibly, verifiably a real business with a name and an address.
+6. Aim at queries that still require a click, and be easy to cite for the ones that do not.
+
+Six things. Most of them are one-off. None of them require you to enjoy this.
+
+---
+
+Kyro OS's SEO assistant handles the mechanical half of this — titles, descriptions, heading structure and ranking monitoring — which is the part that is easy to skip. It will not write the pages, because the pages are the part only you can do.

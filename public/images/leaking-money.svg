@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Leaking money on SaaS subscriptions</title>
+  <desc id="d">A broad subscription ledger block has a rectangular breach in its lower edge, with one ember block marking the money leaking from unused tools.</desc>
+  <defs><pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <rect x="132" y="132" width="760" height="328" fill="#080C13"/><rect x="120" y="120" width="760" height="328" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="120" y="120" width="760" height="56" fill="#161E2C"/><path d="M120 176h760" stroke="#64738F" stroke-width="1"/>
+  <rect x="148" y="142" width="12" height="12" fill="#B3BCCC"/><rect x="176" y="145" width="180" height="6" fill="#3A4760"/>
+  <g fill="#161E2C" stroke="#64738F" stroke-width="1"><rect x="164" y="220" width="180" height="70"/><rect x="364" y="220" width="180" height="70"/><rect x="564" y="220" width="180" height="70"/><rect x="164" y="312" width="180" height="70"/><rect x="364" y="312" width="180" height="70"/><rect x="564" y="312" width="180" height="70"/></g>
+  <g fill="#3A4760"><rect x="188" y="244" width="100" height="8"/><rect x="388" y="244" width="116" height="8"/><rect x="588" y="244" width="88" height="8"/><rect x="188" y="336" width="124" height="8"/><rect x="388" y="336" width="96" height="8"/></g><rect x="588" y="336" width="132" height="8" fill="#F08A4B"/><rect x="588" y="382" width="132" height="66" fill="#0D121B"/>
+  <rect x="920" y="180" width="160" height="220" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="944" y="216" width="108" height="8" fill="#3A4760"/><rect x="944" y="248" width="78" height="8" fill="#3A4760"/><rect x="944" y="280" width="96" height="8" fill="#3A4760"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

@@ -7,8 +7,8 @@ import PanelHeading from "../PanelHeading";
 
 const faqs = [
   {
-    q: "What is Kyro Hub?",
-    a: "Kyro Hub is our all-in-one platform. It brings marketing automation, SEO, chatbots, analytics, integrations and a workflow engine into one place, with an API to connect your existing software.",
+    q: "What is Kyro OS?",
+    a: "Kyro OS is our pre-launch operating system for business. It brings CRM, ERP, HR, mail, marketing automation, SEO, chatbots, analytics, integrations and workflows into one place, with an API to connect the software you already use.",
   },
   {
     q: "What are your custom services?",
@@ -51,6 +51,7 @@ export default function FAQ() {
           <Reveal className="lg:col-span-4">
             <PanelHeading
               id="faq-title"
+              eyebrow="Frequently asked questions"
               title={
                 <>
                   Before you

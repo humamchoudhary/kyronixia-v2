@@ -1,4 +1,4 @@
-For "Kyro Hub" & Your SaaS Product
+For "Kyro OS" & Your Business Operating System
 
 1. Title: Your SME Is Leaking Money on SaaS Subscriptions
 
@@ -10,7 +10,7 @@ For "Kyro Hub" & Your SaaS Product
 
     Intro: Juggling 10 different apps to get one thing done? Stop.
 
-    Topic: How a unified hub (like Kyro Hub) saves time, money, and sanity by connecting your business processes.
+    Topic: How a unified operating system (like Kyro OS) saves time, money, and sanity by connecting your business processes.
 
 3. Title: One Hub to Rule Them All: Why Your Business Needs a Central Command Center
 
@@ -22,33 +22,33 @@ For "Kyro Hub" & Your SaaS Product
 
     Intro: Let's be real: most chatbots are terrible. Yours doesn't have to be.
 
-    Topic: Best practices for deploying an AI chatbot (using Kyro Hub) that actually helps customers.
+    Topic: Best practices for deploying an AI chatbot (using Kyro OS) that actually helps customers.
 
 5. Title: Marketing Automation That Doesn't Feel Like a Robot
 
     Intro: If your "personalization" is just Dear [First_Name], you're doing it wrong.
 
-    Topic: Using the marketing tools in Kyro Hub to create genuinely personalized campaigns that convert.
+    Topic: Using the marketing tools in Kyro OS to create genuinely personalized campaigns that convert.
 
 6. Title: SEO for People Who Actually Hate SEO
 
     Intro: You know you need it, but you'd rather be doing literally anything else.
 
-    Topic: How to use integrated SEO tools (like those in Kyro Hub) to get 80% of the results with 20% of the effort.
+    Topic: How to use integrated SEO tools (like those in Kyro OS) to get 80% of the results with 20% of the effort.
 
 7. Title: API, A-OK: How to Connect All Your Apps (Without Crying)
 
     Intro: Getting your apps to talk to each other shouldn't require a peace treaty.
 
-    Topic: The power of Kyro Hub's API in unifying your existing software stack (like Slack, Google Workspace, etc.).
+    Topic: The power of Kyro OS's API in unifying your existing software stack (like Slack, Google Workspace, etc.).
 
 8. Title: The 'SME Productivity Stack': Why Less Is More
 
     Intro: More tools don't equal more productivity. Usually, it's the opposite.
 
-    Topic: A case study on how consolidating tools into Kyro Hub streamlines workflows.
+    Topic: A case study on how consolidating tools into Kyro OS streamlines workflows.
 
-9. Title: Beyond the Hype: What's Actually in Kyro Hub?
+    9. Title: Beyond the Hype: What's Actually in Kyro OS?
 
     Intro: A no-fluff breakdown of the tools you'll actually use, day-to-day.
 
@@ -58,7 +58,7 @@ For "Kyro Hub" & Your SaaS Product
 
     Intro: Growing is great. Your tech stack collapsing under the pressure? Not so great.
 
-    Topic: Using a scalable, integrated hub (Kyro Hub) to manage growth efficiently.
+    Topic: Using a scalable, integrated operating system (Kyro OS) to manage growth efficiently.
 
 For General Tech & Your Custom Services
 

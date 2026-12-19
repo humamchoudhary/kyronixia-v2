@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">One hub to rule them all</title>
+  <desc id="d">Four smaller operational blocks converge through hairlines on one central command block with a single ember disc.</desc>
+  <defs><pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <g stroke="#64738F" stroke-width="1" fill="none"><path d="M250 188h160v90h150"/><path d="M250 430h160v-90h150"/><path d="M490 170v108"/><path d="M490 460V340"/></g>
+  <rect x="132" y="140" width="140" height="104" fill="#080C13"/><rect x="120" y="128" width="140" height="104" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="148" y="154" width="82" height="8" fill="#B3BCCC"/><rect x="148" y="184" width="56" height="8" fill="#3A4760"/>
+  <rect x="132" y="386" width="140" height="104" fill="#080C13"/><rect x="120" y="374" width="140" height="104" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="148" y="400" width="92" height="8" fill="#B3BCCC"/><rect x="148" y="430" width="68" height="8" fill="#3A4760"/>
+  <rect x="432" y="132" width="140" height="104" fill="#080C13"/><rect x="420" y="120" width="140" height="104" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="448" y="146" width="76" height="8" fill="#3A4760"/><rect x="448" y="176" width="56" height="8" fill="#3A4760"/>
+  <rect x="432" y="398" width="140" height="104" fill="#080C13"/><rect x="420" y="386" width="140" height="104" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="448" y="412" width="88" height="8" fill="#3A4760"/><rect x="448" y="442" width="64" height="8" fill="#3A4760"/>
+  <rect x="632" y="212" width="360" height="244" fill="#080C13"/><rect x="620" y="200" width="360" height="244" fill="#243150" stroke="#64738F" stroke-width="1"/><path d="M620 248h360" stroke="#64738F" stroke-width="1"/><rect x="648" y="220" width="12" height="12" fill="#B3BCCC"/><rect x="676" y="223" width="138" height="6" fill="#3A4760"/><circle cx="800" cy="334" r="30" fill="#F08A4B"/><rect x="688" y="390" width="224" height="8" fill="#161E2C"/>
+  <path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

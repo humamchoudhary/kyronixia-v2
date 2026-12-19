@@ -51,7 +51,7 @@ The cloud provides access to a vast array of services and technologies, allowing
 
 *   **Infrastructure as a Service (IaaS)**: Provides virtualized computing resources over the internet (e.g., virtual machines, storage).
 *   **Platform as a Service (PaaS)**: Offers a complete development and deployment environment in the cloud, with resources that enable you to deliver everything from simple cloud-based apps to sophisticated, cloud-enabled enterprise applications.
-*   **Software as a Service (SaaS)**: Delivers software applications over the internet, on demand and typically on a subscription basis (e.g., Kyro Hub, CRM systems, email services).
+*   **Software as a Service (SaaS)**: Delivers software applications over the internet, on demand and typically on a subscription basis (e.g., Kyro OS, CRM systems, email services).
 
 ## Kyro's Expertise in Cloud Solutions
 

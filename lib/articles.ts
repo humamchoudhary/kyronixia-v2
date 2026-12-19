@@ -5,7 +5,9 @@ import path from "path";
 import moment from "moment";
 import { remark } from "remark";
 import html from "remark-html";
+import gfm from "remark-gfm";
 
+import { DEFAULT_AUTHOR } from "./site";
 import type { ArticleItem, ArticleData } from "@/types";
 
 const articlesDirectory = path.join(process.cwd(), "articles");
@@ -29,6 +31,51 @@ const parseDate = (value: unknown) => {
 const formatDate = (value: unknown) => {
   const d = parseDate(value);
   return d.isValid() ? d.format("D MMMM YYYY") : "";
+};
+
+/** ISO-8601 for <meta> and JSON-LD, which must not receive a prose date. */
+const isoDate = (value: unknown) => {
+  const d = parseDate(value);
+  return d.isValid() ? d.format("YYYY-MM-DD") : "";
+};
+
+const countWords = (content: string): number =>
+  content.trim() ? content.trim().split(/\s+/).length : 0;
+
+/** Frontmatter may say `categories: [...]` or a single `category:`. */
+const readCategories = (data: Record<string, unknown>): string[] => {
+  if (Array.isArray(data.categories)) return data.categories.map(String);
+  if (data.category) return [String(data.category)];
+  return [];
+};
+
+const readAuthor = (data: Record<string, unknown>): string =>
+  String(data.author ?? "").trim() || DEFAULT_AUTHOR;
+
+const optionalString = (value: unknown): string | undefined => {
+  const raw = String(value ?? "").trim();
+  return raw || undefined;
+};
+
+/**
+ * Search results cut descriptions at roughly 165 characters. An article that
+ * declares no `metaDescription` falls back to its excerpt, trimmed at a word
+ * boundary rather than mid-word, so a long standfirst can never ship as a
+ * truncated-looking meta description.
+ */
+const META_DESCRIPTION_LIMIT = 165;
+
+const toMetaDescription = (
+  metaDescription: unknown,
+  excerpt: unknown,
+): string | undefined => {
+  const explicit = optionalString(metaDescription);
+  if (explicit) return explicit;
+  const text = optionalString(excerpt);
+  if (!text || text.length <= META_DESCRIPTION_LIMIT) return text;
+  const cut = text.slice(0, META_DESCRIPTION_LIMIT - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.\u2014-]+$/, "")}\u2026`;
 };
 
 /**
@@ -76,6 +123,17 @@ export const extractHeadings = (content: string) => {
   return headings;
 };
 
+/**
+ * A three-column table is wider than a 360px screen. Wrap each one so it
+ * scrolls inside its own box instead of forcing the whole article to scroll
+ * sideways.
+ */
+const wrapTables = (htmlContent: string): string =>
+  htmlContent.replace(
+    /<table>([\s\S]*?)<\/table>/g,
+    '<div class="table-scroll"><table>$1</table></div>',
+  );
+
 // Add IDs to h2 tags in HTML content
 const addIdsToHeadings = (htmlContent: string): string => {
   return htmlContent.replace(/<h2>(.*?)<\/h2>/g, (match, text) => {
@@ -108,23 +166,27 @@ const getSortedArticles = (): ArticleItem[] => {
 
     const matterResult = matter(fileContents);
 
-    // Handle both single category (string) and multiple categories (array)
-    let categories: string[] = [];
-    if (Array.isArray(matterResult.data.categories)) {
-      categories = matterResult.data.categories;
-    } else if (matterResult.data.category) {
-      categories = [matterResult.data.category];
-    }
+    const coverImage =
+      resolveCover(matterResult.data.coverImage || matterResult.data.coverimage) ??
+      `/articles/${id}/opengraph-image`;
 
     return {
       id,
       title: matterResult.data.title,
       date: matterResult.data.date,
-      categories,
-      coverImage: resolveCover(
-        matterResult.data.coverImage || matterResult.data.coverimage,
-      ),
+      datePublished: isoDate(matterResult.data.date),
+      dateModified: isoDate(matterResult.data.updated ?? matterResult.data.date),
+      categories: readCategories(matterResult.data),
+      author: readAuthor(matterResult.data),
+      // Every article gets a generated house-style cover when it has no authored
+      // asset. The route returns the same minimal Ink/Ember diagram used for OG.
+      coverImage,
       excerpt: matterResult.data.excerpt,
+      metaTitle: optionalString(matterResult.data.metaTitle),
+      metaDescription: toMetaDescription(
+        matterResult.data.metaDescription,
+        matterResult.data.excerpt,
+      ),
       timestamp: parseDate(matterResult.data.date).valueOf() || 0,
     };
   });
@@ -136,14 +198,19 @@ const getSortedArticles = (): ArticleItem[] => {
 
   return allArticlesData
     .sort((a, b) => b.timestamp - a.timestamp)
-    .map(({ id, title, date, categories, coverImage, excerpt }) => ({
+    .map(({ id, title, date, datePublished, dateModified, categories, author, coverImage, excerpt, metaTitle, metaDescription }) => ({
       id,
       no: numbers.get(id) ?? "00",
       title,
       categories,
+      author,
       coverImage,
       excerpt,
+      metaTitle,
+      metaDescription,
       date: formatDate(date),
+      datePublished,
+      dateModified,
     }));
 };
 
@@ -182,7 +249,11 @@ export const getArticleData = async (id: string): Promise<ArticleData> => {
   // Extract h2 headings from markdown content
   const headings = extractHeadings(matterResult.content);
 
+  // GFM, because the article stylesheet already styles `table`/`th`/`td` but the
+  // pipeline had no plugin that could produce them: every table in an article
+  // was being emitted as literal pipe characters.
   const processedContent = await remark()
+    .use(gfm)
     .use(html)
     .process(matterResult.content);
 
@@ -190,32 +261,57 @@ export const getArticleData = async (id: string): Promise<ArticleData> => {
 
   // Add IDs to h2 tags in the HTML
   contentHtml = addIdsToHeadings(contentHtml);
+  contentHtml = wrapTables(contentHtml);
 
   const readingTime = calculateReadingTime(matterResult.content);
-
-  // Handle both single category and multiple categories
-  let categories: string[] = [];
-  if (Array.isArray(matterResult.data.categories)) {
-    categories = matterResult.data.categories;
-  } else if (matterResult.data.category) {
-    categories = [matterResult.data.category];
-  }
 
   return {
     id,
     no: getSortedArticles().find((a) => a.id === id)?.no ?? "00",
     contentHtml,
     title: matterResult.data.title,
-    categories,
+    categories: readCategories(matterResult.data),
+    author: readAuthor(matterResult.data),
     date: formatDate(matterResult.data.date),
+    datePublished: isoDate(matterResult.data.date),
+    dateModified: isoDate(matterResult.data.updated ?? matterResult.data.date),
     coverImage: resolveCover(
       matterResult.data.coverImage || matterResult.data.coverimage,
     ),
     excerpt: matterResult.data.excerpt,
+    metaTitle: optionalString(matterResult.data.metaTitle),
+    metaDescription: toMetaDescription(
+      matterResult.data.metaDescription,
+      matterResult.data.excerpt,
+    ),
     readingTime,
+    wordCount: countWords(matterResult.content),
     headings, // Include the extracted headings with slugs
   };
 };
+
+/**
+ * Title words that carry no topical meaning. Without this filter every post
+ * scored as "related" to every other one, because almost every headline here
+ * contains "your", "the" or "business".
+ */
+const TITLE_STOPWORDS = new Set([
+  "a", "an", "and", "are", "actually", "about", "but", "by", "can", "do",
+  "does", "for", "from", "guide", "how", "in", "is", "it", "its", "my", "not",
+  "of", "on", "or", "s", "should", "that", "the", "to", "what", "when", "why",
+  "will", "with", "without", "you", "your", "business", "really", "need",
+  "make", "into", "like", "more", "most", "out", "than", "them", "they",
+  "this", "was", "way", "ways", "who", "all", "any", "at", "be", "been",
+]);
+
+const significantTerms = (text: string): Set<string> =>
+  new Set(
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !TITLE_STOPWORDS.has(w)),
+  );
 
 // Get related articles based on matching categories and title similarity
 export const getRelatedArticles = (
@@ -228,23 +324,24 @@ export const getRelatedArticles = (
     (article) => article.id !== currentId,
   );
 
-  // Score articles based on relevance
+  const currentTerms = significantTerms(title);
+
+  // Score articles based on relevance. Shared categories are the stronger
+  // signal: two posts in "Security" are related even when their titles share
+  // no wording, whereas two titles both containing "your business" are not.
   const scoredArticles = allArticles.map((article) => {
     let score = 0;
 
-    // Title similarity (simple word matching)
-    const currentWords = title.toLowerCase().split(/\s+/);
-    const articleWords = article.title.toLowerCase().split(/\s+/);
-    const matchingWords = currentWords.filter((word) =>
-      articleWords.includes(word),
-    );
-    score += matchingWords.length * 3;
-
-    // Category matching
     const matchingCategories = categories.filter((cat) =>
       article.categories.includes(cat),
     );
-    score += matchingCategories.length * 2;
+    score += matchingCategories.length * 4;
+
+    const articleTerms = significantTerms(article.title);
+    const matchingWords = [...currentTerms].filter((word) =>
+      articleTerms.has(word),
+    );
+    score += matchingWords.length * 2;
 
     return { article, score };
   });

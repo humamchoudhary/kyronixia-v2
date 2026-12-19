@@ -155,6 +155,7 @@ export default function Pricing() {
             />
           ))}
         <Reveal>
+          <p className="legend mb-4 text-[9px]">Kyro OS plans · pre-launch pricing</p>
           <h2
             id="pricing-title"
             className="font-display text-[clamp(2rem,1.1rem+3.6vw,3.5rem)] font-black leading-[0.98]"

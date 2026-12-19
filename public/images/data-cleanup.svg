@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Cleaning business data before migration</title>
+  <desc id="d">Repeated data blocks are reduced into one structured record panel, with one ember block marking the surviving record.</desc>
+  <defs><pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <g stroke="#64738F" stroke-width="1"><rect x="120" y="156" width="176" height="120" fill="#161E2C"/><rect x="120" y="316" width="176" height="120" fill="#243150"/><rect x="344" y="156" width="176" height="120" fill="#243150"/><rect x="344" y="316" width="176" height="120" fill="#161E2C"/></g>
+  <g fill="#3A4760"><rect x="148" y="188" width="112" height="8"/><rect x="148" y="348" width="128" height="8"/><rect x="372" y="188" width="104" height="8"/><rect x="372" y="348" width="116" height="8"/></g>
+  <path d="M520 216h120M520 376h120" stroke="#64738F" stroke-width="1"/><rect x="632" y="144" width="448" height="304" fill="#080C13"/><rect x="620" y="132" width="448" height="304" fill="#243150" stroke="#64738F" stroke-width="1"/><path d="M620 184h448" stroke="#64738F" stroke-width="1"/><rect x="648" y="152" width="12" height="12" fill="#B3BCCC"/><rect x="676" y="155" width="148" height="6" fill="#3A4760"/><rect x="676" y="236" width="180" height="10" fill="#B3BCCC"/><rect x="676" y="272" width="264" height="8" fill="#3A4760"/><rect x="676" y="304" width="220" height="8" fill="#3A4760"/><rect x="676" y="352" width="132" height="48" fill="#F08A4B"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

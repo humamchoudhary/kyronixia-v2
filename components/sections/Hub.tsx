@@ -4,41 +4,69 @@ import PanelHeading from "../PanelHeading";
 const lines = [
   {
     no: "01",
+    name: "CRM",
+    claim: "Keep customer records, conversations and follow-up in one place.",
+    spec: "One contact record across the operating system",
+    cord: "var(--color-cord-red)",
+  },
+  {
+    no: "02",
+    name: "ERP",
+    claim: "Run the operational work behind the business.",
+    spec: "Processes, records and reporting in one system",
+    cord: "var(--color-cord-green)",
+  },
+  {
+    no: "03",
+    name: "HR",
+    claim: "Keep the people side of the business organised.",
+    spec: "People operations alongside the work they support",
+    cord: "var(--color-cord-ochre)",
+  },
+  {
+    no: "04",
+    name: "Mail",
+    claim: "Handle business communication without another disconnected tool.",
+    spec: "Business email connected to the rest of the system",
+    cord: "var(--color-cord-blue)",
+  },
+  {
+    no: "05",
     name: "Chatbots",
     claim: "Build and manage intelligent chatbots in minutes.",
     spec: "Prebuilt templates · conversation limits per plan",
     cord: "var(--color-cord-red)",
   },
   {
-    no: "02",
+    no: "06",
     name: "Marketing automation",
     claim: "Plan, execute and measure multichannel campaigns.",
     spec: "Contact and campaign allowances per plan",
     cord: "var(--color-cord-green)",
   },
   {
-    no: "03",
+    no: "07",
     name: "SEO assistant",
     claim: "Optimise content and monitor ranking performance.",
     spec: "Automatic auditing",
     cord: "var(--color-cord-ochre)",
   },
   {
-    no: "04",
-    name: "Analytics hub",
+    no: "08",
+    name: "Analytics",
     claim: "See the full picture across every connected app.",
     spec: "Basic reporting on Starter · custom dashboards on Scale",
     cord: "var(--color-cord-blue)",
   },
   {
-    no: "05",
+    no: "09",
     name: "Integrations",
     claim: "Connect the tools you already run.",
     spec: "GitHub, Slack, HubSpot and dozens more",
     cord: "var(--color-cord-red)",
   },
   {
-    no: "06",
+    no: "10",
     name: "Workflow engine",
     claim: "Automate the processes you repeat by hand.",
     spec: "Full API access on every plan, Starter included",
@@ -53,14 +81,15 @@ export default function Hub() {
         <Reveal>
           <PanelHeading
             id="hub-title"
+            eyebrow="Kyro OS · the business operating system"
             title={
               <>
-                Six subscriptions,
+                Every business line,
                 <br />
-                one exchange.
+                one operating system.
               </>
             }
-            intro="Kyro Hub is the platform the six lines terminate in. Every plan carries full API access, so the exchange is open from the first tier."
+            intro="Kyro OS is a pre-launch operating system for business: CRM, ERP, HR, mail, chatbots, marketing, SEO, analytics, integrations and workflows in one place. Published plans carry full API access, including the first tier."
           />
         </Reveal>
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Getting a team to use new software</title>
+  <desc id="d">A repeated workflow row contains one ember step, showing the useful new path that replaces several muted workarounds.</desc>
+  <defs><pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <rect x="120" y="172" width="960" height="2" fill="#64738F"/>
+  <g stroke="#64738F" stroke-width="1"><rect x="120" y="260" width="144" height="144" fill="#161E2C"/><rect x="296" y="260" width="144" height="144" fill="#243150"/><rect x="472" y="260" width="144" height="144" fill="#F08A4B"/><rect x="648" y="260" width="144" height="144" fill="#243150"/><rect x="824" y="260" width="144" height="144" fill="#161E2C"/></g>
+  <g fill="#3A4760"><rect x="144" y="292" width="80" height="8"/><rect x="320" y="292" width="92" height="8"/><rect x="672" y="292" width="96" height="8"/><rect x="848" y="292" width="76" height="8"/></g><rect x="496" y="292" width="96" height="8" fill="#0D121B"/><rect x="176" y="452" width="744" height="24" fill="#0D121B" stroke="#64738F" stroke-width="1"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

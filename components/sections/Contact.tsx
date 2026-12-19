@@ -16,6 +16,7 @@ export default function Contact() {
           <Reveal className="flex flex-col lg:col-span-5">
             <PanelHeading
               id="contact-title"
+              eyebrow="Book a consultation for your project"
               title={
                 <>
                   Throw the key.

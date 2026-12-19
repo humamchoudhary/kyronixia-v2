@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">What is a CRM for a small business</title>
+  <desc id="d">Four relationship records converge on one central customer panel with a single ember disc marking the shared record.</desc>
+  <defs><pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <g stroke="#64738F" stroke-width="1" fill="none"><path d="M260 184h180v112h140"/><path d="M260 424h180V312h140"/><path d="M440 184v112"/><path d="M440 424V312"/></g>
+  <rect x="120" y="136" width="160" height="96" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="120" y="384" width="160" height="96" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="400" y="120" width="160" height="96" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="400" y="416" width="160" height="96" fill="#161E2C" stroke="#64738F" stroke-width="1"/>
+  <g fill="#3A4760"><rect x="148" y="168" width="88" height="8"/><rect x="148" y="416" width="104" height="8"/><rect x="428" y="152" width="76" height="8"/><rect x="428" y="448" width="112" height="8"/></g>
+  <rect x="632" y="180" width="360" height="284" fill="#080C13"/><rect x="620" y="168" width="360" height="284" fill="#243150" stroke="#64738F" stroke-width="1"/><path d="M620 220h360" stroke="#64738F" stroke-width="1"/><rect x="648" y="188" width="12" height="12" fill="#B3BCCC"/><rect x="676" y="191" width="142" height="6" fill="#3A4760"/><circle cx="800" cy="316" r="30" fill="#F08A4B"/><rect x="704" y="392" width="192" height="8" fill="#161E2C"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

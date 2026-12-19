@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">When good enough software costs money</title>
+  <desc id="d">A service block with a rectangular breach in its lower edge shows the gap between acceptable software and the cost of leaving it there.</desc>
+  <defs><pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <rect x="132" y="144" width="620" height="316" fill="#080C13"/><rect x="120" y="132" width="620" height="316" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="120" y="132" width="620" height="52" fill="#243150"/><path d="M120 184h620" stroke="#64738F" stroke-width="1"/>
+  <rect x="148" y="152" width="12" height="12" fill="#B3BCCC"/><rect x="176" y="155" width="160" height="6" fill="#3A4760"/><rect x="164" y="232" width="430" height="12" fill="#B3BCCC"/><rect x="164" y="268" width="500" height="8" fill="#3A4760"/><rect x="164" y="294" width="408" height="8" fill="#3A4760"/><rect x="164" y="342" width="472" height="56" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="188" y="362" width="188" height="8" fill="#3A4760"/><rect x="488" y="398" width="124" height="50" fill="#F08A4B"/>
+  <rect x="820" y="180" width="260" height="232" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="848" y="216" width="156" height="8" fill="#3A4760"/><rect x="848" y="248" width="116" height="8" fill="#3A4760"/><rect x="848" y="280" width="142" height="8" fill="#3A4760"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

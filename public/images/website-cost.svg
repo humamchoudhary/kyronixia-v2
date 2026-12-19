@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">What a custom business website costs</title>
+  <desc id="d">A stepped set of website scope bands rises from a small setup block to a tall custom-build block highlighted in ember.</desc>
+  <defs><pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <g stroke="#64738F" stroke-width="1"><rect x="120" y="424" width="160" height="56" fill="#161E2C"/><rect x="304" y="360" width="160" height="120" fill="#243150"/><rect x="488" y="296" width="160" height="184" fill="#3A4760"/><rect x="672" y="184" width="160" height="296" fill="#F08A4B"/><rect x="856" y="320" width="160" height="160" fill="#243150"/></g>
+  <rect x="144" y="444" width="94" height="8" fill="#3A4760"/><rect x="328" y="380" width="108" height="8" fill="#3A4760"/><rect x="512" y="316" width="116" height="8" fill="#243150"/><rect x="696" y="204" width="112" height="8" fill="#0D121B"/><rect x="880" y="340" width="102" height="8" fill="#3A4760"/>
+  <path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

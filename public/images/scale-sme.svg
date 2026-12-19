@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">How to scale without breaking your business</title>
+  <desc id="d">A dark geometric cover: a full-width process diagram showing four ascending growth stages connected by hairlines, with queued work piling up in front of a single ember bar representing the binding constraint.</desc>
+
+  <defs>
+    <pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#3A4760" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="1200" height="630" fill="#0D121B" />
+  <rect width="1200" height="630" fill="url(#field)" />
+
+  
+  <rect x="132" y="102" width="960" height="430" fill="#080C13" />
+
+  
+  <rect x="120" y="90" width="960" height="430" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+
+  
+  <rect x="120" y="90" width="960" height="46" fill="#243150" />
+  <path d="M120 136h960" stroke="#64738F" stroke-width="1" />
+  <rect x="144" y="107" width="12" height="12" fill="#3A4760" />
+  <rect x="172" y="110" width="184" height="6" fill="#B3BCCC" />
+  <rect x="996" y="110" width="60" height="6" fill="#3A4760" />
+
+  
+  <path d="M168 304h864" stroke="#64738F" stroke-width="1" />
+
+  
+  <rect x="168" y="248" width="156" height="112" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="188" y="272" width="52" height="8" fill="#3A4760" />
+  <rect x="188" y="294" width="116" height="44" fill="#243150" />
+
+  
+  <rect x="372" y="220" width="168" height="168" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="392" y="244" width="64" height="8" fill="#3A4760" />
+  <rect x="392" y="268" width="128" height="36" fill="#243150" />
+  <rect x="392" y="316" width="128" height="36" fill="#243150" />
+  
+  <rect x="524" y="298" width="16" height="12" fill="#F2F5F9" />
+
+  
+  <rect x="588" y="192" width="196" height="224" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="608" y="216" width="84" height="8" fill="#B3BCCC" />
+
+  
+  <g fill="#3A4760">
+    <rect x="608" y="248" width="24" height="140" />
+    <rect x="640" y="268" width="24" height="120" />
+    <rect x="672" y="248" width="24" height="140" />
+    <rect x="704" y="284" width="24" height="104" />
+  </g>
+
+  
+  <rect x="740" y="240" width="24" height="156" fill="#F08A4B" />
+
+  
+  <rect x="832" y="216" width="200" height="176" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="852" y="240" width="92" height="8" fill="#3A4760" />
+  <rect x="852" y="268" width="160" height="24" fill="#243150" />
+  <rect x="852" y="304" width="160" height="24" fill="#243150" />
+  <rect x="852" y="340" width="120" height="24" fill="#3A4760" />
+
+  
+  <path d="M168 452h864" stroke="#64738F" stroke-width="1" />
+  <g>
+    <rect x="168" y="472" width="200" height="24" fill="#243150" stroke="#64738F" stroke-width="1" />
+    <rect x="184" y="481" width="104" height="6" fill="#3A4760" />
+
+    <rect x="389" y="472" width="200" height="24" fill="#243150" stroke="#64738F" stroke-width="1" />
+    <rect x="405" y="481" width="128" height="6" fill="#3A4760" />
+
+    <rect x="610" y="472" width="200" height="24" fill="#243150" stroke="#64738F" stroke-width="1" />
+    <rect x="626" y="481" width="88" height="6" fill="#3A4760" />
+
+    <rect x="831" y="472" width="201" height="24" fill="#243150" stroke="#64738F" stroke-width="1" />
+    <rect x="847" y="481" width="116" height="6" fill="#3A4760" />
+  </g>
+
+  
+  <path d="M120 564h960" stroke="#64738F" stroke-width="1" />
+</svg>

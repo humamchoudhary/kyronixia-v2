@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary: owners and operators of small and medium-sized enterprises across the EU — the person who runs the business and also, by default, runs its software. They are not technical buyers. They arrive already paying for several disconnected tools (a CRM, an email sender, a chat widget, an analytics tab) and are evaluating whether one platform plus a partner who can build the custom parts is a better deal than the stack they have.
+Primary: owners and operators of small and medium-sized enterprises across the EU — the person who runs the business and also, by default, runs its software. They are not technical buyers. They arrive already paying for several disconnected tools (a CRM, ERP, HR, mail, a chat widget and analytics) and are evaluating whether one operating system plus a partner who can build the custom parts is a better deal than the stack they have.
 
 Secondary: the same owner arriving from a search result on a blog article, reading before they are ready to buy.
 
@@ -16,14 +16,14 @@ Secondary: the same owner arriving from a search result on a blog article, readi
 
 Kyronixia ("Kyro") sells two things from one site:
 
-1. **Kyro Hub** — a subscription SaaS platform that consolidates chatbots, marketing automation, SEO auditing, analytics, integrations and a workflow engine into one interface, with full API access on every tier. Lives at `hub.kyronixia.com`.
+1. **Kyro OS** — a pre-launch subscription operating system for business, bringing CRM, ERP, HR, mail, chatbots, marketing automation, SEO, analytics, integrations and workflows into one place, with full API access on every tier. Its pre-launch host is `hub.kyronixia.com`.
 2. **Custom services** — bespoke web, mobile, cloud and custom software work, quoted per project.
 
-Success is a booked consultation (Calendly) or a quote request; secondary success is a Hub trial via the app link.
+Success is a booked consultation (Calendly) or a quote request; secondary success is joining the Kyro OS waitlist via the app link.
 
 ## Positioning
 
-The combination is the claim a pure SaaS or a pure agency cannot truthfully make: an SME buys the platform *and* the team that will extend it for them. Full API access is on every tier including the £50 entry plan, which is unusual at that price. The stated audience is deliberately SMEs rather than enterprise — "enterprise-level results at SME budgets".
+The combination is the claim a pure SaaS or a pure agency cannot truthfully make: an SME buys the operating system *and* the team that will extend it for them. Full API access is on every tier including the £50 entry plan, which is unusual at that price. The stated audience is deliberately SMEs rather than enterprise — "enterprise-level results at SME budgets".
 
 ## Operating Context
 
@@ -35,7 +35,7 @@ The combination is the claim a pure SaaS or a pure agency cannot truthfully make
 ## Capabilities and Constraints
 
 - Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, TypeScript. `lucide-react` for icons. Articles are filesystem markdown parsed with `gray-matter` + `remark`.
-- Hub features confirmed: chatbot builder, marketing automation, SEO assistant, analytics hub, integrations (GitHub, Slack, HubSpot named), workflow engine.
+- Kyro OS capabilities confirmed: CRM, ERP, HR, mail, chatbot builder, marketing automation, SEO assistant, analytics, integrations (GitHub, Slack, HubSpot named) and workflow automation.
 - Pricing confirmed: Starter £50/mo, Growth £100/mo (marked most popular), Scale £500/mo, plus a quote-only Enterprise tier. Seat, contact, campaign and conversation limits per tier are as listed in `components/sections/Pricing.tsx`.
 - **Open product fact:** pricing is denominated in £ while the stated audience is EU SMEs. Not resolved; do not silently convert or invent a second currency.
 - Support commitment confirmed: one month of free support, testing and maintenance after every project, then fixed-price maintenance plans.
@@ -55,13 +55,13 @@ Real and usable as proof (user-confirmed accurate):
 - 5+ years operating
 - 150+ projects completed
 
-Also real: 20 published articles with full text; the Hub feature list; the pricing table; the Calendly availability.
+Also real: 20 published articles with full text; the Kyro OS capability list; the pricing table; the Calendly availability.
 
-**Absent — must not be fabricated:** no named client logos, no testimonials, no case studies, no screenshots of Kyro Hub's actual interface, no press. The four existing solution images (`public/images/web.png`, `mobile_dev.png`, `cloud_sol.png`, `custom_tech.png`) are generic stock, not photographs of Kyro's own work. All 20 article `coverImage` paths referenced in `articles/*.md` point at files that do not exist in `public/images/`.
+**Absent — must not be fabricated:** no named client logos, no testimonials, no case studies, no screenshots of Kyro OS's actual interface, no press. The four existing solution images (`public/images/web.png`, `mobile_dev.png`, `cloud_sol.png`, `custom_tech.png`) are generic stock, not photographs of Kyro's own work. All 20 article `coverImage` paths referenced in `articles/*.md` point at files that do not exist in `public/images/`.
 
 ## Product Principles
 
-1. Sell the consolidation, not the feature count — the buyer's pain is tool sprawl, so the page must make "one place instead of six" legible before it lists what the Hub does.
+1. Sell the consolidation, not the feature count — the buyer's pain is tool sprawl, so the page must make "one operating system instead of a disconnected stack" legible before it lists what Kyro OS does.
 2. Two offers, one company — platform and bespoke services must read as one practice, never as two businesses sharing a domain.
 3. Speak to a non-technical owner — capability claims land as business outcomes, not architecture.
 4. The real numbers carry the credibility — with no logos, testimonials or case studies on hand, the three verified counters and the published writing are the only proof available; design around that scarcity rather than papering over it.

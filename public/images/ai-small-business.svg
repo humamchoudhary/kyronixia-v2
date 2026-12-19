@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Using AI safely in a small business</title>
+  <desc id="d">A controlled work lane sits inside a structured block, with one ember gate marking the human review point.</desc>
+  <defs><pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <rect x="120" y="132" width="960" height="360" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="120" y="132" width="960" height="52" fill="#243150"/><path d="M120 184h960" stroke="#64738F" stroke-width="1"/><rect x="148" y="152" width="12" height="12" fill="#B3BCCC"/><rect x="176" y="155" width="144" height="6" fill="#3A4760"/>
+  <rect x="168" y="236" width="240" height="132" fill="#0D121B" stroke="#64738F" stroke-width="1"/><rect x="480" y="236" width="240" height="132" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="792" y="236" width="240" height="132" fill="#0D121B" stroke="#64738F" stroke-width="1"/>
+  <path d="M408 302h72M720 302h72" stroke="#64738F" stroke-width="1"/><rect x="468" y="268" width="24" height="68" fill="#F08A4B"/>
+  <rect x="204" y="272" width="132" height="8" fill="#3A4760"/><rect x="204" y="304" width="168" height="8" fill="#3A4760"/><rect x="516" y="272" width="144" height="8" fill="#B3BCCC"/><rect x="516" y="304" width="116" height="8" fill="#3A4760"/><rect x="828" y="272" width="152" height="8" fill="#3A4760"/><rect x="828" y="304" width="128" height="8" fill="#3A4760"/>
+  <path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

@@ -29,6 +29,11 @@
 .copilot/
 articles/.obsidian/
 articles/.copilot/
+articles/.claude/
+articles/.opencode/
+articles/copilot/
+.impeccable/
+design_system/
 
 # debug
 npm-debug.log*

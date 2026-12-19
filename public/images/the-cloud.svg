@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">What is the cloud?</title>
+  <desc id="d">A graphite infrastructure field carries a contained dot grid and one ember disc marking the managed centre of cloud operations.</desc>
+  <defs><pattern id="field" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="24" cy="24" r="6" fill="#0D121B"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect x="120" y="112" width="960" height="400" fill="#3A4760" stroke="#64738F" stroke-width="1"/><rect x="152" y="144" width="896" height="336" fill="url(#field)"/>
+  <rect x="120" y="112" width="960" height="48" fill="#243150"/><path d="M120 160h960" stroke="#64738F" stroke-width="1"/><rect x="148" y="130" width="12" height="12" fill="#B3BCCC"/><rect x="176" y="133" width="150" height="6" fill="#3A4760"/>
+  <rect x="304" y="244" width="672" height="128" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="332" y="276" width="212" height="10" fill="#B3BCCC"/><rect x="332" y="304" width="360" height="8" fill="#243150"/><rect x="332" y="328" width="280" height="8" fill="#243150"/><circle cx="832" cy="308" r="30" fill="#F08A4B"/>
+  <rect x="176" y="424" width="188" height="8" fill="#243150"/><rect x="836" y="424" width="156" height="8" fill="#243150"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

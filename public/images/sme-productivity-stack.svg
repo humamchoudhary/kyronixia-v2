@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">The SME productivity stack</title>
+  <desc id="d">Four lean operational blocks feed one shared productivity panel, where a single ember disc marks the useful centre.</desc>
+  <defs><pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <g stroke="#64738F" stroke-width="1" fill="none"><path d="M300 180h168v124h160"/><path d="M300 444h168V320h160"/><path d="M472 180v124"/><path d="M472 444V320"/></g>
+  <rect x="132" y="132" width="176" height="104" fill="#080C13"/><rect x="120" y="120" width="176" height="104" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="144" y="148" width="110" height="8" fill="#B3BCCC"/><rect x="144" y="178" width="78" height="8" fill="#3A4760"/>
+  <rect x="132" y="396" width="176" height="104" fill="#080C13"/><rect x="120" y="384" width="176" height="104" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="144" y="412" width="92" height="8" fill="#B3BCCC"/><rect x="144" y="442" width="122" height="8" fill="#3A4760"/>
+  <rect x="432" y="132" width="176" height="104" fill="#080C13"/><rect x="420" y="120" width="176" height="104" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="444" y="148" width="98" height="8" fill="#3A4760"/><rect x="444" y="178" width="72" height="8" fill="#3A4760"/>
+  <rect x="432" y="396" width="176" height="104" fill="#080C13"/><rect x="420" y="384" width="176" height="104" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="444" y="412" width="124" height="8" fill="#3A4760"/><rect x="444" y="442" width="82" height="8" fill="#3A4760"/>
+  <rect x="620" y="204" width="360" height="244" fill="#080C13"/><rect x="608" y="192" width="360" height="244" fill="#243150" stroke="#64738F" stroke-width="1"/><path d="M608 244h360" stroke="#64738F" stroke-width="1"/><rect x="636" y="212" width="12" height="12" fill="#B3BCCC"/><rect x="664" y="215" width="148" height="6" fill="#3A4760"/><circle cx="788" cy="332" r="30" fill="#F08A4B"/><rect x="684" y="390" width="208" height="8" fill="#161E2C"/>
+  <path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

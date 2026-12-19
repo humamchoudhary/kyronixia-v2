@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Multi-factor authentication for small business</title>
+  <desc id="d">Two interlocking access panels meet at one ember seam, surrounded by muted account and recovery blocks.</desc>
+  <defs><pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <rect x="120" y="140" width="456" height="300" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="624" y="140" width="456" height="300" fill="#161E2C" stroke="#64738F" stroke-width="1"/>
+  <rect x="576" y="184" width="48" height="212" fill="#080C13"/><rect x="596" y="232" width="8" height="116" fill="#F08A4B"/>
+  <rect x="156" y="180" width="180" height="10" fill="#B3BCCC"/><rect x="156" y="220" width="276" height="8" fill="#3A4760"/><rect x="156" y="252" width="220" height="8" fill="#3A4760"/>
+  <rect x="660" y="180" width="176" height="10" fill="#B3BCCC"/><rect x="660" y="220" width="252" height="8" fill="#3A4760"/><rect x="660" y="252" width="188" height="8" fill="#3A4760"/>
+  <rect x="156" y="348" width="160" height="26" fill="#0D121B" stroke="#64738F" stroke-width="1"/><rect x="660" y="348" width="184" height="26" fill="#243150" stroke="#64738F" stroke-width="1"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

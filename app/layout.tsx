@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { graph, organizationSchema, websiteSchema, osSoftwareSchema } from "@/lib/schema";
 
 const nullFont = localFont({
   src: "../fonts/Null.otf",
@@ -35,13 +37,17 @@ const archivo = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kyronixia.com"),
   title: {
-    default: "Kyro — every line in your business, patched to one panel",
-    template: "%s | Kyro",
+    default: "Kyronixia — business systems for small teams",
+    template: "%s | Kyronixia",
   },
   description:
-    "Kyro Hub brings chatbots, marketing automation, SEO, analytics, integrations and workflows into one platform with full API access on every plan — and we build the bespoke web, mobile and cloud work it doesn't cover. Built for EU SMEs.",
+    "Kyro OS is a pre-launch business operating system bringing CRM, ERP, HR, mail, chatbots, marketing, SEO, analytics and workflows together.",
   keywords: [
-    "Kyro Hub",
+    "Kyro OS",
+    "CRM software",
+    "ERP software",
+    "HR software",
+    "business email platform",
     "all-in-one business platform",
     "SME software consolidation",
     "marketing automation platform",
@@ -58,26 +64,26 @@ export const metadata: Metadata = {
   publisher: "Kyronixia",
   openGraph: {
     type: "website",
-    title: "Kyro — every line in your business, patched to one panel",
+    title: "Kyronixia — business systems for small teams",
     description:
-      "Six tools, six bills, six logins. Kyro Hub is one platform with full API access on every plan, from the company that also builds the custom parts.",
-    siteName: "Kyro",
+      "Kyro OS is a pre-launch business operating system bringing CRM, ERP, HR, mail, chatbots, marketing, SEO, analytics and workflows together.",
+     siteName: "Kyronixia",
     url: "https://kyronixia.com",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Kyro — every line in your business, patched to one panel",
+        alt: "Kyronixia — business systems for small teams",
       },
     ],
     locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kyro — every line in your business, patched to one panel",
+    title: "Kyronixia — business systems for small teams",
     description:
-      "One platform for chatbots, marketing, SEO, analytics, integrations and workflows — plus the team that builds the rest.",
+      "Kyro OS brings CRM, ERP, HR, mail, marketing, SEO, analytics and workflows together — plus the team that builds the rest.",
     images: ["/opengraph-image.png"],
   },
   robots: {
@@ -93,7 +99,12 @@ export const metadata: Metadata = {
   },
   category: "Technology",
   manifest: "/site.webmanifest",
-  alternates: { canonical: "https://kyronixia.com" },
+  /**
+   * No `alternates` here on purpose. Next merges parent metadata into every
+   * child route, so a canonical set at the root is inherited verbatim: it
+   * previously pointed /articles and all 20 article URLs at the homepage and
+   * told Google they were duplicates of it. Each route declares its own.
+   */
 };
 
 export const viewport = {
@@ -107,6 +118,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${nullFont.variable} ${chivo.variable} ${archivo.variable}`}>
       <body className="antialiased">
+        <JsonLd
+          data={graph(organizationSchema(), websiteSchema(), osSoftwareSchema())}
+        />
         <a
           href="#main"
           className="key sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:px-5 focus:py-3 focus:text-[13px]"

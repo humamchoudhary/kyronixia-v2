@@ -6,6 +6,8 @@ import "./articles.css";
 import { getAllArticles, getArticleData, getRelatedArticles } from "@/lib/articles";
 import ArticleSidebar from "@/components/ArticleSidebar";
 import ArticleCoverImage from "@/components/ArticleCoverImage";
+import JsonLd from "@/components/JsonLd";
+import { blogPostingSchema, breadcrumbSchema, graph } from "@/lib/schema";
 
 export async function generateStaticParams() {
   return getAllArticles().map((a) => ({ slug: a.id }));
@@ -18,12 +20,44 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleData(slug).catch(() => null);
-  if (!article) return { title: "Not found" };
+  if (!article) return { title: "Not found", robots: { index: false, follow: false } };
+
+  const url = `/articles/${article.id}`;
+  const image = `/articles/${article.id}/opengraph-image`;
+  // Editorial headlines run longer than a search result shows. When an article
+  // supplies a `metaTitle` it is used verbatim — the " | Kyro" suffix would
+  // spend seven of the ~60 displayed characters on a brand the reader is about
+  // to see anyway.
+  const titleText = article.metaTitle ?? article.title;
+  const title =
+    titleText.length > 48 ? `${titleText.slice(0, 47).trimEnd()}…` : titleText;
+  const description = article.metaDescription ?? article.excerpt;
+
   return {
-    title: article.title,
-    description: article.excerpt,
+    title,
+    description,
     keywords: [...article.categories, article.title],
-    openGraph: { title: article.title, description: article.excerpt, type: "article" },
+    authors: [{ name: article.author }],
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      title: article.metaTitle ?? article.title,
+      description,
+      url,
+      images: [{ url: image, alt: article.title }],
+      // Dates belong in the article OG namespace, not just in JSON-LD.
+      publishedTime: article.datePublished || undefined,
+      modifiedTime: article.dateModified || article.datePublished || undefined,
+      authors: [article.author],
+      section: article.categories[0],
+      tags: article.categories,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.metaTitle ?? article.title,
+      description,
+      images: [image],
+    },
   };
 }
 
@@ -36,6 +70,16 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
 
   return (
     <article className="pt-28 lg:pt-32">
+      <JsonLd
+        data={graph(
+          blogPostingSchema(article),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/articles" },
+            { name: article.title, path: `/articles/${article.id}` },
+          ]),
+        )}
+      />
       <div className="shell">
         <div className="flex items-center justify-between gap-4 border-b border-panel-seam pb-5">
           <Link
@@ -60,6 +104,35 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
           {article.excerpt ? (
             <p className="mt-5 text-[1.05rem] leading-relaxed text-ivory-dim">{article.excerpt}</p>
           ) : null}
+
+          {/* Visible byline and dates. Structured data alone is not an E-E-A-T
+              signal if a reader cannot see who wrote the thing or when. */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-panel-seam pt-5 text-[0.85rem] text-ivory-dim">
+            <span>
+              By <span className="text-ivory">{article.author}</span>
+            </span>
+            {article.datePublished ? (
+              <>
+                <span aria-hidden className="text-ivory-faint">
+                  ·
+                </span>
+                <span>
+                  Published{" "}
+                  <time dateTime={article.datePublished}>{article.date}</time>
+                </span>
+              </>
+            ) : null}
+            {article.dateModified && article.dateModified !== article.datePublished ? (
+              <>
+                <span aria-hidden className="text-ivory-faint">
+                  ·
+                </span>
+                <span>
+                  Updated <time dateTime={article.dateModified}>{article.dateModified}</time>
+                </span>
+              </>
+            ) : null}
+          </div>
         </header>
 
         <div className="mx-auto mt-10 max-w-[52rem]">
@@ -70,6 +143,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
             no={article.no}
             variant="banner"
             className="aspect-[13/6]"
+            priority
           />
         </div>
 

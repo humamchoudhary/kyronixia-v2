@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">What to ask a software agency</title>
+  <desc id="d">A single agency brief block is split by an offset seam, with one ember bar marking the question that separates a clear scope from a vague promise.</desc>
+  <defs><pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/>
+  <rect x="132" y="132" width="704" height="356" fill="#080C13"/><rect x="120" y="120" width="704" height="356" fill="#161E2C" stroke="#64738F" stroke-width="1"/><rect x="120" y="120" width="704" height="56" fill="#243150"/><path d="M120 176h704" stroke="#64738F" stroke-width="1"/>
+  <rect x="148" y="142" width="12" height="12" fill="#B3BCCC"/><rect x="176" y="145" width="150" height="6" fill="#3A4760"/><rect x="160" y="220" width="286" height="176" fill="#243150"/><rect x="446" y="220" width="286" height="176" fill="#0D121B"/><path d="M446 220v176" stroke="#64738F" stroke-width="1"/>
+  <rect x="184" y="250" width="158" height="10" fill="#B3BCCC"/><rect x="184" y="282" width="206" height="8" fill="#3A4760"/><rect x="184" y="306" width="176" height="8" fill="#3A4760"/><rect x="472" y="250" width="166" height="10" fill="#B3BCCC"/><rect x="472" y="282" width="214" height="8" fill="#3A4760"/><rect x="472" y="306" width="154" height="8" fill="#3A4760"/><rect x="430" y="236" width="16" height="144" fill="#F08A4B"/>
+  <rect x="864" y="164" width="216" height="236" fill="#243150" stroke="#64738F" stroke-width="1"/><rect x="892" y="200" width="148" height="8" fill="#3A4760"/><rect x="892" y="232" width="112" height="8" fill="#3A4760"/><rect x="892" y="264" width="132" height="8" fill="#3A4760"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

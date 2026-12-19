@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navItems = [
-  { label: "Hub", href: "/#hub" },
+  { label: "Kyro OS", href: "/#hub" },
   { label: "Solutions", href: "/#solutions" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Blog", href: "/articles" },
@@ -45,7 +45,7 @@ export default function Navbar() {
         <Link
           href="/"
           className="font-null text-[28px] leading-none text-ivory transition-opacity hover:opacity-80"
-          aria-label="Kyro — home"
+          aria-label="Kyronixia — home"
         >
           kyro.
         </Link>
@@ -127,7 +127,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="key-dark flex items-center justify-center gap-1.5 px-5 py-4 text-[13px]"
             >
-              Open the Hub <ArrowUpRight size={15} aria-hidden />
+              Join the Kyro OS waitlist <ArrowUpRight size={15} aria-hidden />
             </a>
           </div>
         </nav>

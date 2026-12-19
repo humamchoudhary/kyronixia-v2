@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">The 5-minute security checklist</title>
+  <desc id="d">Two interlocking L-shaped security panels meet at one narrow ember seam, with five muted checklist rules around them.</desc>
+  <defs><pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="#3A4760"/></pattern></defs>
+  <rect width="1200" height="630" fill="#0D121B"/><rect width="1200" height="630" fill="url(#field)"/><path d="M120 160h960M120 480h960" stroke="#64738F" stroke-width="1"/>
+  <path d="M160 184h360v220H300v-92H160z" fill="#243150" stroke="#64738F" stroke-width="1"/><path d="M1040 184H680v220h220v-92h140z" fill="#161E2C" stroke="#64738F" stroke-width="1"/>
+  <rect x="568" y="184" width="64" height="220" fill="#080C13"/><rect x="592" y="236" width="16" height="104" fill="#F08A4B"/>
+  <g fill="#3A4760"><rect x="184" y="220" width="160" height="8"/><rect x="184" y="252" width="112" height="8"/><rect x="184" y="284" width="180" height="8"/><rect x="836" y="220" width="160" height="8"/><rect x="900" y="252" width="96" height="8"/><rect x="816" y="284" width="180" height="8"/></g>
+  <rect x="160" y="432" width="320" height="24" fill="#0D121B" stroke="#64738F" stroke-width="1"/><rect x="720" y="432" width="320" height="24" fill="#0D121B" stroke="#64738F" stroke-width="1"/><path d="M120 540h980" stroke="#64738F" stroke-width="1"/>
+</svg>

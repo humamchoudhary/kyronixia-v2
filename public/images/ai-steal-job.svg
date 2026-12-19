@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">AI will not take your job, someone using it will</title>
+  <desc id="d">A dark geometric cover: a response-latency comparison panel showing a short lane ending in a single ember bar above a long slow lane, flanked by four stacked task blocks to the right.</desc>
+
+  <defs>
+    <pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#3A4760" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="1200" height="630" fill="#0D121B" />
+  <rect width="1200" height="630" fill="url(#field)" />
+
+  
+  <rect x="132" y="132" width="560" height="390" fill="#080C13" />
+
+  
+  <rect x="120" y="120" width="560" height="390" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+
+  
+  <rect x="120" y="120" width="560" height="48" fill="#243150" />
+  <path d="M120 168h560" stroke="#64738F" stroke-width="1" />
+  <rect x="144" y="138" width="12" height="12" fill="#3A4760" />
+  <rect x="172" y="141" width="144" height="6" fill="#B3BCCC" />
+  <rect x="616" y="141" width="40" height="6" fill="#3A4760" />
+
+  
+  <g stroke="#243150" stroke-width="1">
+    <path d="M220 168v342" />
+    <path d="M320 168v342" />
+    <path d="M420 168v342" />
+    <path d="M520 168v342" />
+    <path d="M620 168v342" />
+  </g>
+
+  
+  <rect x="144" y="218" width="512" height="64" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="160" y="238" width="180" height="24" fill="#F08A4B" />
+  <rect x="356" y="246" width="16" height="8" fill="#F2F5F9" />
+
+  
+  <rect x="144" y="314" width="512" height="64" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="160" y="334" width="110" height="24" fill="#243150" />
+  <rect x="280" y="334" width="90" height="24" fill="#3A4760" />
+  <rect x="380" y="334" width="130" height="24" fill="#243150" />
+  <rect x="520" y="334" width="116" height="24" fill="#3A4760" />
+
+  
+  <path d="M120 426h560" stroke="#64738F" stroke-width="1" />
+  <rect x="144" y="454" width="220" height="8" fill="#3A4760" />
+  <rect x="144" y="472" width="160" height="8" fill="#243150" />
+  <rect x="546" y="454" width="110" height="26" fill="#243150" stroke="#64738F" stroke-width="1" />
+
+  
+  <g>
+    
+    <rect x="760" y="160" width="320" height="64" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="782" y="182" width="20" height="20" fill="#B3BCCC" />
+    <rect x="820" y="182" width="190" height="8" fill="#243150" />
+    <rect x="820" y="196" width="130" height="6" fill="#3A4760" />
+
+    
+    <rect x="760" y="248" width="320" height="64" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="782" y="270" width="20" height="20" fill="#3A4760" />
+    <rect x="820" y="270" width="214" height="8" fill="#243150" />
+    <rect x="820" y="284" width="152" height="6" fill="#3A4760" />
+
+    
+    <rect x="760" y="336" width="320" height="64" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="782" y="358" width="20" height="20" fill="#3A4760" />
+    <rect x="820" y="358" width="168" height="8" fill="#243150" />
+    <rect x="820" y="372" width="110" height="6" fill="#3A4760" />
+
+    
+    <rect x="760" y="424" width="320" height="64" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="782" y="446" width="20" height="20" fill="#3A4760" />
+    <rect x="820" y="446" width="202" height="8" fill="#243150" />
+    <rect x="820" y="460" width="140" height="6" fill="#3A4760" />
+  </g>
+
+  
+  <path d="M120 560h960" stroke="#64738F" stroke-width="1" />
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">The EU AI Act for SMEs using chatbots</title>
+  <desc id="d">A dark geometric cover: a chat interface panel on the left with a single ember disc marking the opening transparency disclosure, paired with four stacked timeline and risk-tier blocks on the right.</desc>
+
+  <defs>
+    <pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#3A4760" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="1200" height="630" fill="#0D121B" />
+  <rect width="1200" height="630" fill="url(#field)" />
+
+  
+  <rect x="132" y="132" width="540" height="380" fill="#080C13" />
+
+  
+  <rect x="120" y="120" width="540" height="380" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+
+  
+  <rect x="120" y="120" width="540" height="46" fill="#243150" />
+  <path d="M120 166h540" stroke="#64738F" stroke-width="1" />
+  <rect x="142" y="137" width="12" height="12" fill="#3A4760" />
+  <rect x="168" y="140" width="144" height="6" fill="#B3BCCC" />
+  <rect x="594" y="140" width="44" height="6" fill="#3A4760" />
+
+  
+  <rect x="148" y="196" width="484" height="104" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+
+  
+  <circle cx="192" cy="248" r="22" fill="#F08A4B" />
+
+  
+  <rect x="238" y="232" width="212" height="10" fill="#B3BCCC" />
+  <rect x="238" y="254" width="356" height="8" fill="#3A4760" />
+
+  
+  <rect x="330" y="324" width="302" height="44" fill="#243150" stroke="#64738F" stroke-width="1" />
+  <rect x="352" y="342" width="204" height="8" fill="#3A4760" />
+
+  <rect x="148" y="388" width="368" height="48" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="170" y="408" width="248" height="8" fill="#3A4760" />
+  <rect x="434" y="408" width="16" height="8" fill="#F2F5F9" />
+
+  
+  <rect x="120" y="458" width="540" height="42" fill="#243150" />
+  <path d="M120 458h540" stroke="#64738F" stroke-width="1" />
+  <rect x="148" y="472" width="390" height="14" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="554" y="472" width="78" height="14" fill="#3A4760" />
+
+  
+  <g>
+    
+    <rect x="740" y="144" width="340" height="72" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="762" y="166" width="18" height="28" fill="#3A4760" />
+    <rect x="802" y="168" width="184" height="8" fill="#243150" />
+    <rect x="802" y="186" width="128" height="6" fill="#3A4760" />
+
+    
+    <rect x="740" y="236" width="340" height="72" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="762" y="258" width="18" height="28" fill="#B3BCCC" />
+    <rect x="802" y="260" width="218" height="8" fill="#243150" />
+    <rect x="802" y="278" width="154" height="6" fill="#3A4760" />
+
+    
+    <rect x="740" y="328" width="340" height="72" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="762" y="350" width="18" height="28" fill="#3A4760" />
+    <rect x="802" y="352" width="166" height="8" fill="#243150" />
+    <rect x="802" y="370" width="112" height="6" fill="#3A4760" />
+
+    
+    <rect x="740" y="420" width="340" height="80" fill="#243150" stroke="#64738F" stroke-width="1" />
+    <rect x="762" y="446" width="18" height="28" fill="#080C13" />
+    <rect x="802" y="448" width="234" height="8" fill="#B3BCCC" />
+    <rect x="802" y="466" width="176" height="6" fill="#3A4760" />
+  </g>
+
+  
+  <path d="M120 560h960" stroke="#64738F" stroke-width="1" />
+</svg>

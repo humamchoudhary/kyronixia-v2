@@ -3,10 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 
 const sections = {
   Exchange: [
-    { name: "Kyro Hub", href: "/#hub" },
+    { name: "Kyro OS", href: "/#hub" },
     { name: "Pricing", href: "/#pricing" },
     { name: "Questions", href: "/#faq" },
     { name: "Blog", href: "/articles" },
+    { name: "About Kyronixia", href: "/about" },
   ],
   "Trunk lines": [
     { name: "Tailored web solutions", href: "/get-quote?line=TR-01" },
@@ -18,6 +19,7 @@ const sections = {
     { name: "contact@kyronixia.com", href: "mailto:contact@kyronixia.com" },
     { name: "+92 300 553 1968", href: "tel:+923005531968" },
     { name: "Book a consultation", href: "/#contact" },
+    { name: "Accessibility", href: "/accessibility" },
   ],
 };
 
@@ -39,7 +41,7 @@ export default function Footer() {
               rel="noreferrer"
               className="key-dark mt-6 inline-flex items-center gap-1.5 px-5 py-3 text-[11px]"
             >
-              Open the Hub <ArrowUpRight size={13} aria-hidden />
+              Join the Kyro OS waitlist <ArrowUpRight size={13} aria-hidden />
             </a>
           </div>
 
@@ -70,7 +72,7 @@ export default function Footer() {
           <p className="legend text-[9px]">
             © {new Date().getFullYear()} Kyronixia — all lines reserved
           </p>
-          <p className="legend text-[9px]">The realistic realm of technology &amp; power</p>
+           <p className="legend text-[9px]">Built to last.</p>
         </div>
       </div>
     </footer>

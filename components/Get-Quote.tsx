@@ -102,18 +102,8 @@ export default function GetQuoteClient() {
   const field = "slot w-full px-4 py-3.5 text-[0.95rem]";
 
   return (
-    <div className="shell pt-28 lg:pt-32">
-      <header className="max-w-[44rem]">
-        <h1 className="font-display text-[clamp(2.2rem,1.3rem+4vw,3.9rem)] font-black leading-[0.98]">
-          Request a quote.
-        </h1>
-        <p className="mt-5 measure text-[1.02rem] leading-relaxed text-ivory-dim">
-          Tell us which line you need and what you&rsquo;re building. You&rsquo;ll see exactly what
-          gets sent before it goes.
-        </p>
-      </header>
-
-      <div className="mt-12 grid gap-8 pb-20 lg:grid-cols-12 lg:gap-10">
+    <div className="shell pt-10 lg:pt-12">
+      <div className="grid gap-8 pb-20 lg:grid-cols-12 lg:gap-10">
         <form noValidate onSubmit={handleSubmit} className="lg:col-span-7">
           <div className="subpanel flex flex-col gap-6 p-6 sm:p-8">
             <div className="grid gap-6 sm:grid-cols-2">

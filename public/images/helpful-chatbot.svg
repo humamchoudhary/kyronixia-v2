@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Five ways a chatbot goes wrong</title>
+  <desc id="d">A dark geometric cover: an abstract chat panel with an offset shadow, message bubbles built from flat blocks, a single ember disc representing the bot's reply, and five stacked blocks to the right.</desc>
+
+  <defs>
+    <pattern id="field" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#3A4760" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="1200" height="630" fill="#0D121B" />
+  <rect width="1200" height="630" fill="url(#field)" />
+
+  
+  <rect x="132" y="132" width="520" height="390" fill="#080C13" />
+
+  
+  <rect x="120" y="120" width="520" height="390" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+
+  
+  <rect x="120" y="120" width="520" height="52" fill="#243150" />
+  <path d="M120 172h520" stroke="#64738F" stroke-width="1" />
+  <rect x="144" y="140" width="12" height="12" fill="#3A4760" />
+  <rect x="172" y="143" width="120" height="6" fill="#B3BCCC" />
+  <rect x="564" y="143" width="52" height="6" fill="#3A4760" />
+
+  
+  <rect x="330" y="204" width="286" height="44" fill="#243150" stroke="#64738F" stroke-width="1" />
+  <rect x="350" y="222" width="204" height="8" fill="#3A4760" />
+
+  
+  <rect x="144" y="268" width="320" height="64" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="164" y="286" width="240" height="8" fill="#3A4760" />
+  <rect x="164" y="306" width="176" height="8" fill="#3A4760" />
+
+  
+  <rect x="380" y="352" width="236" height="44" fill="#243150" stroke="#64738F" stroke-width="1" />
+  <rect x="400" y="370" width="156" height="8" fill="#3A4760" />
+
+  
+  <circle cx="176" cy="422" r="24" fill="#F08A4B" />
+
+  
+  <rect x="218" y="408" width="110" height="28" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="236" y="419" width="20" height="6" fill="#F2F5F9" />
+  <rect x="266" y="419" width="44" height="6" fill="#3A4760" />
+
+  
+  <rect x="120" y="464" width="520" height="46" fill="#243150" />
+  <path d="M120 464h520" stroke="#64738F" stroke-width="1" />
+  <rect x="144" y="479" width="390" height="16" fill="#0D121B" stroke="#64738F" stroke-width="1" />
+  <rect x="550" y="479" width="66" height="16" fill="#3A4760" />
+
+  
+  <g>
+    
+    <rect x="740" y="160" width="340" height="48" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="760" y="178" width="12" height="12" fill="#B3BCCC" />
+    <rect x="790" y="181" width="210" height="6" fill="#243150" />
+
+    
+    <rect x="740" y="232" width="340" height="48" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="760" y="250" width="12" height="12" fill="#3A4760" />
+    <rect x="790" y="253" width="174" height="6" fill="#243150" />
+
+    
+    <rect x="740" y="304" width="340" height="48" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="760" y="322" width="12" height="12" fill="#3A4760" />
+    <rect x="790" y="325" width="232" height="6" fill="#243150" />
+
+    
+    <rect x="740" y="376" width="340" height="48" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="760" y="394" width="12" height="12" fill="#3A4760" />
+    <rect x="790" y="397" width="150" height="6" fill="#243150" />
+
+    
+    <rect x="740" y="448" width="340" height="48" fill="#161E2C" stroke="#64738F" stroke-width="1" />
+    <rect x="760" y="466" width="12" height="12" fill="#3A4760" />
+    <rect x="790" y="469" width="196" height="6" fill="#243150" />
+  </g>
+
+  
+  <path d="M120 560h960" stroke="#64738F" stroke-width="1" />
+</svg>

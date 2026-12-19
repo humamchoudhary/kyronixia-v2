@@ -2,7 +2,13 @@ import Link from "next/link";
 import type { ArticleItem } from "@/types";
 import ArticleCoverImage from "./ArticleCoverImage";
 
-export default function ArticleListItem({ article }: { article: ArticleItem }) {
+export default function ArticleListItem({
+  article,
+  priority = false,
+}: {
+  article: ArticleItem;
+  priority?: boolean;
+}) {
   return (
     <li className="border-t border-panel-seam last:border-b">
       <Link
@@ -16,6 +22,7 @@ export default function ArticleListItem({ article }: { article: ArticleItem }) {
             slug={article.id}
             no={article.no}
             className="aspect-[13/8]"
+            priority={priority}
           />
         </div>
         <div className="lg:col-span-7">
